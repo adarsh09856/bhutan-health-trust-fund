@@ -10,7 +10,7 @@ import { Scale, Sparkles } from "lucide-react";
 import trusteeUgyenChoden from "@/assets/bhtf/trustees/ugyen_choden.jpg";
 import trusteeChenchoNamgay from "@/assets/bhtf/trustees/chencho_t_namgay.jpeg";
 import trusteeNorbuDendup from "@/assets/bhtf/trustees/norbu_dendup.jpeg";
-import trusteeDrGyambo from "@/assets/bhtf/trustees/dr_gyambo_sithey.jpg";
+import trusteeMrGyambo from "@/assets/bhtf/trustees/mr_gyambo_sithey_amc.png";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { FiduciaryMemberCard, type FiduciaryMember } from "@/components/fiduciary-member-card";
 
@@ -98,8 +98,8 @@ const amcMembersList: FiduciaryMember[] = [
   {
     id: "amc-gyambo",
     orderNumber: 4,
-    name: "Dr. Gyambo Sithey, PhD",
-    nameDz: "འབུམ་རམས་པ་ རྒྱལ་མཚན་སི་ཐེ།",
+    name: "Mr. Gyambo Sithey",
+    nameDz: "སྐུ་ཞབས་ རྒྱལ་མཚན་སི་ཐེ།",
     role: "Member Secretary",
     roleDz: "ཚོགས་མི་དྲུང་ཆེན།",
     organization: "Director, Bhutan Health Trust Fund Secretariat",
@@ -116,7 +116,7 @@ const amcMembersList: FiduciaryMember[] = [
       "Statutory Reporting",
     ],
     tagsDz: ["མ་རྩ་ལག་ལེན།", "ཚོགས་མི་དྲུང་ཆེན།", "དངུལ་རྩིས་ལྟ་རྟོག", "ཁྲིམས་མཐུན་སྙན་ཞུ།"],
-    photo: trusteeDrGyambo,
+    photo: trusteeMrGyambo,
     theme: "amber",
   },
 ];
@@ -163,12 +163,20 @@ function CommitteesPage() {
 
       return {
         ...fallback,
-        name: match.name || fallback.name,
+        name:
+          fallback.id === "amc-gyambo"
+            ? fallback.name
+            : match.name || fallback.name,
         role: fallback.role,
         organization: match.organization || fallback.organization,
         desc: match.bio || fallback.desc,
         photo:
-          match.photoUrl && (match.photoUrl.startsWith("http") || match.photoUrl.startsWith("/"))
+          match.photoUrl &&
+          match.photoUrl !== "null" &&
+          match.photoUrl !== "undefined" &&
+          !/\/src\//i.test(match.photoUrl) &&
+          !/logo\.png/i.test(match.photoUrl) &&
+          (match.photoUrl.startsWith("http") || match.photoUrl.startsWith("/"))
             ? match.photoUrl
             : fallback.photo,
         fallbackPhoto: fallback.photo,

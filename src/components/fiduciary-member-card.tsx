@@ -74,13 +74,13 @@ export function FiduciaryMemberCard({
       aria-label={`${displayName}: ${isActive ? "hide details" : "show details"}`}
       onClick={onToggle}
       onKeyDown={handleKeyDown}
-      className={`group relative w-full rounded-3xl bg-white border-2 transition-all duration-300 shadow-sm hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 overflow-hidden cursor-pointer flex flex-col ${borderColor}`}
-      style={{ minHeight: "530px" }}
+      className={`group relative w-full h-full rounded-3xl bg-white border-2 transition-all duration-300 shadow-sm hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 overflow-hidden cursor-pointer flex flex-col ${borderColor}`}
+      style={{ minHeight: "430px" }}
     >
       {/* Front Face: Large centered uncropped photo + clean footer */}
       <div className="flex flex-col h-full w-full">
-        {/* Photo Container: Generous height, centered photo, zero cropping */}
-        <div className="relative w-full h-[360px] sm:h-[390px] bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0]/40 flex items-center justify-center p-6 overflow-hidden">
+        {/* Photo Container: Uniform portrait frame across all cards */}
+        <div className="relative w-full bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0]/40 flex items-center justify-center p-5 sm:p-6 overflow-hidden">
           {/* Subtle decorative background pattern */}
           <div
             className={`absolute inset-0 opacity-10 [background-size:16px_16px] ${
@@ -96,25 +96,27 @@ export function FiduciaryMemberCard({
             </span>
           )}
 
-          {/* Centered, completely uncropped photo */}
+          {/* Uniformly sized portrait frame */}
           {member.photo && !photoFailed ? (
-            <img
-              src={member.photo}
-              alt={displayName}
-              className="w-full h-full object-contain object-center drop-shadow-md group-hover:scale-105 transition-transform duration-500 relative z-10"
-              loading="lazy"
-              onError={(event) => {
-                const image = event.currentTarget;
-                if (member.fallbackPhoto && image.dataset.fallbackApplied !== "true") {
-                  image.dataset.fallbackApplied = "true";
-                  image.src = member.fallbackPhoto;
-                } else {
-                  setPhotoFailed(true);
-                }
-              }}
-            />
+            <div className="relative z-10 w-full aspect-[4/4.3] rounded-2xl bg-white overflow-hidden shadow-sm ring-1 ring-slate-200/70">
+              <img
+                src={member.photo}
+                alt={displayName}
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+                onError={(event) => {
+                  const image = event.currentTarget;
+                  if (member.fallbackPhoto && image.dataset.fallbackApplied !== "true") {
+                    image.dataset.fallbackApplied = "true";
+                    image.src = member.fallbackPhoto;
+                  } else {
+                    setPhotoFailed(true);
+                  }
+                }}
+              />
+            </div>
           ) : (
-            <div className="relative z-10 flex h-full w-full items-center justify-center text-slate-300" aria-label={`${displayName} portrait not available`}>
+            <div className="relative z-10 flex w-full aspect-[4/4.3] rounded-2xl bg-white items-center justify-center text-slate-300 shadow-sm ring-1 ring-slate-200/70" aria-label={`${displayName} portrait not available`}>
               <UserRound className="h-24 w-24" strokeWidth={1.1} aria-hidden="true" />
             </div>
           )}
