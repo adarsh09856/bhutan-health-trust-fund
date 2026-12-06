@@ -108,28 +108,30 @@ function SecretariatMemberCard({
 }) {
   return (
     <div
-      className={`group relative w-full rounded-3xl bg-white border-2 transition-all duration-300 shadow-sm hover:shadow-2xl overflow-hidden cursor-pointer flex flex-col ${
+      className={`group relative w-full h-full rounded-3xl bg-white border-2 transition-all duration-300 shadow-sm hover:shadow-2xl overflow-hidden cursor-pointer flex flex-col ${
         isActive
           ? "border-emerald-600 ring-4 ring-emerald-500/20 shadow-2xl"
           : "border-slate-200/90 hover:border-emerald-500/60"
       }`}
-      style={{ minHeight: "530px" }}
+      style={{ minHeight: "430px" }}
     >
-      {/* Front Face: Large centered uncropped photo + clean footer */}
+      {/* Front Face: Uniform portrait frame + clean footer */}
       <div className="flex flex-col h-full w-full">
-        {/* Photo Container: Generous height, centered photo, zero cropping */}
-        <div className="relative w-full h-[360px] sm:h-[390px] bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0]/40 flex items-center justify-center p-6 overflow-hidden">
+        {/* Photo Container: Uniform portrait frame across all cards */}
+        <div className="relative w-full bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0]/40 flex items-center justify-center p-5 sm:p-6 overflow-hidden">
           {/* Subtle decorative background pattern */}
           <div className="absolute inset-0 bg-[radial-gradient(#059669_1px,transparent_1px)] [background-size:16px_16px] opacity-10" />
           <span className="absolute left-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-full bg-slate-900/90 font-mono text-sm font-bold text-white shadow">{member.orderNumber}</span>
 
-          {/* Centered, completely uncropped photo */}
-          <img
-            src={member.image}
-            alt={isDzongkha ? member.nameDz : member.name}
-            className="w-full h-full object-contain object-center drop-shadow-md group-hover:scale-105 transition-transform duration-500 relative z-10"
-            loading="eager"
-          />
+          {/* Uniformly sized portrait frame */}
+          <div className="relative z-10 w-full aspect-[4/4.3] rounded-2xl bg-white overflow-hidden shadow-sm ring-1 ring-slate-200/70">
+            <img
+              src={member.image}
+              alt={isDzongkha ? member.nameDz : member.name}
+              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              loading="eager"
+            />
+          </div>
         </div>
 
         {/* Front Footer Info */}
