@@ -10,7 +10,7 @@ import { Scale, Sparkles } from "lucide-react";
 import trusteeUgyenChoden from "@/assets/bhtf/trustees/ugyen_choden.jpg";
 import trusteeChenchoNamgay from "@/assets/bhtf/trustees/chencho_t_namgay.jpeg";
 import trusteeNorbuDendup from "@/assets/bhtf/trustees/norbu_dendup.jpeg";
-import trusteeMrGyambo from "@/assets/bhtf/trustees/mr_gyambo_sithey_amc.png";
+import trusteeDrGyambo from "@/assets/bhtf/trustees/dr_gyambo_sithey.jpg";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { FiduciaryMemberCard, type FiduciaryMember } from "@/components/fiduciary-member-card";
 
@@ -41,8 +41,8 @@ const amcMembersList: FiduciaryMember[] = [
   {
     id: "amc-ugyen",
     orderNumber: 1,
-    name: "Ms. Ugyen Choden",
-    nameDz: "སྐུ་ཞབས་ ཨོ་རྒྱན་ཆོས་ལྡན།",
+    name: "Ugyen Choden",
+    nameDz: "ཨོ་རྒྱན་ཆོས་ལྡན།",
     role: "Chairperson",
     roleDz: "ཚོགས་གཙོ།",
     organization: "Deputy Governor, Royal Monetary Authority (RMA)",
@@ -60,8 +60,8 @@ const amcMembersList: FiduciaryMember[] = [
   {
     id: "amc-chencho",
     orderNumber: 2,
-    name: "Mr. Chencho T. Namgay",
-    nameDz: "སྐུ་ཞབས་ སྤེན་ཅོ་ ཏི་ རྣམ་རྒྱལ།",
+    name: "Chencho T. Namgay",
+    nameDz: "སྤེན་ཅོ་ ཏི་ རྣམ་རྒྱལ།",
     role: "Member",
     roleDz: "ཚོགས་མི།",
     organization: "Chief Executive Officer, National Pension and Provident Fund (NPPF)",
@@ -79,8 +79,8 @@ const amcMembersList: FiduciaryMember[] = [
   {
     id: "amc-norbu",
     orderNumber: 3,
-    name: "Mr. Norbu Dendup",
-    nameDz: "སྐུ་ཞབས་ ནོར་བུ་དོན་གྲུབ།",
+    name: "Norbu Dendup",
+    nameDz: "ནོར་བུ་དོན་གྲུབ།",
     role: "Member",
     roleDz: "ཚོགས་མི།",
     organization: "Director, Department of Treasury and Accounts, Ministry of Finance",
@@ -98,8 +98,8 @@ const amcMembersList: FiduciaryMember[] = [
   {
     id: "amc-gyambo",
     orderNumber: 4,
-    name: "Mr. Gyambo Sithey",
-    nameDz: "སྐུ་ཞབས་ རྒྱལ་མཚན་སི་ཐེ།",
+    name: "Gyambo Sithey",
+    nameDz: "རྒྱལ་མཚན་སི་ཐེ།",
     role: "Member Secretary",
     roleDz: "ཚོགས་མི་དྲུང་ཆེན།",
     organization: "Director, Bhutan Health Trust Fund Secretariat",
@@ -116,7 +116,7 @@ const amcMembersList: FiduciaryMember[] = [
       "Statutory Reporting",
     ],
     tagsDz: ["མ་རྩ་ལག་ལེན།", "ཚོགས་མི་དྲུང་ཆེན།", "དངུལ་རྩིས་ལྟ་རྟོག", "ཁྲིམས་མཐུན་སྙན་ཞུ།"],
-    photo: trusteeMrGyambo,
+    photo: trusteeDrGyambo,
     theme: "amber",
   },
 ];
@@ -161,12 +161,18 @@ function CommitteesPage() {
       if (!match) return fallback;
       usedIds.add(match.id);
 
+      const stripHonorifics = (raw: string) =>
+        raw
+          .replace(/^(?:H\.?E\.?\s+)?(?:Lyonpo|Dasho|Lopen|Dr\.?|Mr\.?|Ms\.?|Mrs\.?)\s+/i, "")
+          .replace(/,\s*PhD$/i, "")
+          .trim();
+
       return {
         ...fallback,
         name:
           fallback.id === "amc-gyambo"
             ? fallback.name
-            : match.name || fallback.name,
+            : (match.name ? stripHonorifics(match.name) : fallback.name),
         role: fallback.role,
         organization: match.organization || fallback.organization,
         desc: match.bio || fallback.desc,
