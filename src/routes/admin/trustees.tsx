@@ -44,7 +44,7 @@ const trusteeFallbackPhotos: Record<string, string> = {
   "Ms. Ugyen Choden": trusteeUgyenChoden,
   "Mr. Norbu Dendup": trusteeNorbuDendup,
   "Mr. Chencho T. Namgay": trusteeChenchoNamgay,
-  "Dr. Gyambo Sithey": trusteeDrGyambo,
+  "Gyambo Sithey": trusteeDrGyambo,
 };
 
 const resolveTrusteePhoto = (name?: string, photoUrl?: string | null) => {

@@ -98,8 +98,8 @@ const amcMembersList: FiduciaryMember[] = [
   {
     id: "amc-gyambo",
     orderNumber: 4,
-    name: "Gyambo Sithey",
-    nameDz: "རྒྱལ་མཚན་སི་ཐེ།",
+    name: "Mr. Gyambo Sithey",
+    nameDz: "སྐུ་ཞབས་ རྒྱལ་མཚན་སི་ཐེ།",
     role: "Member Secretary",
     roleDz: "ཚོགས་མི་དྲུང་ཆེན།",
     organization: "Director, Bhutan Health Trust Fund Secretariat",

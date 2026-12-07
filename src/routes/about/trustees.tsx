@@ -207,8 +207,8 @@ const trusteesList: FiduciaryMember[] = [
   {
     id: "trustee-gyambo",
     orderNumber: 8,
-    name: "Dr. Gyambo Sithey, PhD",
-    nameDz: "འབུམ་རམས་པ་ རྒྱལ་མཚན་སི་ཐེ།",
+    name: "Mr. Gyambo Sithey",
+    nameDz: "སྐུ་ཞབས་ རྒྱལ་མཚན་སི་ཐེ།",
     role: "Director & Member Secretary",
     roleDz: "མདོ་ཆེན། / ཚོགས་མི་དྲུང་ཆེན།",
     organization: "Director, Bhutan Health Trust Fund Secretariat",
@@ -367,7 +367,7 @@ function TrusteesPage() {
           ))}
         </div>
 
-        {/* 3. Director & Member Secretary Featured Anchor Card (#8 Dr. Gyambo Sithey, PhD) */}
+        {/* 3. Director & Member Secretary Featured Anchor Card (#8 Mr. Gyambo Sithey) */}
         {director && <div className="max-w-xl mx-auto pt-8 border-t border-slate-200/80">
           <FiduciaryMemberCard
             member={director}

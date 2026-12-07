@@ -272,7 +272,7 @@ With the support of the Royal Government of Bhutan, development partners, instit
           {
             title: "Director",
             description: "Member Secretary & Executive Head",
-            value: "Dr. Gyambo Sithey, PhD",
+            value: "Mr. Gyambo Sithey",
             url: "/about/secretariat",
           },
           { title: "Investment Management Division" },

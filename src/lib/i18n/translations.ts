@@ -293,8 +293,8 @@ export const translations: TranslationDictionary = {
     dz: "མདོ་ཆེན།",
   },
   organogram_director_name: {
-    en: "Dr. Gyambo Sithey, PhD",
-    dz: "དྲག་ཤོས་ རྒྱལ་མཚན་སི་ཐེ། (འབུམ་རམས་པ)",
+    en: "Mr. Gyambo Sithey",
+    dz: "སྐུ་ཞབས་ རྒྱལ་མཚན་སི་ཐེ།",
   },
   organogram_director_sub: {
     en: "Member Secretary & Executive Head",

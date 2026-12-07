@@ -21,7 +21,7 @@ export const Route = createFileRoute("/about/secretariat")({
       { title: "Secretariat & Key Personnel | Bhutan Health Trust Fund" },
       {
         name: "description",
-        content: "Director Dr. Gyambo Sithey, Bhutan Health Trust Fund Secretariat.",
+        content: "Director Mr. Gyambo Sithey, Bhutan Health Trust Fund Secretariat.",
       },
     ],
   }),
@@ -46,15 +46,15 @@ const secretariatMembers: SecretariatMember[] = [
   {
     id: "director-gyambo-sithey",
     orderNumber: 1,
-    name: "Mr. Gyambo Sithey, PhD",
-    nameDz: "འབུམ་རམས་པ་ རྒྱལ་མཚན་སི་ཐེ།",
+    name: "Mr. Gyambo Sithey",
+    nameDz: "སྐུ་ཞབས་ རྒྱལ་མཚན་སི་ཐེ།",
     designation: "Director",
     designationDz: "མདོ་ཆེན།",
     division: "Secretariat",
     divisionDz: "དྲུང་ཆེན་ཡིག་ཚང་།",
     bio: "Mr. Gyambo Sithey serves as Director of the Bhutan Health Trust Fund Secretariat and Member Secretary to the Board of Directors. With extensive leadership in public health policy, epidemiological research, and health financing, he oversees the execution of Board policies, endowment capital growth, bilateral donor partnerships, and statutory governance.",
     bioDz:
-      "འབུམ་རམས་པ་ རྒྱལ་མཚན་སི་ཐེ་མཆོག་གིས་ འབྲུག་གསོ་བའི་བློ་གཏད་མ་དངུལ་གྱི་དྲུང་ཆེན་ཡིག་ཚང་གི་མདོ་ཆེན་དང་ བཀོད་ཚོགས་ཀྱི་དྲུང་ཆེན་སྦེ་ཕྱག་ལཱ་གནངམ་ཨིན།",
+      "སྐུ་ཞབས་ རྒྱལ་མཚན་སི་ཐེ་མཆོག་གིས་ འབྲུག་གསོ་བའི་བློ་གཏད་མ་དངུལ་གྱི་དྲུང་ཆེན་ཡིག་ཚང་གི་མདོ་ཆེན་དང་ བཀོད་ཚོགས་ཀྱི་དྲུང་ཆེན་སྦེ་ཕྱག་ལཱ་གནངམ་ཨིན།",
     image: drGyamboDirector,
   },
   {
