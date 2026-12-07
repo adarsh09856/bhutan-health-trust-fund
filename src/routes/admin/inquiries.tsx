@@ -781,7 +781,7 @@ export function AdminInquiriesPage() {
                       onChange={(e) => setLogChannel(e.target.value as any)}
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white"
                     >
-                      <option value="WALK_IN">Walk-in (Kawajangsa Secretariat)</option>
+                      <option value="WALK_IN">Walk-in (Lower Motithang Secretariat)</option>
                       <option value="PHONE">Telephone Call (112 or Landline)</option>
                       <option value="EMAIL">Official Direct Email</option>
                     </select>

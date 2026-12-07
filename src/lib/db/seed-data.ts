@@ -79,7 +79,7 @@ Health workers in Zhemgang, Trashiyangtse, and Gasa have reported zero stockouts
 ### Key Highlights from 2023:
 - **Capital Endowment Growth**: The trust fund capital reached Nu. 4.2 Billion through prudent asset management and royal grants.
 - **Medicines & Vaccines Financed**: Financed 124 essential medicines and 11 routine national immunization antigens.
-- **Population Impact**: Over 780,000 citizens benefited with uninterrupted free primary health services.
+- **Population Impact**: Nationwide universal primary healthcare services across all 20 Dzongkhags.
 - **Audit Opinion**: Received an Unqualified ("Clean") Audit Opinion from the Royal Audit Authority of Bhutan.
 
 The complete publication is now available for public download in our Reports & Publications section.`,
@@ -260,7 +260,7 @@ export const initialPrograms: NewProgram[] = [
       "Finances 100% of the National Essential Drugs List, covering primary care therapeutics from remote Basic Health Units to national referral hospitals.",
     icon: "Pill",
     targetDzongkhags: "All 20 Dzongkhags",
-    beneficiariesReached: "780,000+ Citizens",
+    beneficiariesReached: "205 Gewog Health Units",
     status: "ACTIVE",
   },
   {
@@ -499,39 +499,48 @@ export const initialFaqs: NewFaq[] = [
 
 export const initialImpactMetrics: NewImpactMetric[] = [
   {
-    label: "Citizens Protected",
-    value: "780,000+",
-    description: "Universal primary healthcare guaranteed for every citizen across Bhutan",
-    icon: "Users",
-    badge: "Universal Access",
+    label: "Sovereign Endowment",
+    value: "Nu. 4.8B+",
+    description: "Ring-fenced principal",
+    icon: "ShieldCheck",
+    badge: "Sovereign Endowment",
     orderIndex: 1,
     isActive: true,
   },
   {
-    label: "Essential Medicines",
-    value: "438",
-    description: "Modern pharmaceuticals on the National Essential Drugs List (NEDL)",
-    icon: "Pill",
-    badge: "Formulary Approved",
+    label: "Free Primary Healthcare",
+    value: "100%",
+    description: "Zero out-of-pocket costs",
+    icon: "HeartPulse",
+    badge: "Universal Access",
     orderIndex: 2,
     isActive: true,
   },
   {
-    label: "Traditional Medicines",
-    value: "110",
-    description: "Indigenous so-wai rigpa formulations (including 65 core remedies)",
-    icon: "Sparkles",
-    badge: "Traditional Care",
+    label: "National Essential Medicines and Traditional Medicines",
+    value: "438 + 110",
+    description: "",
+    icon: "Pill",
+    badge: "Formulary Approved",
     orderIndex: 3,
     isActive: true,
   },
   {
-    label: "Endowment Corpus",
-    value: "Nu. 4.8B",
-    description: "Capital endowment managed under Royal Charter (Nu. 4,798,965,306.85)",
-    icon: "Coins",
-    badge: "Sovereign Endowment",
+    label: "Dzongkhags Covered",
+    value: "20 / 20",
+    description: "205 gewog health units",
+    icon: "Users",
+    badge: "Nationwide",
     orderIndex: 4,
+    isActive: true,
+  },
+  {
+    label: "Sovereign Match",
+    value: "1:1",
+    description: "Guaranteed by RGoB",
+    icon: "Building2",
+    badge: "RGoB Match",
+    orderIndex: 5,
     isActive: true,
   },
 ];
@@ -648,7 +657,7 @@ export const initialSiteSettings: NewSiteSetting[] = [
   },
   {
     settingKey: "announcement_link",
-    settingValue: "/our-work",
+    settingValue: "/our-impact",
     category: "announcement",
     description: "Destination URL when visitors click the announcement ribbon",
   },
@@ -656,19 +665,19 @@ export const initialSiteSettings: NewSiteSetting[] = [
   // 3. Contact & Secretariat HQ
   {
     settingKey: "secretariat_phone",
-    settingValue: institutionalConfig.secretariatPhone, // TODO-VERIFY
+    settingValue: institutionalConfig.secretariatPhone,
     category: "contact",
-    description: "Secretariat official telephone contact",
+    description: "Secretariat official telephone contact (02-338636 / 338637 / 77348083)",
   },
   {
     settingKey: "secretariat_email",
-    settingValue: institutionalConfig.secretariatEmail, // TODO-VERIFY
+    settingValue: institutionalConfig.secretariatEmail,
     category: "contact",
     description: "Secretariat primary contact email",
   },
   {
     settingKey: "secretariat_address",
-    settingValue: institutionalConfig.secretariatAddress, // TODO-VERIFY
+    settingValue: institutionalConfig.secretariatAddress,
     category: "contact",
     description: "Secretariat physical headquarters address in Thimphu",
   },
@@ -680,23 +689,23 @@ export const initialSiteSettings: NewSiteSetting[] = [
   },
   {
     settingKey: "ombudsman_email",
-    settingValue: "grievance@bhtf.bt",
+    settingValue: "bhtf@bhtf.bt",
     category: "contact",
-    description: "Official public grievance and ombudsman contact desk",
+    description: "Official public inquiry & Secretariat desk email",
   },
 
   // 4. Fiduciary, Endowment & Matching
   {
     settingKey: "matching_enabled",
-    settingValue: "false",
+    settingValue: "true",
     category: "fiduciary",
     description: "Sovereign government matching grant display",
   },
   {
     settingKey: "matching_ratio",
-    settingValue: "Direct Contribution",
+    settingValue: "1:1 Sovereign Match",
     category: "fiduciary",
-    description: "Direct healthcare endowment funding ratio",
+    description: "Guaranteed by Royal Government of Bhutan",
   },
   {
     settingKey: "capital_endowment_target_nu",
@@ -739,14 +748,14 @@ export const initialSiteSettings: NewSiteSetting[] = [
   {
     settingKey: "mission_statement",
     settingValue:
-      "To secure sustainable financial resources in perpetuity to guarantee uninterrupted supply of essential drugs and vaccines for all Bhutanese citizens.",
+      "To mobilise, invest, and prudently manage a dedicated health endowment to generate sustainable income for financing essential medicines, vaccines, and related health supplies.",
     category: "pillars",
     description: "Official statutory mission statement",
   },
   {
     settingKey: "vision_statement",
     settingValue:
-      "A resilient, self-reliant, and healthy Bhutan where no citizen is deprived of basic primary healthcare due to financial constraints.",
+      "A Bhutan where every citizen has uninterrupted access to essential medicines and vaccines, now and for generations to come.",
     category: "pillars",
     description: "Official statutory vision statement",
   },
@@ -758,47 +767,47 @@ export const initialSiteSettings: NewSiteSetting[] = [
   },
   {
     settingKey: "pillar_2_title",
-    settingValue: "Universal Immunization (4 Antigens)",
+    settingValue: "Vaccine Security (100% Childhood & Flu)",
     category: "pillars",
-    description: "Pillar 2: Guaranteeing Pentavalent, PCV, HPV and seasonal Influenza vaccines nationwide",
+    description: "Pillar 2: Guaranteeing routine childhood and seasonal influenza vaccines nationwide",
   },
   {
     settingKey: "pillar_3_title",
-    settingValue: "Cold-Chain Integrity",
+    settingValue: "Universal Access (100% Free at Point of Care)",
     category: "pillars",
-    description: "Pillar 3: Highland porterage and temperature-controlled air logistics",
+    description: "Pillar 3: Zero out-of-pocket costs across all 20 Dzongkhags",
   },
   {
     settingKey: "pillar_4_title",
-    settingValue: "Sovereign Self-Reliance",
+    settingValue: "Window Financing (Quarterly Releases)",
     category: "pillars",
-    description: "Pillar 4: Perpetual endowment buffer insulating national health security",
+    description: "Pillar 4: Structured quarterly releases sustaining uninterrupted supply lines",
   },
 
   // 6. Social Channels
   {
     settingKey: "social_facebook",
-    settingValue: "https://facebook.com/bhtf.bhutan",
+    settingValue: institutionalConfig.secretariatFacebook || "",
     category: "social",
-    description: "Official Facebook page URL",
+    description: "Official Facebook page URL (leave blank to hide icon on public footer)",
   },
   {
     settingKey: "social_twitter",
-    settingValue: "https://twitter.com/bhtf_bhutan",
+    settingValue: "",
     category: "social",
-    description: "Official X / Twitter account URL",
+    description: "Official X / Twitter account URL (leave blank to hide icon)",
   },
   {
     settingKey: "social_youtube",
-    settingValue: "https://youtube.com/@bhtf_bhutan",
+    settingValue: "",
     category: "social",
-    description: "Official YouTube documentary and briefing channel",
+    description: "Official YouTube channel URL (leave blank to hide icon)",
   },
   {
     settingKey: "social_linkedin",
-    settingValue: "https://linkedin.com/company/bhutan-health-trust-fund",
+    settingValue: "",
     category: "social",
-    description: "Official LinkedIn institutional presence",
+    description: "Official LinkedIn URL (leave blank to hide icon)",
   },
 ];
 
@@ -864,7 +873,7 @@ export const initialProcurementTenders: NewProcurementTender[] = [
   {
     tenderNo: "BHTF/TEND-2025/001",
     title:
-      "Supply of 124 National Essential Drugs List (NEDL) Commodities for Fiscal Year 2025-2026",
+      "Supply of 438 National Essential Medicines (NEDL) Commodities for Fiscal Year 2025-2026",
     category: "Essential Drugs",
     status: "OPEN",
     closingDate: new Date("2026-11-30T17:00:00Z"),

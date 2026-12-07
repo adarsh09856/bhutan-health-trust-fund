@@ -63,7 +63,7 @@ export function AdminProgramsPage() {
   const [fullDescription, setFullDescription] = useState("");
   const [icon, setIcon] = useState("Pill");
   const [targetDzongkhags, setTargetDzongkhags] = useState("All 20 Dzongkhags");
-  const [beneficiariesReached, setBeneficiariesReached] = useState("780,000+ citizens");
+  const [beneficiariesReached, setBeneficiariesReached] = useState("All 205 Gewog Health Units");
   const [status, setStatus] = useState<"ACTIVE" | "PAUSED" | "COMPLETED">("ACTIVE");
   const [slugCustomized, setSlugCustomized] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -103,7 +103,7 @@ export function AdminProgramsPage() {
     setFullDescription("");
     setIcon("Pill");
     setTargetDzongkhags("All 20 Dzongkhags");
-    setBeneficiariesReached("780,000+ citizens");
+    setBeneficiariesReached("All 205 Gewog Health Units");
     setStatus("ACTIVE");
     setSlugCustomized(false);
     setModalOpen(true);
@@ -117,7 +117,7 @@ export function AdminProgramsPage() {
     setFullDescription(p.fullDescription);
     setIcon(p.icon || "Pill");
     setTargetDzongkhags(p.targetDzongkhags || "All 20 Dzongkhags");
-    setBeneficiariesReached(p.beneficiariesReached || "780,000+ citizens");
+    setBeneficiariesReached(p.beneficiariesReached || "All 205 Gewog Health Units");
     setStatus((p.status as any) || "ACTIVE");
     setSlugCustomized(true);
     setModalOpen(true);
@@ -259,8 +259,8 @@ export function AdminProgramsPage() {
               <Users className="h-6 w-6" />
             </div>
             <div>
-              <div className="text-2xl font-black text-slate-900 font-mono">780,000+</div>
-              <div className="text-xs font-bold text-slate-500">Protected Citizens Nationwide</div>
+              <div className="text-2xl font-black text-slate-900 font-mono">205</div>
+              <div className="text-xs font-bold text-slate-500">Gewog Health Units Covered</div>
             </div>
           </div>
         </div>
@@ -501,7 +501,7 @@ export function AdminProgramsPage() {
                       required
                       value={beneficiariesReached}
                       onChange={(e) => setBeneficiariesReached(e.target.value)}
-                      placeholder="e.g. 780,000+ citizens"
+                      placeholder="e.g. All 205 Gewog Health Units"
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>

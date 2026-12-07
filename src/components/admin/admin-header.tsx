@@ -19,55 +19,55 @@ const routeTitles: Record<string, { title: string; subtitle: string }> = {
     subtitle: "Manage newsletter subscriptions and consent status.",
   },
   "/admin/programs": {
-    title: "Programs",
-    subtitle: "Manage the program information shown on the public site.",
+    title: "Impact & Commodities",
+    subtitle: "Manage the 438 essential medicines, 110 so-wai rigpa formulations & vaccine programmes.",
   },
   "/admin/news": {
-    title: "News & events",
+    title: "News, Events & Notices",
     subtitle: "Publish press releases, vaccine campaigns, and institutional announcements.",
   },
   "/admin/reports": {
-    title: "Reports",
-    subtitle: "Upload annual reports, RAA audited statements, and research publications.",
+    title: "Reports & Audits",
+    subtitle: "Upload annual reports, financial reports, RAA audited statements, and publications.",
   },
   "/admin/policies": {
-    title: "Policies",
+    title: "Policies & Charters",
     subtitle: "Manage foundational charters, procurement guidelines, and ethics policies.",
   },
   "/admin/trustees": {
-    title: "Board of directors",
-    subtitle: "Oversee high-level fiduciary governors, royal appointees, and leadership bios.",
+    title: "Board & AMC Directory",
+    subtitle: "Manage Board of Directors, Asset Management Committee members, bios & portraits.",
   },
   "/admin/faqs": {
     title: "FAQs",
     subtitle:
-      "Manage public guidance on donation matching, medicine access, and healthcare programs.",
+      "Manage public guidance on donations, medicine access, and healthcare programs.",
   },
   "/admin/metrics": {
-    title: "Impact metrics",
-    subtitle: "Control public homepage impact figures, vaccination stats, and citizens reached.",
+    title: "Homepage Stats (5)",
+    subtitle: "Control the 5 official impact statistics displayed on the public Homepage.",
   },
   "/admin/milestones": {
-    title: "Our Story timeline",
+    title: "Our Story Timeline",
     subtitle:
-      "Curate institutional history, royal charter promulgations, and endowment milestones.",
+      "Curate institutional history, Royal Charter milestones, and endowment progress.",
   },
   "/admin/settings": {
-    title: "Settings",
-    subtitle: "Manage site details, payment options and operational settings.",
+    title: "Site & Contact Settings",
+    subtitle: "Manage Lower Motithang address, phones, WhatsApp, payment options & social links.",
   },
   "/admin/pages": {
-    title: "Pages",
-    subtitle: "Choose a page, edit its content blocks, preview and publish changes.",
+    title: "All Pages & Managers",
+    subtitle: "Browse every public page, edit its content blocks, or jump to its data manager.",
   },
   "/admin/page-editor": {
-    title: "Page editor",
-    subtitle: "Edit page blocks, preview responsive layouts and publish changes.",
+    title: "Visual Page Editor",
+    subtitle: "Edit page titles, SEO descriptions & sections, preview and publish live.",
   },
   "/admin/procurement": {
-    title: "Procurement",
+    title: "Vacancies & Tenders",
     subtitle:
-      "Manage international bidding tenders, cold-chain handover steps & statutory procurement documents.",
+      "Manage open vacancies, procurement tenders & Window Financing workflow steps.",
   },
   "/admin/gallery": {
     title: "Gallery",
@@ -115,11 +115,11 @@ export function AdminHeader({ onToggleMenu }: { onToggleMenu: () => void }) {
       <div className="flex items-center gap-2 sm:gap-3">
         <Link
           to="/admin/pages"
-          className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 shadow-xs hover:shadow-md transition-all active:scale-95"
+          className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs transition-all active:scale-95"
           title="Open pages and page editor"
         >
-          <Sparkles className="h-3.5 w-3.5 fill-slate-950" />
-          <span>Pages & editor</span>
+          <Sparkles className="h-3.5 w-3.5" />
+          <span>Pages & Editor</span>
         </Link>
 
         <Link

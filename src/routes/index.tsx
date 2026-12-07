@@ -212,41 +212,44 @@ function HomePage() {
       .catch(() => {});
   }, []);
 
+  const customHomeSections = (loaderData?.customPage as { sections?: PageBlockSection[] } | null)?.sections || [];
+  const customPillars = customHomeSections.find((s) => s.id === "home-pillars")?.items || [];
+
   const localizedQuickLinks = [
     {
       icon: Pill,
-      label: t("ql_essential_meds", "National Essential Medicines"),
-      sub: t("ql_essential_meds_sub", "438 Modern Formulations"),
+      label: (!isDzongkha && customPillars[0]?.title) || t("ql_essential_meds", "National Essential Medicines"),
+      sub: (!isDzongkha && customPillars[0]?.description) || t("ql_essential_meds_sub", "438 Modern Formulations"),
       color: "bg-soft-blue text-primary",
-      to: "/our-work",
+      to: customPillars[0]?.url || "/our-impact",
     },
     {
       icon: Syringe,
-      label: t("ql_vaccine_sec", "Vaccine Security"),
-      sub: t("ql_vaccine_sec_sub", "100% Childhood & Flu"),
+      label: (!isDzongkha && customPillars[1]?.title) || t("ql_vaccine_sec", "Vaccine Security"),
+      sub: (!isDzongkha && customPillars[1]?.description) || t("ql_vaccine_sec_sub", "100% Childhood & Flu"),
       color: "bg-amber-50 text-amber-800 border border-amber-200/60",
-      to: "/our-work",
+      to: customPillars[1]?.url || "/our-impact",
     },
     {
       icon: Sparkles,
-      label: t("ql_traditional_med", "Traditional Medicine"),
-      sub: t("ql_traditional_med_sub", "110 so-wai rigpa formulations"),
+      label: (!isDzongkha && customPillars[2]?.title) || t("ql_traditional_med", "Traditional Medicine"),
+      sub: (!isDzongkha && customPillars[2]?.description) || t("ql_traditional_med_sub", "110 so-wai rigpa formulations"),
       color: "bg-soft-green text-[oklch(0.45_0.15_155)]",
-      to: "/our-work",
+      to: customPillars[2]?.url || "/our-impact",
     },
     {
       icon: ShieldCheck,
-      label: isDzongkha ? "ཡོངས་ཁྱབ་ཐོབ་སྐལ།" : "Universal Access",
-      sub: isDzongkha ? "༡༠༠% རིན་མེད་ཞབས་ཏོག" : "100% Free at Point of Care",
+      label: (!isDzongkha && customPillars[3]?.title) || (isDzongkha ? "ཡོངས་ཁྱབ་ཐོབ་སྐལ།" : "Universal Access"),
+      sub: (!isDzongkha && customPillars[3]?.description) || (isDzongkha ? "༡༠༠% རིན་མེད་ཞབས་ཏོག" : "100% Free at Point of Care"),
       color: "bg-emerald-50 text-emerald-800 border border-emerald-200/60",
-      to: "/our-work",
+      to: customPillars[3]?.url || "/our-impact",
     },
     {
       icon: Coins,
-      label: t("ql_window_financing", "Window Financing"),
-      sub: isDzongkha ? "བཞི་དཔྱའི་མ་དངུལ་བཀྲམ་སྤེལ།" : "Quarterly Releases",
+      label: (!isDzongkha && customPillars[4]?.title) || t("ql_window_financing", "Window Financing"),
+      sub: (!isDzongkha && customPillars[4]?.description) || (isDzongkha ? "བཞི་དཔྱའི་མ་དངུལ་བཀྲམ་སྤེལ།" : "Quarterly Releases"),
       color: "bg-teal-50 text-teal-800 border border-teal-200/60",
-      to: "/our-work",
+      to: customPillars[4]?.url || "/resources/window-financing",
     },
   ];
 

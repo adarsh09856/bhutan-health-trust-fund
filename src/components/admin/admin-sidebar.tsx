@@ -42,7 +42,7 @@ interface NavGroup {
 
 const navGroups: NavGroup[] = [
   {
-    groupName: "Overview & engagement",
+    groupName: "Overview & Engagement",
     items: [
       { to: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
       {
@@ -52,55 +52,49 @@ const navGroups: NavGroup[] = [
         badgeKey: "pendingDonations",
       },
       {
-        to: "/admin/inquiries",
-        label: "Inquiries",
-        icon: Mail,
-        badgeKey: "unreadInquiries",
-      },
-      {
         to: "/admin/memberships",
         label: "Memberships",
         icon: UserCheck,
         badgeKey: "pendingMembershipsCount",
       },
+      {
+        to: "/admin/inquiries",
+        label: "Inquiries",
+        icon: Mail,
+        badgeKey: "unreadInquiries",
+      },
       { to: "/admin/subscribers", label: "Subscribers", icon: Users },
     ],
   },
   {
-    groupName: "Programs & reporting",
+    groupName: "Website Pages & Content",
     items: [
-      { to: "/admin/programs", label: "Programs", icon: Activity },
-      { to: "/admin/procurement", label: "Procurement", icon: Scale },
-      { to: "/admin/metrics", label: "Impact metrics", icon: BarChart3 },
-    ],
-  },
-  {
-    groupName: "Public website",
-    items: [
-      { to: "/admin/pages", label: "Pages", icon: Layers },
-      { to: "/admin/page-editor", label: "Page editor", icon: Sparkles },
-      { to: "/admin/news", label: "News & events", icon: Newspaper },
-      { to: "/admin/reports", label: "Reports", icon: FileText },
-      { to: "/admin/policies", label: "Policies", icon: ShieldCheck },
-      { to: "/admin/gallery", label: "Gallery", icon: Camera },
+      { to: "/admin/pages", label: "All Pages & Managers", icon: Layers },
+      { to: "/admin/page-editor", label: "Visual Page Editor", icon: Sparkles },
+      { to: "/admin/metrics", label: "Homepage Stats (5)", icon: BarChart3 },
+      { to: "/admin/programs", label: "Impact & Commodities", icon: Activity },
+      { to: "/admin/news", label: "News, Events & Notices", icon: Newspaper },
+      { to: "/admin/procurement", label: "Vacancies & Tenders", icon: Scale },
+      { to: "/admin/reports", label: "Reports & Audits", icon: FileText },
+      { to: "/admin/policies", label: "Policies & Charters", icon: ShieldCheck },
+      { to: "/admin/gallery", label: "Field Photos", icon: Camera },
       { to: "/admin/videos", label: "Videos", icon: Video },
     ],
   },
-
   {
-    groupName: "Governance",
+    groupName: "Governance & History",
     items: [
-      { to: "/admin/trustees", label: "Board of directors", icon: Landmark },
-      { to: "/admin/milestones", label: "Our Story timeline", icon: History },
+      { to: "/admin/trustees", label: "Board & AMC Directory", icon: Landmark },
+      { to: "/admin/milestones", label: "Our Story Timeline", icon: History },
       { to: "/admin/faqs", label: "FAQs", icon: HelpCircle },
     ],
   },
   {
     groupName: "Administration",
     items: [
-      { to: "/admin/users", label: "Users & roles", icon: UserCheck },
-      { to: "/admin/audit-logs", label: "Audit logs", icon: ShieldAlert },
-      { to: "/admin/settings", label: "Settings", icon: Sliders },
+      { to: "/admin/settings", label: "Site & Contact Settings", icon: Sliders },
+      { to: "/admin/users", label: "Users & Roles", icon: UserCheck },
+      { to: "/admin/audit-logs", label: "Audit Logs", icon: ShieldAlert },
     ],
   },
 ];
@@ -116,10 +110,9 @@ export function AdminSidebar({ onClose }: { onClose?: () => void }) {
     ),
   }));
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
-    "Overview & engagement": true,
-    "Programs & reporting": true,
-    "Public website": true,
-    Governance: true,
+    "Overview & Engagement": true,
+    "Website Pages & Content": true,
+    "Governance & History": true,
     Administration: true,
   });
   const [counts, setCounts] = useState<{

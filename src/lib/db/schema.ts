@@ -102,7 +102,7 @@ export const programs = pgTable("programs", {
   fullDescription: text("full_description").notNull(),
   icon: text("icon").notNull().default("Pill"),
   targetDzongkhags: text("target_dzongkhags").notNull().default("All 20 Dzongkhags"),
-  beneficiariesReached: text("beneficiaries_reached").notNull().default("780,000+ citizens"),
+  beneficiariesReached: text("beneficiaries_reached").notNull().default("All 205 Gewog Health Units"),
   status: text("status").notNull().default("ACTIVE"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });

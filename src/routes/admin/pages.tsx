@@ -9,6 +9,7 @@ import {
   resetAdminPageToDefault,
 } from "@/lib/api/admin.functions";
 import type { CustomPage } from "@/lib/db/schema";
+import { defaultCorePages, PAGE_DATA_MANAGERS, getPublicPathForSlug } from "@/lib/db/default-pages";
 import {
   Layers,
   Plus,
@@ -27,65 +28,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-const pageDataManagers: Record<string, Array<{ label: string; href: string }>> = {
-  home: [
-    { label: "Impact metrics", href: "/admin/metrics" },
-    { label: "News", href: "/admin/news" },
-    { label: "Settings", href: "/admin/settings" },
-  ],
-  about: [
-    { label: "Board & Secretariat", href: "/admin/trustees" },
-    { label: "Milestones", href: "/admin/milestones" },
-  ],
-  "about-organization": [
-    { label: "Board & governance", href: "/admin/trustees" },
-    { label: "Page sections", href: "/admin/page-editor?slug=about-organization" },
-  ],
-  "about-trustees": [{ label: "Board directory", href: "/admin/trustees" }],
-  "about-committees": [{ label: "Board & AMC members", href: "/admin/trustees" }],
-  "about-secretariat": [{ label: "Secretariat profiles", href: "/admin/trustees" }],
-  "our-story": [{ label: "Milestones", href: "/admin/milestones" }],
-  "our-work": [
-    { label: "Programs", href: "/admin/programs" },
-    { label: "Metrics", href: "/admin/metrics" },
-    { label: "Procurement", href: "/admin/procurement" },
-  ],
-  "our-impact": [
-    { label: "Programs", href: "/admin/programs" },
-    { label: "Metrics", href: "/admin/metrics" },
-    { label: "Procurement", href: "/admin/procurement" },
-  ],
-  reports: [{ label: "Reports", href: "/admin/reports" }],
-  policies: [{ label: "Policies", href: "/admin/policies" }],
-  contact: [
-    { label: "FAQs", href: "/admin/faqs" },
-    { label: "Inquiries", href: "/admin/inquiries" },
-    { label: "Settings", href: "/admin/settings" },
-  ],
-  news: [
-    { label: "News", href: "/admin/news" },
-    { label: "Gallery", href: "/admin/gallery" },
-    { label: "Videos", href: "/admin/videos" },
-  ],
-  "news-events": [{ label: "Events & notices", href: "/admin/news" }],
-  "news-announcements": [{ label: "Announcements", href: "/admin/news" }],
-  "news-careers": [{ label: "Procurement notices", href: "/admin/procurement" }],
-  resources: [{ label: "Reports & documents", href: "/admin/reports" }],
-  "resources-annual-reports": [{ label: "Annual reports", href: "/admin/reports" }],
-  "resources-audit-reports": [{ label: "Audit reports", href: "/admin/reports" }],
-  "resources-advocacy": [{ label: "Publications", href: "/admin/reports" }],
-  "window-financing": [{ label: "Procurement workflow", href: "/admin/procurement" }],
-  "resources-window-financing": [{ label: "Procurement workflow", href: "/admin/procurement" }],
-  donate: [
-    { label: "Donations", href: "/admin/donations" },
-    { label: "Payment settings", href: "/admin/settings" },
-  ],
-  "get-involved": [
-    { label: "Donations", href: "/admin/donations" },
-    { label: "Memberships", href: "/admin/memberships" },
-  ],
-  "track-donation": [{ label: "Donations", href: "/admin/donations" }],
-};
+const HIDDEN_ALIAS_SLUGS = new Set(["our-work", "resources-window-financing", "get-involved"]);
 
 export const Route = createFileRoute("/admin/pages")({
   head: () => ({
@@ -177,44 +120,27 @@ export function AdminPagesList() {
     }
   };
 
-  const DEFAULT_CORE_PAGES_FALLBACK = [
-    { slug: "home", title: "Home Page", metaDescription: "Bhutan Health Trust Fund — Healthy People, Stronger Bhutan" },
-    { slug: "about", title: "About Us (Main Institutional Overview)", metaDescription: "Founding history, Royal Charter mandate & Board of Directors" },
-    { slug: "about-organization", title: "About: Organization & Mandate", metaDescription: "Statutory founding under the Royal Charter, Article 9 constitutional rights & Vision/Mission" },
-    { slug: "about-trustees", title: "About: Board of Directors", metaDescription: "High-level ministerial governance, Board of Directors directory & fiduciary oversight" },
-    { slug: "about-committees", title: "About: Asset Management & Audit Committees", metaDescription: "Investment Policy Statement (IPS) guidelines and capital preservation" },
-    { slug: "about-secretariat", title: "About: Secretariat & Organogram", metaDescription: "Annexure 1 operational organogram and administrative divisions" },
-    { slug: "our-story", title: "Our Story & Historical Milestones", metaDescription: "The founding chronicle of Bhutan Health Trust Fund and official milestones" },
-    { slug: "our-work", title: "Our Impact & Healthcare Commodities", metaDescription: "438 Essential Modern Medicines, 110 Traditional Formulations & 4 Key Routine Vaccines" },
-    { slug: "resources", title: "Resources: Official Documents & Audits", metaDescription: "Official statutory archive and RAA certified financial statements" },
-    { slug: "window-financing", title: "Resources: Window Financing Protocol", metaDescription: "Quarterly commodity requisition mechanism and MOF fund releases" },
-    { slug: "donate", title: "Donate & Support", metaDescription: "Sustain universal healthcare with essential medicines and vaccines" },
-    { slug: "news", title: "News & Media Bulletins", metaDescription: "Official press releases, field dispatches & procurement communiqués" },
-    { slug: "track-donation", title: "Track Donation & Tax Voucher", metaDescription: "Contribution ledger verification and DRC tax exemption vouchers (Reg. E-73)" },
-    { slug: "reports", title: "Reports & Financial Audits", metaDescription: "Annual reports and RAA certified statutory financial statements" },
-    { slug: "policies", title: "Governance & Policies", metaDescription: "Trust regulations, procurement ethics & whistleblower protections" },
-    { slug: "contact", title: "Contact Secretariat", metaDescription: "Citizen inquiries, donor consultations & Thimphu HQ contact" },
-  ];
-
-  const allDisplayPages = [...pages];
-  DEFAULT_CORE_PAGES_FALLBACK.forEach((dp, idx) => {
-    if (!allDisplayPages.some((p) => p.slug.toLowerCase() === dp.slug.toLowerCase())) {
-      allDisplayPages.push({
-        id: -100 - idx,
-        slug: dp.slug,
-        title: dp.title,
-        metaDescription: dp.metaDescription,
-        sectionsJson: "[]",
-        status: "published",
-        isSystemPage: true,
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      });
-    }
-  });
+  const allDisplayPages = pages.filter((p) => !HIDDEN_ALIAS_SLUGS.has(p.slug.toLowerCase()));
+  defaultCorePages
+    .filter((dp) => !HIDDEN_ALIAS_SLUGS.has(dp.slug.toLowerCase()))
+    .forEach((dp, idx) => {
+      if (!allDisplayPages.some((p) => p.slug.toLowerCase() === dp.slug.toLowerCase())) {
+        allDisplayPages.push({
+          id: -100 - idx,
+          slug: dp.slug,
+          title: dp.title,
+          metaDescription: dp.metaDescription,
+          sectionsJson: JSON.stringify(dp.sections || []),
+          status: "published",
+          isSystemPage: true,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        });
+      }
+    });
 
   const isCorePageSlug = (slug: string) =>
-    DEFAULT_CORE_PAGES_FALLBACK.some((dp) => dp.slug.toLowerCase() === slug.toLowerCase());
+    defaultCorePages.some((dp) => dp.slug.toLowerCase() === slug.toLowerCase());
 
   const filtered = allDisplayPages.filter(
     (p) =>
@@ -233,24 +159,14 @@ export function AdminPagesList() {
     } catch {}
 
     const isCore = page.isSystemPage || isCorePageSlug(page.slug);
-    const pageManagers = pageDataManagers[page.slug] || [];
+    const pageManagers = PAGE_DATA_MANAGERS[page.slug] || [];
     const updatedAt = new Date(page.updatedAt);
     const updatedLabel = page.id < 0
       ? "No saved CMS changes"
       : Number.isNaN(updatedAt.getTime())
         ? "Update time unavailable"
         : `Saved ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(updatedAt)}`;
-    let publicUrl = `/p/${page.slug}`;
-    if (page.slug === "home") publicUrl = "/";
-    else if (page.slug === "about-organization") publicUrl = "/about/organization";
-    else if (page.slug === "about-trustees") publicUrl = "/about/trustees";
-    else if (page.slug === "about-committees") publicUrl = "/about/committees";
-    else if (page.slug === "about-secretariat") publicUrl = "/about/secretariat";
-    else if (page.slug === "window-financing") publicUrl = "/resources/window-financing";
-    else if (page.slug === "resources") publicUrl = "/resources";
-    else if (page.slug === "donate") publicUrl = "/donate";
-    else if (page.slug === "our-work") publicUrl = "/our-impact";
-    else if (isCore) publicUrl = `/${page.slug}`;
+    const publicUrl = getPublicPathForSlug(page.slug, isCore);
 
     return (
       <div
@@ -365,7 +281,7 @@ export function AdminPagesList() {
             className="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-1.5 rounded-lg text-xs transition-all shadow-2xs"
           >
             <Edit3 className="h-3.5 w-3.5" />
-            <span>Edit saved blocks</span>
+            <span>Edit Page</span>
           </Link>
         </div>
       </div>
@@ -376,17 +292,17 @@ export function AdminPagesList() {
     <AdminShell>
       <div className="space-y-8">
         {/* Header Ribbon */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-6 rounded-2xl border border-slate-700/80 text-white shadow-xl">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs">
           <div>
-            <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">
-              <Sparkles className="h-4 w-4" />
-              <span>Public content directory</span>
+            <div className="flex items-center gap-2 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-1">
+              <Globe className="h-4 w-4" />
+              <span>Website Pages & Layout Manager</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-slate-900">
               Pages & Content Managers
             </h1>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl font-sans">
-              Manage saved page blocks here. Use each page’s linked manager for live records such as board members, metrics, programs, reports, and news.
+            <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl font-sans">
+              Edit page sections, SEO titles, or jump directly to the live manager for Board members, metrics, programs, reports, memberships, and news.
             </p>
           </div>
 
@@ -394,7 +310,7 @@ export function AdminPagesList() {
             <button
               type="button"
               onClick={() => setCreateModalOpen(true)}
-              className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2.5 rounded-xl shadow-lg hover:shadow-amber-500/20 transition-all text-xs uppercase tracking-wide cursor-pointer"
+              className="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 rounded-xl shadow-xs transition-all text-xs uppercase tracking-wide cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Add Custom Page</span>

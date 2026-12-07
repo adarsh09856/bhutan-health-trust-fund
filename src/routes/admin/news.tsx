@@ -367,6 +367,9 @@ export function AdminNewsPage() {
                     >
                       <option value="Immunization">Immunization & Vaccines</option>
                       <option value="Essential Medicines">Essential Medicines</option>
+                      <option value="Traditional Medicine">Traditional Medicine (so-wai rigpa)</option>
+                      <option value="Announcement">Official Announcement</option>
+                      <option value="Event">Events & Commemorations</option>
                       <option value="Governance">Governance & Audits</option>
                       <option value="Partnership">Global Partnerships</option>
                       <option value="Community">Community Healthcare</option>

@@ -434,7 +434,7 @@ export const createAdminProgram = createServerFn({ method: "POST" })
       fullDescription: z.string().min(10),
       icon: z.string().default("Pill"),
       targetDzongkhags: z.string().default("All 20 Dzongkhags"),
-      beneficiariesReached: z.string().default("780,000+ citizens"),
+      beneficiariesReached: z.string().default("All 205 Gewog Health Units"),
       status: z.enum(["ACTIVE", "PAUSED", "COMPLETED"]).default("ACTIVE"),
     }),
   )
@@ -1788,7 +1788,7 @@ export const saveQuickSectionEdit = createServerFn({ method: "POST" })
     await db.savePage(slug, {
       title: pageTitle,
       sectionsJson: JSON.stringify(sections),
-      status: "published",
+      status: page?.status || "published",
     });
 
     // Record audit log

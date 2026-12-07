@@ -339,7 +339,7 @@ export function AdminDonationsPage() {
               className="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none"
             >
               <option value="ALL">All Payment Modes</option>
-              <option value="CASH">Cash Remittance (Kawajangsa)</option>
+              <option value="CASH">Cash Remittance (Lower Motithang)</option>
               <option value="CHEQUE">Bank Cheque / Draft</option>
               <option value="MBOB">MBOB Mobile Banking</option>
               <option value="BNB_PAY">BNB Pay / MPAY</option>
@@ -900,7 +900,7 @@ export function AdminDonationsPage() {
                     rows={2}
                     value={offlineMessage}
                     onChange={(e) => setOfflineMessage(e.target.value)}
-                    placeholder="e.g. Cheque #492819 deposited to BOB Kawajangsa Account"
+                    placeholder="e.g. Cheque #492819 deposited to BOB Thimphu Account"
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
                   />
                 </div>

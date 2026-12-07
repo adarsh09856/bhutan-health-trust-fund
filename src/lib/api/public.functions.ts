@@ -557,5 +557,12 @@ export const getPublicPage = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const page = await db.getPageBySlug(data.slug);
     if (!page || page.status !== "published") return null;
-    return page;
+    let sections: any[] = [];
+    try {
+      const parsed = JSON.parse(page.sectionsJson);
+      if (Array.isArray(parsed)) sections = parsed;
+    } catch {
+      sections = [];
+    }
+    return { ...page, sections };
   });

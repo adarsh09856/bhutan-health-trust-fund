@@ -131,29 +131,31 @@ export function AdminDashboardPage() {
     PublicDonations: item.amount,
   }));
 
-  const statutoryZones = [
-    { zone: "Western Zone (6 Dzongkhags)", desc: "Thimphu, Paro, Haa, Samtse, Chhukha, Gasa", coverage: "100% Statutory Coverage" },
-    { zone: "Central Zone (4 Dzongkhags)", desc: "Punakha, Wangdue Phodrang, Trongsa, Bumthang", coverage: "100% Statutory Coverage" },
-    { zone: "Southern Zone (4 Dzongkhags)", desc: "Sarpang, Tsirang, Dagana, Zhemgang", coverage: "100% Statutory Coverage" },
-    { zone: "Eastern Zone (6 Dzongkhags)", desc: "Mongar, Lhuentse, Trashigang, Yangtse, Pemagatshel, S/Jongkhar", coverage: "100% Statutory Coverage" },
+  const quickManageModules = [
+    { title: "Pages & Layout Editor", desc: "Home, About Us, Organogram, Our Impact", to: "/admin/pages", badge: "CMS" },
+    { title: "Board of Directors & AMC", desc: "Manage member profiles, bios & portraits", to: "/admin/trustees", badge: "Governance" },
+    { title: "Impact Metrics", desc: "Control the 5 Homepage statistic cards", to: "/admin/metrics", badge: "Home Stats" },
+    { title: "News, Events & Notices", desc: "Publish bulletins, events & announcements", to: "/admin/news", badge: "Media" },
+    { title: "Membership Applications", desc: "Review Institutional & Individual requests", to: "/admin/memberships", badge: "Portal" },
+    { title: "Contact & Site Settings", desc: "Lower Motithang address, phones & payments", to: "/admin/settings", badge: "Global" },
   ];
 
   return (
     <AdminShell>
       <div className="space-y-8 pb-12">
-        {/* Top Fiduciary Overview Banner */}
-        <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 rounded-3xl p-6 sm:p-8 text-white border border-slate-800 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+        {/* Top Clean Executive Banner */}
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
-              <span>Royal Charter Sovereign Fiduciary Ledger</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200/80">
+              <ShieldCheck className="h-4 w-4 text-emerald-700" />
+              <span>BHTF Operations & Content Hub</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-              Executive Health Trust Overview
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+              Executive Trust Dashboard
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl font-normal leading-relaxed">
-              Supervising perpetual healthcare endowment allocations, public donation pledges, and
-              fiduciary fund management for universal primary healthcare.
+            <p className="text-xs sm:text-sm text-slate-600 max-w-2xl font-normal leading-relaxed">
+              Manage website pages, Board & Secretariat profiles, donations, memberships, and
+              public inquiries from one unified workspace.
             </p>
           </div>
 
@@ -165,12 +167,12 @@ export function AdminDashboardPage() {
                 fetchAnalytics();
               }}
               disabled={refreshing}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer active:scale-95 disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition cursor-pointer active:scale-95 disabled:opacity-50 shadow-xs"
             >
               <RefreshCw
-                className={`h-4 w-4 ${refreshing ? "animate-spin text-emerald-400" : ""}`}
+                className={`h-4 w-4 ${refreshing ? "animate-spin text-white" : ""}`}
               />
-              <span>Sync Live Ledger</span>
+              <span>Refresh Data</span>
             </button>
           </div>
         </div>
@@ -403,45 +405,38 @@ export function AdminDashboardPage() {
                 </div>
               </div>
 
-              {/* Statutory Healthcare Zone Universal Coverage (5 Cols) */}
+              {/* Quick Content & Website Management (5 Cols) */}
               <div className="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4 flex flex-col justify-between">
                 <div>
                   <div className="border-b pb-4">
                     <h3 className="text-base font-extrabold text-slate-900">
-                      Sovereign Healthcare Coverage
+                      Website Content & Modules
                     </h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Statutory universal health financing across all 4 zones.
+                      Jump directly to edit any public page or governance directory.
                     </p>
                   </div>
 
-                  <div className="space-y-3 pt-4">
-                    {statutoryZones.map((sz, idx) => (
-                      <div
-                        key={idx}
-                        className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/70 space-y-1.5"
+                  <div className="space-y-2.5 pt-4">
+                    {quickManageModules.map((mod) => (
+                      <Link
+                        key={mod.to}
+                        to={mod.to}
+                        className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-slate-200/80 hover:border-emerald-300 hover:bg-emerald-50/40 transition group"
                       >
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="font-extrabold text-slate-900">{sz.zone}</span>
-                          <span className="font-mono text-[10px] font-bold text-emerald-800 bg-emerald-100/90 px-2 py-0.5 rounded-full">
-                            {sz.coverage}
-                          </span>
+                        <div>
+                          <div className="text-xs font-bold text-slate-900 group-hover:text-emerald-900">
+                            {mod.title}
+                          </div>
+                          <div className="text-[11px] text-slate-500 mt-0.5">{mod.desc}</div>
                         </div>
-                        <p className="text-[11px] text-slate-600 leading-tight">
-                          {sz.desc}
-                        </p>
-                      </div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 group-hover:bg-emerald-100 group-hover:text-emerald-800 shrink-0">
+                          {mod.badge}
+                        </span>
+                      </Link>
                     ))}
                   </div>
                 </div>
-
-                <Link
-                  to="/admin/programs"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-2xl transition cursor-pointer mt-4"
-                >
-                  <Activity className="h-4 w-4 text-emerald-700" />
-                  <span>Inspect All 6 Commodity Streams</span>
-                </Link>
               </div>
             </div>
 

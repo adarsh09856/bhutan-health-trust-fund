@@ -378,7 +378,12 @@ function TrusteesPage() {
         </div>}
       </section>
 
-      <PageRenderer sections={(loaderData?.customPage?.sections || []) as PageBlockSection[]} pageSlug="about-trustees" />
+      <PageRenderer
+        sections={((loaderData?.customPage?.sections || []) as PageBlockSection[]).filter(
+          (section) => section.type !== "hero",
+        )}
+        pageSlug="about-trustees"
+      />
 
       {/* Floating Bottom Sub-pages Navigation Capsule */}
       <AboutBottomCapsule />

@@ -168,7 +168,7 @@ class PersistentStore {
       fullDescription: pr.fullDescription,
       icon: pr.icon || "Pill",
       targetDzongkhags: pr.targetDzongkhags || "All 20 Dzongkhags",
-      beneficiariesReached: pr.beneficiariesReached || "780,000+ citizens",
+      beneficiariesReached: pr.beneficiariesReached || "All 205 Gewog Health Units",
       status: pr.status || "ACTIVE",
       createdAt: now,
     }));
@@ -524,7 +524,7 @@ class PersistentStore {
       fullDescription: program.fullDescription || "",
       icon: program.icon || "Pill",
       targetDzongkhags: program.targetDzongkhags || "All 20 Dzongkhags",
-      beneficiariesReached: program.beneficiariesReached || "780,000+ citizens",
+      beneficiariesReached: program.beneficiariesReached || "All 205 Gewog Health Units",
       status: program.status || "ACTIVE",
       createdAt: new Date(),
     };

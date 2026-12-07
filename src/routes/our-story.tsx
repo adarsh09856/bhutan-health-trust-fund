@@ -349,7 +349,12 @@ function OurStoryPage() {
         </div>
       </section>
 
-      <PageRenderer sections={(loaderData?.page?.sections || []) as PageBlockSection[]} pageSlug="our-story" />
+      <PageRenderer
+        sections={((loaderData?.page?.sections || []) as PageBlockSection[]).filter(
+          (section) => section.type !== "hero",
+        )}
+        pageSlug="our-story"
+      />
 
       {/* 4. Action Banner */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

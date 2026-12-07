@@ -375,7 +375,7 @@ export function AdminMetricsPage() {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. 780,000+ or 99.8%"
+                      placeholder="e.g. Nu. 4.8B+ or 438 + 110"
                       value={value}
                       onChange={(e) => setValue(e.target.value)}
                       className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-bold"

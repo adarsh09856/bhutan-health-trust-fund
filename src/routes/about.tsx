@@ -46,6 +46,29 @@ function AboutRouteComponent() {
 function AboutUsMainPage({ sections }: { sections: PageBlockSection[] }) {
   const { t, isDzongkha } = useLanguage();
   const [isExpanded, setIsExpanded] = useState(false);
+  const narrativeOverride = sections.find((s) => s.id === "about-narrative");
+  const tenetsOverride = sections.find((s) => s.id === "about-tenets");
+  const extraSections = sections.filter(
+    (s) => s.type !== "hero" && !["about-hero", "about-narrative", "about-tenets"].includes(s.id),
+  );
+  const mandateText =
+    (!isDzongkha && tenetsOverride?.items?.[0]?.description) ||
+    t(
+      "tenet_mandate_text",
+      "To ensure sustainable financing for essential medicines and vaccines through prudent fund management and responsible investment.",
+    );
+  const visionText =
+    (!isDzongkha && tenetsOverride?.items?.[1]?.description) ||
+    t(
+      "tenet_vision_text",
+      "A Bhutan where every citizen has uninterrupted access to essential medicines and vaccines, now and for generations to come.",
+    );
+  const missionText =
+    (!isDzongkha && tenetsOverride?.items?.[2]?.description) ||
+    t(
+      "tenet_mission_text",
+      "To mobilise, invest, and prudently manage a dedicated health endowment to generate sustainable income for financing essential medicines, vaccines, and related health supplies.",
+    );
 
   return (
     <div className="space-y-12 sm:space-y-16 pb-28 sm:pb-36 bg-[#FAF8F3]">
@@ -59,12 +82,29 @@ function AboutUsMainPage({ sections }: { sections: PageBlockSection[] }) {
           {/* Official Narrative with Read More Expander */}
           <div className="bg-white/85 backdrop-blur-xs rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 shadow-sm space-y-4 max-w-5xl">
             <div id="about-narrative-content" className="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed font-sans">
-              <p className="font-normal text-slate-800">{isExpanded ? t("about_p1") : t("about_p1_preview")}</p>
-              {isExpanded && (
+              {!isDzongkha && narrativeOverride?.content ? (
+                (() => {
+                  const paras = narrativeOverride.content.split(/\n{2,}/).filter(Boolean);
+                  const preview = narrativeOverride.subtitle || paras[0] || t("about_p1_preview");
+                  return (
+                    <>
+                      <p className="font-normal text-slate-800">{isExpanded ? (paras[0] || preview) : preview}</p>
+                      {isExpanded && paras.slice(1).map((p, idx) => (
+                        <p key={idx} className="font-normal text-slate-800 animate-fadeIn">{p}</p>
+                      ))}
+                    </>
+                  );
+                })()
+              ) : (
                 <>
-                  <p className="font-normal text-slate-800 animate-fadeIn">{t("about_p2")}</p>
-                  <p className="font-normal text-slate-800 animate-fadeIn">{t("about_p3")}</p>
-                  <p className="font-normal text-slate-800 animate-fadeIn">{t("about_p4")}</p>
+                  <p className="font-normal text-slate-800">{isExpanded ? t("about_p1") : t("about_p1_preview")}</p>
+                  {isExpanded && (
+                    <>
+                      <p className="font-normal text-slate-800 animate-fadeIn">{t("about_p2")}</p>
+                      <p className="font-normal text-slate-800 animate-fadeIn">{t("about_p3")}</p>
+                      <p className="font-normal text-slate-800 animate-fadeIn">{t("about_p4")}</p>
+                    </>
+                  )}
                 </>
               )}
             </div>
@@ -100,10 +140,7 @@ function AboutUsMainPage({ sections }: { sections: PageBlockSection[] }) {
                 {t("tenet_mandate_title", "Our Mandate")}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-                {t(
-                  "tenet_mandate_text",
-                  "To ensure sustainable financing for essential medicines and vaccines through prudent fund management and responsible investment."
-                )}
+                {mandateText}
               </p>
             </div>
           </div>
@@ -118,10 +155,7 @@ function AboutUsMainPage({ sections }: { sections: PageBlockSection[] }) {
                 {t("tenet_vision_title", "Our Vision")}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-                {t(
-                  "tenet_vision_text",
-                  "A Bhutan where every citizen has uninterrupted access to essential medicines and vaccines, now and for generations to come."
-                )}
+                {visionText}
               </p>
             </div>
           </div>
@@ -136,17 +170,14 @@ function AboutUsMainPage({ sections }: { sections: PageBlockSection[] }) {
                 {t("tenet_mission_title", "Our Mission")}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-                {t(
-                  "tenet_mission_text",
-                  "To mobilise, invest, and prudently manage a dedicated health endowment to generate sustainable income for financing essential medicines, vaccines, and related health supplies."
-                )}
+                {missionText}
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <PageRenderer sections={sections} pageSlug="about" />
+      <PageRenderer sections={extraSections} pageSlug="about" />
 
       {/* Floating Bottom Sub-pages Navigation Capsule */}
       <AboutBottomCapsule />

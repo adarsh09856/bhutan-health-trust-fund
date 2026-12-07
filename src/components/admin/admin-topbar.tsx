@@ -18,10 +18,12 @@ const ROUTE_STUDIO_MAP: Record<string, { label: string; href: string }> = {
   "/about": { label: "About Us Studio", href: "/admin/page-editor?slug=about" },
   "/about/trustees": { label: "Board of Directors Studio", href: "/admin/trustees" },
   "/about/secretariat": { label: "Secretariat Studio", href: "/admin/page-editor?slug=about-secretariat" },
-  "/about/committees": { label: "Committees Studio", href: "/admin/page-editor?slug=about-committees" },
-  "/about/organization": { label: "Organization Studio", href: "/admin/page-editor?slug=about-organization" },
+  "/about/committees": { label: "Asset Management Committee", href: "/admin/page-editor?slug=about-committees" },
+  "/about/organization": { label: "Organogram Studio", href: "/admin/page-editor?slug=about-organization" },
   "/our-story": { label: "Milestones Studio", href: "/admin/milestones" },
   "/our-impact": { label: "Impact & Metrics Studio", href: "/admin/metrics" },
+  "/membership/institutional": { label: "Memberships Studio", href: "/admin/memberships" },
+  "/membership/individual": { label: "Memberships Studio", href: "/admin/memberships" },
   "/resources": { label: "Reports & Audits Studio", href: "/admin/reports" },
   "/resources/advocacy": { label: "Advocacy Studio", href: "/admin/reports" },
   "/resources/annual-reports": { label: "Annual Reports Studio", href: "/admin/reports" },
@@ -97,6 +99,8 @@ export function AdminTopBar() {
       currentStudio = { label: "News Studio", href: "/admin/news" };
     } else if (location.pathname.startsWith("/resources")) {
       currentStudio = { label: "Reports Studio", href: "/admin/reports" };
+    } else if (location.pathname.startsWith("/membership")) {
+      currentStudio = { label: "Memberships Studio", href: "/admin/memberships" };
     } else if (location.pathname.startsWith("/about")) {
       currentStudio = { label: "About Studio", href: "/admin/page-editor?slug=about" };
     } else {

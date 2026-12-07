@@ -1,6 +1,8 @@
 import { createFileRoute, Link, useRouter, useSearch } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import { useAdminAuth } from "@/lib/admin-auth";
+import { useConfirmation } from "@/components/confirmation-provider";
+import { defaultCorePages, PAGE_DATA_MANAGERS, getPublicPathForSlug } from "@/lib/db/default-pages";
 import {
   getAdminPages,
   getAdminPage,
@@ -38,25 +40,13 @@ interface EditorSearch {
   slug?: string;
 }
 
-const DEFAULT_CORE_PAGES_MENU = [
-  { slug: "home", title: "Home Page", path: "/" },
-  { slug: "about", title: "About Us (Main Institutional Overview)", path: "/about" },
-  { slug: "about-organization", title: "About: Organization & Mandate", path: "/about/organization" },
-  { slug: "about-trustees", title: "About: Board of Directors", path: "/about/trustees" },
-  { slug: "about-committees", title: "About: Asset Management & Committees", path: "/about/committees" },
-  { slug: "about-secretariat", title: "About: Secretariat & Organogram", path: "/about/secretariat" },
-  { slug: "our-story", title: "Our Story & Historical Milestones", path: "/our-story" },
-  { slug: "our-work", title: "Our Impact & Healthcare Commodities", path: "/our-impact" },
-  { slug: "resources", title: "Resources: Official Documents & Audits", path: "/resources" },
-  { slug: "window-financing", title: "Resources: Window Financing Protocol", path: "/resources/window-financing" },
-  { slug: "donate", title: "Donate & Support", path: "/donate" },
-  { slug: "news", title: "News & Media Bulletins", path: "/news" },
-  { slug: "track-donation", title: "Track Donation & Tax Voucher", path: "/track-donation" },
-  { slug: "reports", title: "Reports & Financial Audits", path: "/reports" },
-  { slug: "policies", title: "Governance & Policies", path: "/policies" },
-  { slug: "contact", title: "Contact Secretariat", path: "/contact" },
-  { slug: "specimen", title: "Design System Specimen", path: "/specimen" },
-];
+const DEFAULT_CORE_PAGES_MENU = defaultCorePages
+  .filter((dp) => !["our-work", "resources-window-financing", "get-involved"].includes(dp.slug))
+  .map((dp) => ({
+    slug: dp.slug,
+    title: dp.title,
+    path: getPublicPathForSlug(dp.slug, true),
+  }));
 
 export const Route = createFileRoute("/admin/page-editor")({
   validateSearch: (search: Record<string, unknown>): EditorSearch => ({
@@ -73,11 +63,13 @@ export function AdminPageEditor() {
   const activeSlug = slug || "home";
   const router = useRouter();
 
+  const confirm = useConfirmation();
   const { user, isLoading: authLoading } = useAdminAuth();
   const [allPages, setAllPages] = useState<CustomPage[]>([]);
   const [currentPage, setCurrentPage] = useState<CustomPage | null>(null);
   const [sections, setSections] = useState<PageBlockSection[]>([]);
   const [pageTitle, setPageTitle] = useState("");
+  const [metaDescription, setMetaDescription] = useState("");
   const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null);
   const [deviceMode, setDeviceMode] = useState<DeviceMode>("desktop");
   const [isDirty, setIsDirty] = useState(false);
@@ -123,21 +115,23 @@ export function AdminPageEditor() {
   const loadPageData = async (targetSlug: string) => {
     const requestId = ++loadRequestId.current;
     setLoading(true);
-    setCurrentPage(null);
-    setPageTitle("");
-    setSections([]);
-    setSelectedBlockId(null);
-    try {
-      const [pagesList, page] = await Promise.all([
-        getAdminPages(),
-        getAdminPage({ data: { slug: targetSlug } }),
-      ]);
+      setCurrentPage(null);
+      setPageTitle("");
+      setMetaDescription("");
+      setSections([]);
+      setSelectedBlockId(null);
+      try {
+        const [pagesList, page] = await Promise.all([
+          getAdminPages(),
+          getAdminPage({ data: { slug: targetSlug } }),
+        ]);
 
-      if (requestId !== loadRequestId.current) return;
-      setAllPages(pagesList);
-      if (page) {
-        setCurrentPage(page);
-        setPageTitle(page.title);
+        if (requestId !== loadRequestId.current) return;
+        setAllPages(pagesList);
+        if (page) {
+          setCurrentPage(page);
+          setPageTitle(page.title);
+          setMetaDescription(page.metaDescription || "");
         try {
           const parsed = JSON.parse(page.sectionsJson);
           setSections(parsed);
@@ -180,9 +174,9 @@ export function AdminPageEditor() {
     }
   }, [authLoading, user, router]);
 
-  const handlePageSwitch = (newSlug: string) => {
+  const handlePageSwitch = async (newSlug: string) => {
     if (isDirty) {
-      if (!confirm("You have unsaved changes. Discard and switch pages?")) {
+      if (!(await confirm("You have unsaved changes. Discard and switch pages?"))) {
         return;
       }
     }
@@ -235,8 +229,8 @@ export function AdminPageEditor() {
     toast.success("Block duplicated.");
   };
 
-  const handleDelete = (id: string) => {
-    if (!confirm("Are you sure you want to remove this block from the page?")) return;
+  const handleDelete = async (id: string) => {
+    if (!(await confirm("Are you sure you want to remove this block from the page?"))) return;
     setSections((prev) =>
       prev.filter((s) => s.id !== id).map((s, idx) => ({ ...s, order: idx + 1 })),
     );
@@ -266,15 +260,17 @@ export function AdminPageEditor() {
   const handleSaveDraft = async () => {
     setSaving(true);
     try {
-      await saveAdminPageDraft({
+      const saved = await saveAdminPageDraft({
         data: {
           slug: activeSlug,
           title: pageTitle,
+          metaDescription,
           sectionsJson: JSON.stringify(sections),
         },
       });
+      setCurrentPage(saved);
       setIsDirty(false);
-      toast.success("Draft saved successfully.");
+      toast.success("Draft saved safely (public page unchanged until published).");
     } catch {
       toast.error("Failed to save draft.");
     } finally {
@@ -285,15 +281,17 @@ export function AdminPageEditor() {
   const handlePublishLive = async () => {
     setSaving(true);
     try {
-      await publishAdminPage({
+      const published = await publishAdminPage({
         data: {
           slug: activeSlug,
           title: pageTitle,
+          metaDescription,
           sectionsJson: JSON.stringify(sections),
         },
       });
+      setCurrentPage(published);
       setIsDirty(false);
-      toast.success("🚀 Page published live to public site!");
+      toast.success("Page published live to public site!");
     } catch {
       toast.error("Failed to publish page.");
     } finally {
@@ -302,12 +300,12 @@ export function AdminPageEditor() {
   };
 
   const handleReset = async () => {
-    if (!confirm("Reset this page back to its default sovereign layout? Any unsaved edits will be lost.")) {
+    if (!(await confirm("Reset this page back to its default layout? Any unsaved edits will be lost."))) {
       return;
     }
     try {
       await resetAdminPageToDefault({ data: { slug: activeSlug } });
-      toast.success("Page restored to sovereign master template.");
+      toast.success("Page restored to default template.");
       await loadPageData(activeSlug);
     } catch {
       toast.error("Failed to reset page.");
@@ -351,42 +349,42 @@ export function AdminPageEditor() {
 
   if (authLoading || loading || !user) {
     return (
-      <div className="h-screen w-screen bg-slate-950 flex flex-col items-center justify-center text-white gap-3">
-        <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
-        <span className="text-xs font-mono text-slate-400">Loading BHTF Live Customizer...</span>
+      <div className="h-screen w-screen bg-slate-50 flex flex-col items-center justify-center text-slate-900 gap-3">
+        <Loader2 className="h-8 w-8 animate-spin text-emerald-700" />
+        <span className="text-xs font-mono text-slate-500">Loading BHTF Page Editor...</span>
       </div>
     );
   }
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-slate-950 text-slate-100 overflow-hidden select-none">
+    <div className="h-screen w-screen flex flex-col bg-slate-100 text-slate-900 overflow-hidden select-none">
       {/* 1. Master Top Bar */}
-      <header className="h-14 bg-slate-900 border-b border-slate-800 px-4 flex items-center justify-between gap-4 shrink-0 z-30">
+      <header className="h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between gap-4 shrink-0 z-30 shadow-2xs">
         {/* Left: Navigation & Page Selector */}
         <div className="flex items-center gap-3">
           <Link
             to="/admin/pages"
-            className="flex items-center gap-1 text-slate-400 hover:text-white text-xs font-medium px-2 py-1.5 rounded-lg hover:bg-slate-800 transition-colors"
+            className="flex items-center gap-1 text-slate-600 hover:text-slate-950 text-xs font-semibold px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             <span className="hidden sm:inline">All Pages</span>
           </Link>
 
-          <div className="h-4 w-px bg-slate-800 hidden sm:block" />
+          <div className="h-4 w-px bg-slate-200 hidden sm:block" />
 
           {/* Page Selector Dropdown */}
           <div className="relative">
             <select
               value={activeSlug}
               onChange={(e) => handlePageSwitch(e.target.value)}
-              className="bg-slate-800 border border-slate-700 text-white font-bold text-xs rounded-lg px-3 py-1.5 focus:outline-hidden focus:border-amber-500 cursor-pointer"
+              className="bg-slate-50 border border-slate-300 text-slate-900 font-bold text-xs rounded-lg px-3 py-1.5 focus:outline-hidden focus:border-emerald-600 cursor-pointer"
             >
-              <optgroup label="Core Sovereign System Pages">
+              <optgroup label="Core Website Pages">
                 {displayedPages
                   .filter((p) => p.isSystemPage || DEFAULT_CORE_PAGES_MENU.some((dp) => dp.slug === p.slug))
                   .map((p) => (
                     <option key={p.slug} value={p.slug}>
-                      {p.title} ({p.slug === "home" ? "/" : `/${p.slug}`})
+                      {p.title} ({getPublicPathForSlug(p.slug, true)})
                     </option>
                   ))}
               </optgroup>
@@ -411,16 +409,21 @@ export function AdminPageEditor() {
           <button
             type="button"
             onClick={() => setNewPageModalOpen(true)}
-            className="inline-flex items-center gap-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-2.5 py-1.5 rounded-lg text-xs transition-all shadow-xs cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 font-bold px-2.5 py-1.5 rounded-lg text-xs transition-all cursor-pointer shrink-0"
             title="Create a new custom landing page"
           >
-            <Plus className="h-3.5 w-3.5" />
+            <Plus className="h-3.5 w-3.5 text-emerald-700" />
             <span className="hidden xl:inline">New Page</span>
           </button>
 
-          {/* Unsaved Badge */}
+          {/* Status & Unsaved Badge */}
+          {currentPage?.status === "draft" && !isDirty && (
+            <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              Draft Mode
+            </span>
+          )}
           {isDirty && (
-            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">
+            <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300">
               Unsaved Edits
             </span>
           )}
@@ -437,7 +440,7 @@ export function AdminPageEditor() {
             <button
               type="button"
               onClick={handleReset}
-              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-400 hover:text-white text-xs font-medium transition-colors flex items-center gap-1.5"
+              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-600 hover:text-slate-900 text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Reset to Default Template"
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -449,7 +452,7 @@ export function AdminPageEditor() {
             href={publicUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-medium transition-colors flex items-center gap-1.5"
+            className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 hover:text-slate-950 text-xs font-medium transition-colors flex items-center gap-1.5"
             title="Preview Live Page in New Tab"
           >
             <ExternalLink className="h-3.5 w-3.5" />
@@ -460,9 +463,9 @@ export function AdminPageEditor() {
             type="button"
             disabled={saving}
             onClick={handleSaveDraft}
-            className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs border border-slate-700 transition-all disabled:opacity-50 shadow-2xs"
+            className="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 font-semibold px-3 py-1.5 rounded-lg text-xs border border-slate-300 transition-all disabled:opacity-50 cursor-pointer"
           >
-            <Save className="h-3.5 w-3.5 text-slate-400" />
+            <Save className="h-3.5 w-3.5 text-slate-500" />
             <span>Save Draft</span>
           </button>
 
@@ -470,7 +473,7 @@ export function AdminPageEditor() {
             type="button"
             disabled={saving}
             onClick={handlePublishLive}
-            className="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-bold px-4 py-1.5 rounded-lg text-xs uppercase tracking-wider transition-all disabled:opacity-50 shadow-lg hover:shadow-amber-500/20"
+            className="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-1.5 rounded-lg text-xs uppercase tracking-wider transition-all disabled:opacity-50 shadow-xs cursor-pointer"
           >
             {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Rocket className="h-3.5 w-3.5" />}
             <span>Publish Live</span>
@@ -481,7 +484,7 @@ export function AdminPageEditor() {
       {/* 2. Workspace Body: Left Sidebar + Live Canvas */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left Sidebar (Block Tree & Inspector) */}
-        <aside className="w-80 sm:w-96 bg-slate-900 border-r border-slate-800 flex flex-col shrink-0 z-20 overflow-hidden">
+        <aside className="w-80 sm:w-96 bg-white border-r border-slate-200 flex flex-col shrink-0 z-20 overflow-hidden">
           {selectedSection ? (
             <BlockInspector
               section={selectedSection}
@@ -495,21 +498,72 @@ export function AdminPageEditor() {
             />
           ) : (
             <div className="flex-1 flex flex-col overflow-y-auto">
-              {/* Header */}
-              <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-                <div>
-                  <div className="text-[10px] font-mono text-amber-500 uppercase tracking-wider">
-                    Page Layout Hierarchy
+              {/* Page SEO & Linked Data Managers */}
+              <div className="p-4 border-b border-slate-200 space-y-3 bg-slate-50/70">
+                <div className="space-y-1">
+                  <label className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold block">
+                    Page Title
+                  </label>
+                  <input
+                    type="text"
+                    value={pageTitle}
+                    onChange={(e) => {
+                      setPageTitle(e.target.value);
+                      setIsDirty(true);
+                    }}
+                    className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-hidden focus:border-emerald-600"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold block">
+                    SEO Description
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={metaDescription}
+                    onChange={(e) => {
+                      setMetaDescription(e.target.value);
+                      setIsDirty(true);
+                    }}
+                    placeholder="Short page summary for search engines..."
+                    className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:border-emerald-600"
+                  />
+                </div>
+                {(PAGE_DATA_MANAGERS[activeSlug] || []).length > 0 && (
+                  <div className="pt-1 space-y-1.5">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 font-bold block">
+                      Live Data Modules on This Page
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(PAGE_DATA_MANAGERS[activeSlug] || []).map((mgr) => (
+                        <Link
+                          key={mgr.href}
+                          to={mgr.href}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-md transition"
+                        >
+                          <span>{mgr.label} →</span>
+                        </Link>
+                      ))}
+                    </div>
                   </div>
-                  <h3 className="font-serif font-bold text-sm text-white">
-                    {sections.length} Active Blocks
+                )}
+              </div>
+
+              {/* Header */}
+              <div className="p-4 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                  <div className="text-[10px] font-mono text-emerald-700 uppercase tracking-wider font-bold">
+                    Page Sections
+                  </div>
+                  <h3 className="font-serif font-bold text-sm text-slate-900">
+                    {sections.length} Active {sections.length === 1 ? "Block" : "Blocks"}
                   </h3>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setAddBlockModalOpen(true)}
-                  className="inline-flex items-center gap-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-2.5 py-1.5 rounded-md text-xs transition-all shadow-xs"
+                  className="inline-flex items-center gap-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition-all shadow-2xs cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add Block</span>
@@ -526,17 +580,17 @@ export function AdminPageEditor() {
                     <div
                       key={sec.id}
                       onClick={() => setSelectedBlockId(sec.id)}
-                      className="group flex items-center justify-between p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-500/50 cursor-pointer transition-all"
+                      className="group flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-400 cursor-pointer transition-all"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="h-8 w-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
+                        <div className="h-8 w-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
                           <Icon className="h-4 w-4" />
                         </div>
                         <div className="min-w-0">
-                          <div className="text-[10px] font-mono text-slate-400">
+                          <div className="text-[10px] font-mono text-slate-500">
                             #{idx + 1} • {sec.type.replace("_", " ")}
                           </div>
-                          <div className="text-xs font-bold text-white truncate">
+                          <div className="text-xs font-bold text-slate-900 truncate">
                             {sec.title || "Untitled Block"}
                           </div>
                         </div>
@@ -545,10 +599,10 @@ export function AdminPageEditor() {
                       <div className="flex items-center gap-1 shrink-0">
                         {!sec.isVisible && (
                           <span title="Hidden">
-                            <EyeOff className="h-3.5 w-3.5 text-slate-500" />
+                            <EyeOff className="h-3.5 w-3.5 text-slate-400" />
                           </span>
                         )}
-                        <ChevronRight className="h-4 w-4 text-slate-500 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all" />
+                        <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-emerald-700 group-hover:translate-x-0.5 transition-all" />
                       </div>
                     </div>
                   );
@@ -556,7 +610,7 @@ export function AdminPageEditor() {
 
                 {sections.length === 0 && (
                   <div className="p-8 text-center text-slate-500 text-xs">
-                    No blocks on this page yet. Click "Add Block" to start building.
+                    This page is managed primarily via its live modules above. Click "Add Block" to append custom sections.
                   </div>
                 )}
               </div>
@@ -565,7 +619,7 @@ export function AdminPageEditor() {
         </aside>
 
         {/* Right Canvas: Live Viewport */}
-        <main className="flex-1 bg-slate-950 overflow-y-auto relative flex flex-col">
+        <main className="flex-1 bg-slate-200/70 overflow-y-auto relative flex flex-col">
           <DeviceFrame mode={deviceMode}>
             <PageRenderer
               sections={sections}
@@ -579,19 +633,19 @@ export function AdminPageEditor() {
 
       {/* 3. Modal: Add Block from Registry */}
       {addBlockModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl flex flex-col max-h-[85vh]">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full p-6 shadow-2xl flex flex-col max-h-[85vh]">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-200">
               <div>
-                <span className="text-[11px] font-mono text-amber-400 uppercase tracking-wider">
+                <span className="text-[11px] font-mono text-emerald-700 font-bold uppercase tracking-wider">
                   BHTF Component Library
                 </span>
-                <h3 className="text-lg font-serif font-bold text-white">Choose a Section Block</h3>
+                <h3 className="text-lg font-serif font-bold text-slate-900">Choose a Section Block</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setAddBlockModalOpen(false)}
-                className="text-slate-400 hover:text-white p-1 rounded-md"
+                className="text-slate-400 hover:text-slate-700 p-1 rounded-md cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -604,23 +658,23 @@ export function AdminPageEditor() {
                   <div
                     key={b.type}
                     onClick={() => handleAddBlock(b.type)}
-                    className="group p-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 hover:border-amber-500 cursor-pointer transition-all flex flex-col justify-between"
+                    className="group p-4 rounded-xl bg-slate-50 hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-500 cursor-pointer transition-all flex flex-col justify-between"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center gap-2.5">
-                        <div className="h-9 w-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <div className="h-9 w-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center group-hover:scale-105 transition-transform">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <h4 className="font-bold text-sm text-white group-hover:text-amber-400 transition-colors">
+                        <h4 className="font-bold text-sm text-slate-900 group-hover:text-emerald-800 transition-colors">
                           {b.name}
                         </h4>
                       </div>
-                      <p className="text-xs text-slate-400 leading-relaxed font-sans">
+                      <p className="text-xs text-slate-600 leading-relaxed font-sans">
                         {b.description}
                       </p>
                     </div>
 
-                    <div className="pt-3 mt-3 border-t border-slate-700/60 flex items-center justify-between text-[11px] font-bold text-amber-500">
+                    <div className="pt-3 mt-3 border-t border-slate-200 flex items-center justify-between text-[11px] font-bold text-emerald-700">
                       <span>Insert Block</span>
                       <Plus className="h-3.5 w-3.5 group-hover:rotate-90 transition-transform" />
                     </div>

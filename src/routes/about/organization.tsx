@@ -229,7 +229,14 @@ function AboutOrganizationPage() {
         </article>
       </section>
 
-      <PageRenderer sections={(page?.sections || []) as PageBlockSection[]} pageSlug="about-organization" />
+      <PageRenderer
+        sections={((page?.sections || []) as PageBlockSection[]).filter(
+          (section) =>
+            section.type !== "hero" &&
+            !["org-organogram", "governance-framework", "investment-operating-model"].includes(section.id),
+        )}
+        pageSlug="about-organization"
+      />
 
       {/* Floating Bottom Sub-pages Navigation Capsule */}
       <AboutBottomCapsule />

@@ -385,7 +385,9 @@ export function AdminReportsPage() {
                       className="w-full rounded-2xl border border-slate-300 p-3 text-xs focus:border-emerald-600 focus:outline-none bg-white"
                     >
                       <option value="Annual Report">Annual Report</option>
-                      <option value="Financial">Audited Financials</option>
+                      <option value="Financial">Financial Report</option>
+                      <option value="Audit Report">RAA Audit Report</option>
+                      <option value="Other Publication">Other Publication</option>
                       <option value="Governance">Governance & Charters</option>
                       <option value="Research">Health Impact & Research</option>
                       <option value="Advocacy">Advocacy Materials</option>

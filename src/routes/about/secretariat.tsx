@@ -250,7 +250,12 @@ function SecretariatPage() {
         </div>
       </section>
 
-      <PageRenderer sections={(page?.sections || []) as PageBlockSection[]} pageSlug="about-secretariat" />
+      <PageRenderer
+        sections={((page?.sections || []) as PageBlockSection[]).filter(
+          (section) => section.type !== "hero",
+        )}
+        pageSlug="about-secretariat"
+      />
 
       {/* Floating Bottom Sub-pages Navigation Capsule */}
       <AboutBottomCapsule />

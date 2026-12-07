@@ -11,14 +11,14 @@ export function DeviceToolbar({
   onChange: (m: DeviceMode) => void;
 }) {
   return (
-    <div className="flex items-center bg-slate-800/90 backdrop-blur-md p-1 rounded-lg border border-slate-700 shadow-xs">
+    <div className="flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200">
       <button
         type="button"
         onClick={() => onChange("desktop")}
-        className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition-all ${
+        className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-medium transition-all cursor-pointer ${
           mode === "desktop"
-            ? "bg-amber-500 text-slate-950 font-bold shadow-xs"
-            : "text-slate-400 hover:text-white"
+            ? "bg-emerald-700 text-white font-bold shadow-2xs"
+            : "text-slate-600 hover:text-slate-950"
         }`}
         title="Desktop View (100%)"
       >
@@ -29,10 +29,10 @@ export function DeviceToolbar({
       <button
         type="button"
         onClick={() => onChange("tablet")}
-        className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition-all ${
+        className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-medium transition-all cursor-pointer ${
           mode === "tablet"
-            ? "bg-amber-500 text-slate-950 font-bold shadow-xs"
-            : "text-slate-400 hover:text-white"
+            ? "bg-emerald-700 text-white font-bold shadow-2xs"
+            : "text-slate-600 hover:text-slate-950"
         }`}
         title="Tablet View (768px)"
       >
@@ -43,10 +43,10 @@ export function DeviceToolbar({
       <button
         type="button"
         onClick={() => onChange("mobile")}
-        className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition-all ${
+        className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-medium transition-all cursor-pointer ${
           mode === "mobile"
-            ? "bg-amber-500 text-slate-950 font-bold shadow-xs"
-            : "text-slate-400 hover:text-white"
+            ? "bg-emerald-700 text-white font-bold shadow-2xs"
+            : "text-slate-600 hover:text-slate-950"
         }`}
         title="Mobile View (375px)"
       >
@@ -71,9 +71,9 @@ export function DeviceFrame({
   const widthClass = mode === "tablet" ? "max-w-[768px]" : "max-w-[390px]";
 
   return (
-    <div className="flex justify-center p-4 sm:p-8 bg-slate-900/60 min-h-full overflow-y-auto">
+    <div className="flex justify-center p-4 sm:p-8 bg-slate-200/70 min-h-full overflow-y-auto">
       <div
-        className={`w-full ${widthClass} transition-all duration-300 bg-white rounded-2xl shadow-2xl border-4 border-slate-700 overflow-hidden flex flex-col`}
+        className={`w-full ${widthClass} transition-all duration-300 bg-white rounded-2xl shadow-xl border-4 border-slate-300 overflow-hidden flex flex-col`}
       >
         {/* Mock Device Header Notch */}
         <div className="bg-slate-800 py-1.5 px-4 flex items-center justify-between text-[10px] text-slate-400 select-none">

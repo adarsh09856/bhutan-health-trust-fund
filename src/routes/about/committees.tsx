@@ -229,7 +229,12 @@ function CommitteesPage() {
         </div>
       </section>
 
-      <PageRenderer sections={(loaderData?.page?.sections || []) as PageBlockSection[]} pageSlug="about-committees" />
+      <PageRenderer
+        sections={((loaderData?.page?.sections || []) as PageBlockSection[]).filter(
+          (section) => section.type !== "hero",
+        )}
+        pageSlug="about-committees"
+      />
 
       {/* Floating Bottom Sub-pages Navigation Capsule */}
       <AboutBottomCapsule />
