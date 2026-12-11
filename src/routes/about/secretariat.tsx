@@ -106,105 +106,98 @@ function SecretariatMemberCard({
   onToggle: () => void;
   isDzongkha: boolean;
 }) {
-  return (
-    <div
-      className={`group relative w-full h-full rounded-3xl bg-white border-2 transition-all duration-300 shadow-sm hover:shadow-2xl overflow-hidden cursor-pointer flex flex-col ${
-        isActive
-          ? "border-emerald-600 ring-4 ring-emerald-500/20 shadow-2xl"
-          : "border-slate-200/90 hover:border-emerald-500/60"
-      }`}
-      style={{ minHeight: "430px" }}
-    >
-      {/* Front Face: Uniform portrait frame + clean footer */}
-      <div className="flex flex-col h-full w-full">
-        {/* Photo Container: Uniform portrait frame across all cards */}
-        <div className="relative w-full bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0]/40 flex items-center justify-center p-5 sm:p-6 overflow-hidden">
-          {/* Subtle decorative background pattern */}
-          <div className="absolute inset-0 bg-[radial-gradient(#059669_1px,transparent_1px)] [background-size:16px_16px] opacity-10" />
-          <span className="absolute left-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-full bg-slate-900/90 font-mono text-sm font-bold text-white shadow">{member.orderNumber}</span>
+  const displayName = isDzongkha ? member.nameDz : member.name;
+  const displayRole = isDzongkha ? member.designationDz : member.designation;
+  const displayDiv = isDzongkha ? member.divisionDz : member.division;
+  const displayBio = isDzongkha ? member.bioDz : member.bio;
+  const isDirector = member.orderNumber === 1;
 
-          {/* Uniformly sized portrait frame */}
-          <div className="relative z-10 w-full aspect-[4/4.3] rounded-2xl bg-white overflow-hidden shadow-sm ring-1 ring-slate-200/70">
-            <img
-              src={member.image}
-              alt={isDzongkha ? member.nameDz : member.name}
-              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-              loading="eager"
-            />
-          </div>
+  return (
+    <article
+      className={`group relative w-full h-full rounded-2xl bg-white border-2 transition-all duration-300 shadow-sm hover:shadow-xl overflow-hidden flex flex-col min-h-[285px] ${
+        isActive
+          ? "border-emerald-700 ring-4 ring-emerald-500/20 shadow-xl"
+          : "border-slate-200/90 hover:border-emerald-600/60"
+      }`}
+    >
+      <button
+        type="button"
+        aria-expanded={isActive}
+        aria-label={`${displayName}: ${isActive ? "hide details" : "show details"}`}
+        onClick={onToggle}
+        className="flex flex-col h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-emerald-700 cursor-pointer"
+      >
+        {/* Role Header Strip */}
+        <div
+          className={`w-full px-3 py-1.5 text-center border-b text-[11px] font-bold uppercase tracking-wider ${
+            isDirector
+              ? "bg-emerald-900 text-amber-200 border-emerald-950"
+              : "bg-emerald-50/80 text-emerald-900 border-emerald-100"
+          }`}
+        >
+          {displayRole}
+        </div>
+
+        {/* Compact Uniform Portrait Container */}
+        <div className="relative w-full bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0]/40 flex items-center justify-center px-4 pt-4 pb-3 overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(#059669_1px,transparent_1px)] [background-size:16px_16px] opacity-10" />
+
+          <img
+            src={member.image}
+            alt={displayName}
+            width={116}
+            height={132}
+            decoding="async"
+            className="relative z-10 w-[116px] h-[132px] aspect-[7/8] rounded-xl bg-white object-cover object-top shadow-sm ring-1 ring-slate-200/80 group-hover:scale-105 transition-transform duration-500"
+          />
         </div>
 
         {/* Front Footer Info */}
-        <div className="p-5 sm:p-6 bg-white border-t border-slate-100 flex-1 flex flex-col justify-between">
+        <div className="px-3.5 py-3 bg-white border-t border-slate-100 flex-1 flex flex-col justify-between text-center">
           <div>
-            <span className="block text-[11px] font-mono uppercase tracking-widest text-emerald-800 font-bold mb-1">{isDzongkha ? member.divisionDz : member.division}</span>
-            <h3 className="font-serif text-xl sm:text-2xl font-black text-slate-900 group-hover:text-emerald-900 transition-colors leading-tight">
-              {isDzongkha ? member.nameDz : member.name}
+            <h3 className="font-serif text-sm sm:text-[15px] font-bold text-slate-900 group-hover:text-emerald-950 transition-colors leading-snug">
+              {displayName}
             </h3>
-            <p className="text-xs sm:text-sm font-semibold text-emerald-700 mt-1">
-              {isDzongkha ? member.designationDz : member.designation}
+            <p className="text-[11px] text-slate-600 font-medium leading-snug mt-1">
+              {displayDiv}
             </p>
-            <button
-              type="button"
-              aria-expanded={isActive}
-              onClick={(event) => {
-                event.stopPropagation();
-                onToggle();
-              }}
-              className="mt-3 inline-flex rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
-            >
-              {isActive
-                ? isDzongkha
-                  ? "བསྡམས།"
-                  : "Close Details"
-                : isDzongkha
-                  ? "ཞིབ་ཕྲ་སྟོན།"
-                  : "View Details"}
-            </button>
           </div>
         </div>
-      </div>
+      </button>
 
-      {/* DHI Signature Hover Reveal Overlay */}
+      {/* Bio Reveal Overlay on Click or Hover */}
       <div
-        className={`absolute inset-0 bg-white/98 backdrop-blur-md p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 z-20 rounded-3xl border-2 border-emerald-600/50 shadow-2xl ${
+        onClick={onToggle}
+        className={`absolute inset-0 bg-white/98 backdrop-blur-md p-4 flex flex-col justify-between transition-all duration-300 z-20 rounded-2xl border-2 border-emerald-700/50 shadow-2xl cursor-pointer ${
           isActive
             ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto"
+            : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto"
         }`}
       >
-        {/* Top Header */}
-        <div className="space-y-2">
-          <span className="font-mono text-xs text-slate-500">#{member.orderNumber}</span>
+        <div className="space-y-1">
+          <span className="font-mono text-[10px] font-bold text-slate-400">#{member.orderNumber}</span>
           <div>
-            <h3 className="font-serif text-xl sm:text-2xl font-black text-slate-900 leading-snug">
-              {isDzongkha ? member.nameDz : member.name}
+            <h3 className="font-serif text-sm sm:text-base font-bold text-slate-900 leading-snug">
+              {displayName}
             </h3>
-            <p className="text-xs sm:text-sm font-bold text-emerald-800 mt-0.5">
-              {isDzongkha ? member.designationDz : member.designation}
+            <p className="text-[11px] sm:text-xs font-bold text-emerald-800 mt-0.5">
+              {displayRole}
             </p>
+            <p className="text-[11px] text-slate-500 font-medium leading-snug">{displayDiv}</p>
           </div>
         </div>
 
-        {/* Middle: Institutional Bio & Responsibilities */}
-        <div className="my-3 py-2 border-y border-slate-200/80 overflow-y-auto max-h-[220px] sm:max-h-[250px] pr-1 space-y-3">
-          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-sans">
-            {isDzongkha ? member.bioDz : member.bio}
+        <div className="my-2 py-2 border-y border-slate-200/80 overflow-y-auto max-h-[140px] pr-1">
+          <p className="text-[11px] sm:text-xs text-slate-700 leading-relaxed font-sans">
+            {displayBio}
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation();
-            onToggle();
-          }}
-          className="self-start rounded-full bg-slate-100 px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
-        >
-          {isDzongkha ? "བསྡམས།" : "Close Details"}
-        </button>
+        <p className="text-[10px] text-slate-500">
+          {isDzongkha ? "ཞིབ་ཕྲ་བསྡམ་པའི་དོན་ལུ་སླར་ཡང་ཨེབ།" : "Click to close details."}
+        </p>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -217,8 +210,11 @@ function SecretariatPage() {
     setActiveCardId((prev) => (prev === id ? null : id));
   };
 
+  const director = secretariatMembers[0];
+  const staffMembers = secretariatMembers.slice(1).sort((a, b) => a.orderNumber - b.orderNumber);
+
   return (
-    <div className="space-y-16 sm:space-y-24 pb-28 sm:pb-36 bg-[#FAF8F3]">
+    <div className="space-y-14 sm:space-y-20 pb-28 sm:pb-36 bg-[#FAF8F3] bg-bhutan-lattice">
       <PageHero
         title={t("secretariat_page_title", "Secretariat")}
         subtitle={t(
@@ -232,21 +228,48 @@ function SecretariatPage() {
         ]}
       />
 
-      {/* Secretariat hierarchy: director, programme, investment, finance, and driver. */}
+      {/* Connected Secretariat Hierarchy: Director at top, all officers & staff together in compact uniform cards */}
       <section
         className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative"
         data-bhtf-section="secretariat-roster"
       >
-        <div className="max-w-xl mx-auto mb-10 sm:mb-14">
-          <SecretariatMemberCard member={secretariatMembers[0]} isActive={activeCardId === secretariatMembers[0].id} onToggle={() => handleToggleCard(secretariatMembers[0].id)} isDzongkha={isDzongkha} />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto">
-          {secretariatMembers
-            .slice(1)
-            .sort((a, b) => a.orderNumber - b.orderNumber)
-            .map((member) => (
-            <SecretariatMemberCard key={member.id} member={member} isActive={activeCardId === member.id} onToggle={() => handleToggleCard(member.id)} isDzongkha={isDzongkha} />
+        <div className="rounded-3xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-card p-5 sm:p-8 lg:p-10">
+          {/* 1. Director Node */}
+          <div className="flex flex-col items-center">
+            <div className="w-full max-w-[240px]">
+              <SecretariatMemberCard
+                member={director}
+                isActive={activeCardId === director.id}
+                onToggle={() => handleToggleCard(director.id)}
+                isDzongkha={isDzongkha}
+              />
+            </div>
+            <div className="w-px h-7 sm:h-9 bg-slate-300" aria-hidden="true" />
+          </div>
+
+          {/* Horizontal Org-Chart Branch Line (Desktop 4-column tier) */}
+          <div className="hidden lg:block max-w-[1000px] mx-auto px-[117px]" aria-hidden="true">
+            <div className="h-px bg-slate-300 w-full" />
+            <div className="flex justify-between">
+              {[0, 1, 2, 3].map((slot) => (
+                <div key={slot} className="w-px h-6 bg-slate-300" />
+              ))}
+            </div>
+          </div>
+
+          {/* 2. Secretariat Team Together in Compact Uniform Cards */}
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-5 max-w-[1040px] mx-auto pt-2 lg:pt-0">
+            {staffMembers.map((member) => (
+              <div key={member.id} className="w-full max-w-[250px] sm:w-[235px]">
+                <SecretariatMemberCard
+                  member={member}
+                  isActive={activeCardId === member.id}
+                  onToggle={() => handleToggleCard(member.id)}
+                  isDzongkha={isDzongkha}
+                />
+              </div>
             ))}
+          </div>
         </div>
       </section>
 
