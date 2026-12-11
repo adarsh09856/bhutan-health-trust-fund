@@ -115,12 +115,14 @@ export function FiduciaryMemberCard({
             <img
               src={member.photo}
               alt={displayName}
+              width={isCompact ? 116 : 156}
+              height={isCompact ? 132 : 176}
+              decoding="async"
               className={`relative z-10 rounded-xl bg-white object-cover object-top shadow-sm ring-1 ring-slate-200/80 group-hover:scale-105 transition-transform duration-500 ${
                 isCompact
                   ? "w-[116px] h-[132px] aspect-[7/8]"
                   : "w-[156px] h-[176px] aspect-[7/8]"
               }`}
-              loading="lazy"
               onError={(event) => {
                 const image = event.currentTarget;
                 if (member.fallbackPhoto && image.dataset.fallbackApplied !== "true") {
