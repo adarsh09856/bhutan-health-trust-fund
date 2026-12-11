@@ -27,6 +27,7 @@ interface FiduciaryMemberCardProps {
   onToggle: () => void;
   isDzongkha: boolean;
   showNumber?: boolean;
+  variant?: "default" | "compact";
 }
 
 export function FiduciaryMemberCard({
@@ -35,19 +36,21 @@ export function FiduciaryMemberCard({
   onToggle,
   isDzongkha,
   showNumber = true,
+  variant = "default",
 }: FiduciaryMemberCardProps) {
   const [photoFailed, setPhotoFailed] = useState(false);
   const isAmber = member.theme === "amber";
+  const isCompact = variant === "compact";
 
   const borderColor = isAmber
     ? isActive
-      ? "border-amber-600 ring-4 ring-amber-500/20 shadow-2xl"
+      ? "border-amber-600 ring-4 ring-amber-500/20 shadow-xl"
       : "border-slate-200/90 hover:border-amber-500/60"
     : isActive
-      ? "border-emerald-600 ring-4 ring-emerald-500/20 shadow-2xl"
-      : "border-slate-200/90 hover:border-emerald-500/60";
+      ? "border-emerald-700 ring-4 ring-emerald-500/20 shadow-xl"
+      : "border-slate-200/90 hover:border-emerald-600/60";
 
-  const hoverBorderColor = isAmber ? "border-amber-600/50" : "border-emerald-600/50";
+  const hoverBorderColor = isAmber ? "border-amber-600/50" : "border-emerald-700/50";
   const roleTextColor = isAmber ? "text-amber-800" : "text-emerald-800";
   const tagBg = isAmber
     ? "bg-amber-50/80 text-amber-950 border-amber-200/60"
@@ -59,29 +62,41 @@ export function FiduciaryMemberCard({
     isDzongkha && member.organizationDz ? member.organizationDz : member.organization;
   const displayDesc = isDzongkha && member.descDz ? member.descDz : member.desc;
   const displayTags = isDzongkha && member.tagsDz ? member.tagsDz : member.tags;
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      onToggle();
-    }
-  };
 
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      aria-expanded={isActive}
-      aria-label={`${displayName}: ${isActive ? "hide details" : "show details"}`}
-      onClick={onToggle}
-      onKeyDown={handleKeyDown}
-      className={`group relative w-full h-full rounded-3xl bg-white border-2 transition-all duration-300 shadow-sm hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 overflow-hidden cursor-pointer flex flex-col ${borderColor}`}
-      style={{ minHeight: "430px" }}
+    <article
+      className={`group relative w-full h-full bg-white border-2 transition-all duration-300 shadow-sm hover:shadow-xl overflow-hidden flex flex-col ${
+        isCompact ? "rounded-2xl min-h-[285px]" : "rounded-3xl min-h-[360px]"
+      } ${borderColor}`}
     >
-      {/* Front Face: Large centered uncropped photo + clean footer */}
-      <div className="flex flex-col h-full w-full">
-        {/* Photo Container: Uniform portrait frame across all cards */}
-        <div className="relative w-full bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0]/40 flex items-center justify-center p-5 sm:p-6 overflow-hidden">
-          {/* Subtle decorative background pattern */}
+      <button
+        type="button"
+        aria-expanded={isActive}
+        aria-label={`${displayName}: ${isActive ? "hide details" : "show details"}`}
+        onClick={onToggle}
+        className="flex flex-col h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-emerald-700 cursor-pointer"
+      >
+        {/* Role Header Strip in Compact Org-Chart Mode (BHTF style) */}
+        {isCompact && (
+          <div
+            className={`w-full px-3 py-1.5 text-center border-b text-[11px] font-bold uppercase tracking-wider ${
+              member.role.toLowerCase().includes("chair")
+                ? "bg-emerald-900 text-amber-200 border-emerald-950"
+                : member.role.toLowerCase().includes("secretary")
+                  ? "bg-amber-50 text-amber-900 border-amber-200/80"
+                  : "bg-emerald-50/80 text-emerald-900 border-emerald-100"
+            }`}
+          >
+            {displayRole}
+          </div>
+        )}
+
+        {/* Photo Container: Uniform reduced portrait frame across all cards */}
+        <div
+          className={`relative w-full bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0]/40 flex items-center justify-center overflow-hidden ${
+            isCompact ? "px-4 pt-4 pb-3" : "p-4 sm:p-5"
+          }`}
+        >
           <div
             className={`absolute inset-0 opacity-10 [background-size:16px_16px] ${
               isAmber
@@ -90,110 +105,136 @@ export function FiduciaryMemberCard({
             }`}
           />
 
-          {showNumber && (
-            <span className="absolute left-4 top-4 z-20 inline-flex size-8 items-center justify-center rounded-full bg-slate-900/90 font-mono text-xs font-bold text-white shadow-md ring-2 ring-white">
+          {showNumber && !isCompact && (
+            <span className="absolute left-3.5 top-3.5 z-20 inline-flex size-7 items-center justify-center rounded-full bg-slate-900/90 font-mono text-[11px] font-bold text-white shadow-sm ring-2 ring-white">
               {member.orderNumber}
             </span>
           )}
 
-          {/* Uniformly sized portrait frame */}
           {member.photo && !photoFailed ? (
-            <div className="relative z-10 w-full aspect-[4/4.3] rounded-2xl bg-white overflow-hidden shadow-sm ring-1 ring-slate-200/70">
-              <img
-                src={member.photo}
-                alt={displayName}
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-                onError={(event) => {
-                  const image = event.currentTarget;
-                  if (member.fallbackPhoto && image.dataset.fallbackApplied !== "true") {
-                    image.dataset.fallbackApplied = "true";
-                    image.src = member.fallbackPhoto;
-                  } else {
-                    setPhotoFailed(true);
-                  }
-                }}
-              />
-            </div>
+            <img
+              src={member.photo}
+              alt={displayName}
+              className={`relative z-10 rounded-xl bg-white object-cover object-top shadow-sm ring-1 ring-slate-200/80 group-hover:scale-105 transition-transform duration-500 ${
+                isCompact
+                  ? "w-[116px] h-[132px] aspect-[7/8]"
+                  : "w-[156px] h-[176px] aspect-[7/8]"
+              }`}
+              loading="lazy"
+              onError={(event) => {
+                const image = event.currentTarget;
+                if (member.fallbackPhoto && image.dataset.fallbackApplied !== "true") {
+                  image.dataset.fallbackApplied = "true";
+                  image.src = member.fallbackPhoto;
+                } else {
+                  setPhotoFailed(true);
+                }
+              }}
+            />
           ) : (
-            <div className="relative z-10 flex w-full aspect-[4/4.3] rounded-2xl bg-white items-center justify-center text-slate-300 shadow-sm ring-1 ring-slate-200/70" aria-label={`${displayName} portrait not available`}>
-              <UserRound className="h-24 w-24" strokeWidth={1.1} aria-hidden="true" />
+            <div
+              className={`relative z-10 flex rounded-xl bg-white items-center justify-center text-slate-300 shadow-sm ring-1 ring-slate-200/80 ${
+                isCompact
+                  ? "w-[116px] h-[132px] aspect-[7/8]"
+                  : "w-[156px] h-[176px] aspect-[7/8]"
+              }`}
+              aria-label={`${displayName} portrait not available`}
+            >
+              <UserRound className={isCompact ? "h-14 w-14" : "h-20 w-20"} strokeWidth={1.1} aria-hidden="true" />
             </div>
           )}
         </div>
 
         {/* Front Footer Info */}
-        <div className="p-5 sm:p-6 bg-white border-t border-slate-100 flex-1 flex flex-col justify-between">
+        <div
+          className={`bg-white border-t border-slate-100 flex-1 flex flex-col justify-between ${
+            isCompact ? "px-3.5 py-3 text-center" : "p-5 text-left"
+          }`}
+        >
           <div>
-            <span
-              className={`text-[11px] font-mono uppercase tracking-widest font-bold block mb-1 ${roleTextColor}`}
+            {!isCompact && (
+              <span
+                className={`text-[10px] font-mono uppercase tracking-widest font-bold block mb-1 ${roleTextColor}`}
+              >
+                {displayOrg}
+              </span>
+            )}
+            <h3
+              className={`font-serif font-bold text-slate-900 group-hover:text-emerald-950 transition-colors leading-snug ${
+                isCompact ? "text-sm sm:text-[15px]" : "text-lg sm:text-xl"
+              }`}
             >
-              {displayOrg}
-            </span>
-            <h3 className="font-serif text-xl sm:text-2xl font-black text-slate-900 group-hover:text-slate-950 transition-colors leading-tight">
               {displayName}
             </h3>
-            <p className={`text-xs sm:text-sm font-semibold mt-1 ${roleTextColor}`}>
-              {displayRole}
-            </p>
+            {isCompact ? (
+              <p className="text-[11px] text-slate-600 font-medium leading-snug mt-1">
+                {displayOrg}
+              </p>
+            ) : (
+              <p className={`text-xs sm:text-sm font-semibold mt-1 ${roleTextColor}`}>
+                {displayRole}
+              </p>
+            )}
           </div>
         </div>
-      </div>
+      </button>
 
-      {/* DHI Signature Hover Reveal Overlay */}
+      {/* Fiduciary Bio Overlay on Click or Hover */}
       <div
-        className={`absolute inset-0 bg-white/98 backdrop-blur-md p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 z-20 rounded-3xl border-2 ${hoverBorderColor} shadow-2xl ${
+        onClick={onToggle}
+        className={`absolute inset-0 bg-white/98 backdrop-blur-md flex flex-col justify-between transition-all duration-300 z-20 border-2 cursor-pointer ${
+          isCompact ? "p-4 rounded-2xl" : "p-6 rounded-3xl"
+        } ${hoverBorderColor} shadow-2xl ${
           isActive
             ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-visible:opacity-100 group-focus-visible:pointer-events-auto"
+            : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto"
         }`}
       >
-        {/* Mandate details */}
-        <div className="space-y-2">
+        <div className="space-y-1">
           {showNumber && (
-            <span className="font-mono text-xs font-bold text-slate-400">#{member.orderNumber}</span>
+            <span className="font-mono text-[10px] font-bold text-slate-400">#{member.orderNumber}</span>
           )}
           <div>
-            <h3 className="font-serif text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+            <h3 className={`font-serif font-bold text-slate-900 leading-snug ${isCompact ? "text-sm sm:text-base" : "text-lg sm:text-xl"}`}>
               {displayName}
             </h3>
-            <p className={`text-xs sm:text-sm font-bold mt-0.5 ${roleTextColor}`}>{displayRole}</p>
-            <p className="text-xs text-slate-500 font-medium">{displayOrg}</p>
+            <p className={`text-[11px] sm:text-xs font-bold mt-0.5 ${roleTextColor}`}>{displayRole}</p>
+            <p className="text-[11px] text-slate-500 font-medium leading-snug">{displayOrg}</p>
           </div>
         </div>
 
-        {/* Middle: Fiduciary Biography & Mandates */}
-        <div className="my-3 py-2 border-y border-slate-200/80 overflow-y-auto max-h-[220px] sm:max-h-[250px] pr-1 space-y-3">
+        <div className={`my-2 py-2 border-y border-slate-200/80 overflow-y-auto pr-1 space-y-2 ${isCompact ? "max-h-[135px]" : "max-h-[210px]"}`}>
           {displayDesc && (
-            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-sans">
+            <p className="text-[11px] sm:text-xs text-slate-700 leading-relaxed font-sans">
               {displayDesc}
             </p>
           )}
 
-          {/* Focus Tags */}
-          {displayTags.length > 0 && <div className="pt-1">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold block mb-1.5">
-              {isDzongkha ? "གཙོ་བོའི་འགན་ཁུར།" : "Institutional Focus & Mandate"}
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {displayTags.map((tag, idx) => (
-                <span
-                  key={idx}
-                  className={`text-[11px] font-sans font-medium px-2.5 py-1 rounded-lg border ${tagBg}`}
-                >
-                  {tag}
-                </span>
-              ))}
+          {displayTags.length > 0 && (
+            <div className="pt-1">
+              <span className="text-[9px] font-mono uppercase tracking-wider text-slate-400 font-bold block mb-1">
+                {isDzongkha ? "གཙོ་བོའི་འགན་ཁུར།" : "Institutional Focus"}
+              </span>
+              <div className="flex flex-wrap gap-1">
+                {displayTags.map((tag, idx) => (
+                  <span
+                    key={idx}
+                    className={`text-[10px] font-sans font-medium px-2 py-0.5 rounded-md border ${tagBg}`}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>}
+          )}
         </div>
 
-        <p className="text-[11px] text-slate-500">
+        <p className="text-[10px] text-slate-500">
           {isDzongkha
             ? "ཞིབ་ཕྲ་བསྡམ་པའི་དོན་ལུ་སླར་ཡང་ཨེབ།"
-            : "Select this card again to close details."}
+            : "Click to close details."}
         </p>
       </div>
-    </div>
+    </article>
   );
 }

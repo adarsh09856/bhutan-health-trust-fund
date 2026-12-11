@@ -403,7 +403,7 @@ export const initialTrustees: NewTrustee[] = [
     isActive: true,
   },
   {
-    name: "Mr. Gyambo Sithey",
+    name: "Mr. Gyembo Sithey, PhD",
     role: "Director & Member Secretary",
     organization: "Director, BHTF Secretariat",
     badge: "Director",

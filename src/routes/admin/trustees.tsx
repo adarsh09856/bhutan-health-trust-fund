@@ -44,6 +44,7 @@ const trusteeFallbackPhotos: Record<string, string> = {
   "Ms. Ugyen Choden": trusteeUgyenChoden,
   "Mr. Norbu Dendup": trusteeNorbuDendup,
   "Mr. Chencho T. Namgay": trusteeChenchoNamgay,
+  "Gyembo Sithey": trusteeDrGyambo,
   "Gyambo Sithey": trusteeDrGyambo,
 };
 
@@ -231,6 +232,7 @@ export function AdminTrusteesPage() {
       t.role.toLowerCase().includes("amc") ||
       t.badge.toLowerCase().includes("amc") ||
       t.organization.toLowerCase().includes("amc") ||
+      t.name.toLowerCase().includes("gyembo") ||
       t.name.toLowerCase().includes("gyambo") ||
       t.name.toLowerCase().includes("ugyen") ||
       t.name.toLowerCase().includes("chencho") ||
@@ -251,6 +253,7 @@ export function AdminTrusteesPage() {
         t.role.toLowerCase().includes("amc") ||
         t.badge.toLowerCase().includes("amc") ||
         t.organization.toLowerCase().includes("amc") ||
+        t.name.toLowerCase().includes("gyembo") ||
         t.name.toLowerCase().includes("gyambo") ||
         t.name.toLowerCase().includes("ugyen") ||
         t.name.toLowerCase().includes("chencho") ||
@@ -261,6 +264,7 @@ export function AdminTrusteesPage() {
       return (
         t.role.toLowerCase().includes("director") ||
         t.badge.toLowerCase().includes("director") ||
+        t.name.toLowerCase().includes("gyembo") ||
         t.name.toLowerCase().includes("gyambo")
       );
     }

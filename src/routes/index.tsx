@@ -1,27 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect, useMemo } from "react";
+import { ArrowRight } from "lucide-react";
 import {
-  Users,
-  ShieldCheck,
-  Heart,
-  Sparkles,
-  ArrowRight,
-  Pill,
-  Syringe,
-  FileText,
-  Calendar,
-  Briefcase,
-  CheckCircle2,
-  Download,
-  Activity,
-  HeartPulse,
-  Building2,
-  Award,
-  Stethoscope,
-  Coins,
-  MapPin,
-  Landmark,
-} from "lucide-react";
+  PillarMedicinesSvg,
+  PillarVaccineSvg,
+  PillarTraditionalSvg,
+  PillarAccessSvg,
+  PillarFinancingSvg,
+  StatEndowmentSvg,
+  StatFreeCareSvg,
+  StatFormularySvg,
+  StatDzongkhagsSvg,
+  StatMatchSvg,
+  BadgeNewsSvg,
+  BadgeAnnouncementSvg,
+  BadgeCareerSvg,
+  BadgeLocationPinSvg,
+  TradFeatureSvg,
+} from "@/components/bhtf-custom-icons";
+import { HomeVideoShowcase } from "@/components/home-video-showcase";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { getPublicImpactMetrics, getPublicNews, getPublicPage } from "@/lib/api/public.functions";
 import type { ImpactMetric, NewsArticle, PageBlockSection } from "@/lib/db/schema";
@@ -77,48 +74,48 @@ export const Route = createFileRoute("/")({
 
 const QUICK_LINKS = [
   {
-    icon: Pill,
+    icon: PillarMedicinesSvg,
     label: "National Essential Medicines",
     sub: "438 Modern Formulations",
-    color: "bg-soft-blue text-primary",
+    color: "bg-soft-blue text-primary border border-teal-200/70",
     to: "/our-work",
   },
   {
-    icon: Syringe,
+    icon: PillarVaccineSvg,
     label: "Vaccine Security",
     sub: "100% Childhood & Flu",
-    color: "bg-amber-50 text-amber-800 border border-amber-200/60",
+    color: "bg-amber-50 text-amber-800 border border-amber-200/70",
     to: "/our-work",
   },
   {
-    icon: Sparkles,
+    icon: PillarTraditionalSvg,
     label: "Traditional Medicine",
     sub: "110 so-wai rigpa formulations",
-    color: "bg-soft-green text-[oklch(0.45_0.15_155)]",
+    color: "bg-soft-green text-[oklch(0.45_0.15_155)] border border-emerald-200/70",
     to: "/our-work",
   },
   {
-    icon: ShieldCheck,
+    icon: PillarAccessSvg,
     label: "Universal Access",
     sub: "100% Free at Point of Care",
-    color: "bg-emerald-50 text-emerald-800 border border-emerald-200/60",
+    color: "bg-emerald-50 text-emerald-800 border border-emerald-200/70",
     to: "/our-work",
   },
   {
-    icon: Coins,
+    icon: PillarFinancingSvg,
     label: "Window Financing",
     sub: "Quarterly Releases",
-    color: "bg-teal-50 text-teal-800 border border-teal-200/60",
+    color: "bg-teal-50 text-teal-800 border border-teal-200/70",
     to: "/our-work",
   },
 ];
 
 const STATS = [
-  { value: "Nu. 4.8B+", label: "Sovereign Endowment", sub: "Ring-fenced principal", icon: ShieldCheck },
-  { value: "100%", label: "Free Primary Healthcare", sub: "Zero out-of-pocket costs", icon: Heart },
-  { value: "438 + 110", label: "National Essential Medicines and Traditional Medicines", sub: "", icon: Pill },
-  { value: "20 / 20", label: "Dzongkhags Covered", sub: "205 gewog health units", icon: Users },
-  { value: "1:1", label: "Sovereign Match", sub: "Guaranteed by RGoB", icon: Landmark },
+  { value: "Nu. 4.8B+", label: "Sovereign Endowment", sub: "Ring-fenced principal", icon: StatEndowmentSvg },
+  { value: "100%", label: "Free Primary Healthcare", sub: "Zero out-of-pocket costs", icon: StatFreeCareSvg },
+  { value: "438 + 110", label: "National Essential Medicines and Traditional Medicines", sub: "", icon: StatFormularySvg },
+  { value: "20 / 20", label: "Dzongkhags Covered", sub: "205 gewog health units", icon: StatDzongkhagsSvg },
+  { value: "1:1", label: "Sovereign Match", sub: "Guaranteed by RGoB", icon: StatMatchSvg },
 ];
 
 const NEWS = [
@@ -217,38 +214,38 @@ function HomePage() {
 
   const localizedQuickLinks = [
     {
-      icon: Pill,
+      icon: PillarMedicinesSvg,
       label: (!isDzongkha && customPillars[0]?.title) || t("ql_essential_meds", "National Essential Medicines"),
       sub: (!isDzongkha && customPillars[0]?.description) || t("ql_essential_meds_sub", "438 Modern Formulations"),
-      color: "bg-soft-blue text-primary",
+      color: "bg-soft-blue text-primary border border-teal-200/70",
       to: customPillars[0]?.url || "/our-impact",
     },
     {
-      icon: Syringe,
+      icon: PillarVaccineSvg,
       label: (!isDzongkha && customPillars[1]?.title) || t("ql_vaccine_sec", "Vaccine Security"),
       sub: (!isDzongkha && customPillars[1]?.description) || t("ql_vaccine_sec_sub", "100% Childhood & Flu"),
-      color: "bg-amber-50 text-amber-800 border border-amber-200/60",
+      color: "bg-amber-50 text-amber-800 border border-amber-200/70",
       to: customPillars[1]?.url || "/our-impact",
     },
     {
-      icon: Sparkles,
+      icon: PillarTraditionalSvg,
       label: (!isDzongkha && customPillars[2]?.title) || t("ql_traditional_med", "Traditional Medicine"),
       sub: (!isDzongkha && customPillars[2]?.description) || t("ql_traditional_med_sub", "110 so-wai rigpa formulations"),
-      color: "bg-soft-green text-[oklch(0.45_0.15_155)]",
+      color: "bg-soft-green text-[oklch(0.45_0.15_155)] border border-emerald-200/70",
       to: customPillars[2]?.url || "/our-impact",
     },
     {
-      icon: ShieldCheck,
+      icon: PillarAccessSvg,
       label: (!isDzongkha && customPillars[3]?.title) || (isDzongkha ? "ཡོངས་ཁྱབ་ཐོབ་སྐལ།" : "Universal Access"),
       sub: (!isDzongkha && customPillars[3]?.description) || (isDzongkha ? "༡༠༠% རིན་མེད་ཞབས་ཏོག" : "100% Free at Point of Care"),
-      color: "bg-emerald-50 text-emerald-800 border border-emerald-200/60",
+      color: "bg-emerald-50 text-emerald-800 border border-emerald-200/70",
       to: customPillars[3]?.url || "/our-impact",
     },
     {
-      icon: Coins,
+      icon: PillarFinancingSvg,
       label: (!isDzongkha && customPillars[4]?.title) || t("ql_window_financing", "Window Financing"),
       sub: (!isDzongkha && customPillars[4]?.description) || (isDzongkha ? "བཞི་དཔྱའི་མ་དངུལ་བཀྲམ་སྤེལ།" : "Quarterly Releases"),
-      color: "bg-teal-50 text-teal-800 border border-teal-200/60",
+      color: "bg-teal-50 text-teal-800 border border-teal-200/70",
       to: customPillars[4]?.url || "/resources/window-financing",
     },
   ];
@@ -258,58 +255,55 @@ function HomePage() {
       value: "Nu. 4.8B+",
       label: t("stat_sovereign_endowment", "Sovereign Endowment"),
       sub: t("stat_ringfenced", "Ring-fenced principal"),
-      icon: ShieldCheck,
+      icon: StatEndowmentSvg,
     },
     {
       value: "100%",
       label: t("stat_free_healthcare", "Free Primary Healthcare"),
       sub: t("stat_zero_cost", "Zero out-of-pocket costs"),
-      icon: Heart,
+      icon: StatFreeCareSvg,
     },
     {
       value: "438 + 110",
       label: t("stat_meds_formulations", "National Essential Medicines and Traditional Medicines"),
       sub: "",
-      icon: Pill,
+      icon: StatFormularySvg,
     },
     {
       value: "20 / 20",
       label: t("stat_dzongkhags_covered", "Dzongkhags Covered"),
       sub: t("stat_phu_units", "205 gewog health units"),
-      icon: Users,
+      icon: StatDzongkhagsSvg,
     },
     {
       value: "1:1",
       label: isDzongkha ? "གཞུང་གི་འདྲ་མཉམ་རྒྱབ་སྐྱོར།" : "Sovereign Match",
       sub: isDzongkha ? "འབྲུག་གཞུང་གིས་ཉེན་ལེན་ཡོདཔ།" : "Guaranteed by RGoB",
-      icon: Landmark,
+      icon: StatMatchSvg,
     },
   ];
 
-  // Resolve icon component from string name
+  // Resolve custom dual-tone icon component from string name
   const resolveMetricIcon = (iconName?: string | null) => {
     switch (iconName) {
       case "HeartPulse":
       case "Heart":
-        return Heart;
+        return StatFreeCareSvg;
       case "Pill":
-        return Pill;
+        return StatFormularySvg;
       case "Syringe":
-        return Syringe;
+        return StatFormularySvg;
       case "Users":
-        return Users;
+      case "MapPin":
+        return StatDzongkhagsSvg;
       case "ShieldCheck":
-        return ShieldCheck;
+        return StatEndowmentSvg;
       case "Coins":
-        return Coins;
+      case "Landmark":
       case "Building2":
-        return Building2;
-      case "Award":
-        return Award;
-      case "Activity":
-        return Activity;
+        return StatMatchSvg;
       default:
-        return Sparkles;
+        return StatEndowmentSvg;
     }
   };
 
@@ -420,17 +414,19 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Decorative Architectural Body Canvas (Hero remains untouched above) */}
+      <div className="bg-bhutan-lattice pb-4 pt-1">
       {/* 2. QUICK LINKS PILL CARDS (5 Essential Pillars) */}
       <section className="container-page mt-4 sm:-mt-8 relative z-20">
-        <div className="bg-white rounded-2xl shadow-elevated p-4 sm:p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 border border-border">
+        <div className="bg-white rounded-2xl shadow-elevated p-4 sm:p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 border border-border relative overflow-hidden">
           {localizedQuickLinks.map((q) => (
             <Link
               key={q.label}
               to={q.to}
-              className="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-muted transition"
+              className="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-muted/80 transition"
             >
-              <div className={`size-13 rounded-full grid place-items-center ${q.color} mb-2 group-hover:scale-105 transition`}>
-                <q.icon className="size-5" />
+              <div className={`size-14 rounded-2xl grid place-items-center ${q.color} mb-2.5 group-hover:scale-105 transition shadow-2xs`}>
+                <q.icon className="size-8" />
               </div>
               <div className="text-xs sm:text-sm font-bold text-foreground leading-tight">{q.label}</div>
               <div className="text-[11px] text-muted-foreground mt-0.5 leading-tight">{q.sub}</div>
@@ -447,11 +443,11 @@ function HomePage() {
           sectionId="homepage-stats"
           studioHref="/admin/metrics"
         />
-        <div className="bg-gradient-stats rounded-3xl p-6 sm:p-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-white shadow-elevated">
+        <div className="bg-gradient-stats rounded-3xl p-6 sm:p-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-white shadow-elevated border border-white/10">
           {localizedStats.map((s) => (
-            <div key={s.label} className="flex items-center gap-3">
-              <div className="size-12 rounded-full bg-white/10 grid place-items-center text-amber-300 shrink-0 border border-white/15">
-                <s.icon className="size-6" />
+            <div key={s.label} className="flex items-center gap-3.5">
+              <div className="size-13 rounded-2xl bg-white/12 grid place-items-center shrink-0 border border-amber-300/25 shadow-inner">
+                <s.icon className="size-7" />
               </div>
               <div>
                 <div className="text-xl sm:text-2xl font-bold leading-tight">{s.value}</div>
@@ -462,6 +458,9 @@ function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* 3B. AMBIENT BACKGROUND VIDEO SHOWCASE (Below Hero) */}
+      <HomeVideoShowcase />
 
       {/* 4. 3-COLUMN SECTION: NEWS AND EVENTS | ANNOUNCEMENT | PUBLICATIONS */}
       <section className="container-page mt-14 sm:mt-16 grid lg:grid-cols-3 gap-6 relative" data-bhtf-section="homepage-news">
@@ -475,11 +474,14 @@ function HomePage() {
           />
           <div>
             <div className="flex items-center justify-between mb-5 pb-3 border-b border-border">
-              <div>
-                <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wider block">
-                  Media & Dispatches
-                </span>
-                <h3 className="font-bold text-lg text-primary">NEWS AND EVENTS</h3>
+              <div className="flex items-center gap-2.5">
+                <BadgeNewsSvg className="size-8 shrink-0" />
+                <div>
+                  <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wider block">
+                    Media & Dispatches
+                  </span>
+                  <h3 className="font-bold text-lg text-primary">NEWS AND EVENTS</h3>
+                </div>
               </div>
               <Link to="/news" className="text-xs text-emerald-800 font-bold inline-flex items-center gap-1 hover:underline">
                 View All <ArrowRight className="size-3" />
@@ -512,11 +514,14 @@ function HomePage() {
         <div className="bg-white rounded-3xl shadow-card p-6 border border-border flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-5 pb-3 border-b border-border">
-              <div>
-                <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wider block">
-                  Official Notices
-                </span>
-                <h3 className="font-bold text-lg text-primary">ANNOUNCEMENT</h3>
+              <div className="flex items-center gap-2.5">
+                <BadgeAnnouncementSvg className="size-8 shrink-0" />
+                <div>
+                  <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wider block">
+                    Official Notices
+                  </span>
+                  <h3 className="font-bold text-lg text-primary">ANNOUNCEMENT</h3>
+                </div>
               </div>
               <Link to="/news/announcements" className="text-xs text-emerald-800 font-bold inline-flex items-center gap-1 hover:underline">
                 All Notices <ArrowRight className="size-3" />
@@ -535,8 +540,9 @@ function HomePage() {
                   <div>
                     <div className="text-sm font-bold text-foreground leading-snug">{e.title}</div>
                     <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{e.desc}</p>
-                    <div className="text-[11px] text-emerald-700 font-semibold mt-1.5 flex items-center gap-1">
-                      <span>📍 {e.place}</span>
+                    <div className="text-[11px] text-emerald-700 font-semibold mt-1.5 flex items-center gap-1.5">
+                      <BadgeLocationPinSvg className="size-3.5 shrink-0" />
+                      <span>{e.place}</span>
                     </div>
                   </div>
                 </div>
@@ -553,11 +559,14 @@ function HomePage() {
         <div className="bg-white rounded-3xl shadow-card p-6 border border-border flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-5 pb-3 border-b border-border">
-              <div>
-                <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wider block">
-                  Official Recruitment
-                </span>
-                <h3 className="font-bold text-lg text-primary">VACANCIES</h3>
+              <div className="flex items-center gap-2.5">
+                <BadgeCareerSvg className="size-8 shrink-0" />
+                <div>
+                  <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wider block">
+                    Official Recruitment
+                  </span>
+                  <h3 className="font-bold text-lg text-primary">VACANCIES</h3>
+                </div>
               </div>
               <Link to="/news/careers" className="text-xs text-emerald-800 font-bold inline-flex items-center gap-1 hover:underline">
                 View All <ArrowRight className="size-3" />
@@ -567,7 +576,7 @@ function HomePage() {
             <div className="space-y-4">
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-                  <Briefcase className="size-3.5" />
+                  <BadgeCareerSvg className="size-4" />
                   <span>Current Openings</span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -644,10 +653,13 @@ function HomePage() {
                 { title: "Traditional Therapies", desc: "Chulum herbal baths, Lang-dug herbal steam, and Dug-pob." },
                 { title: "20 Dzongkhags Reach", desc: "Dispensed at traditional units in all district hospitals." },
                 { title: "100% Free Access", desc: "Zero patient billing for authentic indigenous healthcare." },
-              ].map((item) => (
-                <div key={item.title} className="p-3 rounded-2xl bg-white/90 border border-[oklch(0.85_0.08_155)] shadow-2xs">
-                  <div className="text-xs font-bold text-primary">{item.title}</div>
-                  <div className="text-[11px] text-muted-foreground mt-0.5">{item.desc}</div>
+              ].map((item, idx) => (
+                <div key={item.title} className="p-3.5 rounded-2xl bg-white/95 border border-[oklch(0.85_0.08_155)] shadow-2xs flex items-start gap-2.5">
+                  <TradFeatureSvg variant={idx as 0 | 1 | 2 | 3} className="size-7 shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-bold text-primary">{item.title}</div>
+                    <div className="text-[11px] text-muted-foreground mt-0.5">{item.desc}</div>
+                  </div>
                 </div>
               ))}
             </div>
@@ -665,6 +677,7 @@ function HomePage() {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

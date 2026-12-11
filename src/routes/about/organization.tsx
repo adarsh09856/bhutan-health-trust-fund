@@ -44,7 +44,7 @@ function AboutOrganizationPage() {
   const initialOrganogramItems = [
     { title: "Board of Directors", description: "High-level governance", value: "8 members", url: "/about/trustees" },
     { title: "Asset Management Committee", description: "Specialized investment and fiduciary oversight", value: "5 members", url: "/about/committees" },
-    { title: "Director", description: "Member Secretary & Executive Head", value: "Mr. Gyambo Sithey", url: "/about/secretariat" },
+    { title: "Director", description: "Member Secretary & Executive Head", value: "Mr. Gyembo Sithey, PhD", url: "/about/secretariat" },
     { title: "Investment Management Division" },
     { title: "Administration & Finance Division" },
     { title: "Programme Division" },
@@ -139,7 +139,7 @@ function AboutOrganizationPage() {
                   {isDzongkha ? t("organogram_director", "Director") : "Director"}
                 </span>
                 <span className="mt-1 block text-sm font-semibold text-slate-800">
-                  {isDzongkha ? t("organogram_director_name", "Mr. Gyambo Sithey") : "Mr. Gyambo Sithey"}
+                  {isDzongkha ? t("organogram_director_name", "Mr. Gyembo Sithey, PhD") : "Mr. Gyembo Sithey, PhD"}
                 </span>
                 <span className="mt-1 block text-xs sm:text-sm text-slate-600">
                   {isDzongkha ? t("organogram_director_sub", "Member Secretary & Executive Head") : "Member Secretary & Executive Head"}

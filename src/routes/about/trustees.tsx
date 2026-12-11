@@ -207,8 +207,8 @@ const trusteesList: FiduciaryMember[] = [
   {
     id: "trustee-gyambo",
     orderNumber: 8,
-    name: "Mr. Gyambo Sithey",
-    nameDz: "སྐུ་ཞབས་ རྒྱལ་མཚན་སི་ཐེ།",
+    name: "Mr. Gyembo Sithey, PhD",
+    nameDz: "སྐུ་ཞབས་ རྒྱལ་མཚན་སི་ཐེ། (འབུམ་རམས་པ)",
     role: "Director & Member Secretary",
     roleDz: "མདོ་ཆེན། / ཚོགས་མི་དྲུང་ཆེན།",
     organization: "Director, Bhutan Health Trust Fund Secretariat",
@@ -263,7 +263,7 @@ function TrusteesPage() {
       "trustee-norbu": ["norbu dendup"],
       "trustee-pema": ["pema tshering"],
       "trustee-phub": ["phub tshering"],
-      "trustee-gyambo": ["gyambo sithey", "gyambo"],
+      "trustee-gyambo": ["gyembo sithey", "gyambo sithey", "gyembo", "gyambo"],
     };
     const normalizedName = (name: string) =>
       name
@@ -318,15 +318,15 @@ function TrusteesPage() {
     });
   }, [dbTrustees, hasLoadedTrustees]);
 
-  const director = effectiveTrustees.find((member) => member.id === "trustee-gyambo");
-  const boardMembers = effectiveTrustees.filter((member) => member.id !== "trustee-gyambo");
+  const chairperson = effectiveTrustees[0];
+  const connectedDirectors = effectiveTrustees.slice(1);
 
   const handleToggleCard = (id: string) => {
     setActiveCardId((prev) => (prev === id ? null : id));
   };
 
   return (
-    <div className="space-y-16 sm:space-y-24 pb-28 sm:pb-36 bg-[#FAF8F3]">
+    <div className="space-y-14 sm:space-y-20 pb-28 sm:pb-36 bg-[#FAF8F3] bg-bhutan-lattice">
       <PageHero
         title={isDzongkha ? "བཀོད་ཚོགས།" : "Board of Directors"}
         subtitle={t(
@@ -340,42 +340,55 @@ function TrusteesPage() {
         ]}
       />
 
-      {/* Complete Trustees Gallery Grid in Clean Large Cards */}
+      {/* Connected BHTF Org-Chart Format: Chairperson at top, all Board Members & Member Secretary together */}
       <section
         className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative"
         data-bhtf-section="trustees-roster"
       >
-        {boardMembers.length > 0 && <div className="max-w-xl mx-auto mb-10 sm:mb-14">
-          <FiduciaryMemberCard
-            member={boardMembers[0]}
-            isActive={activeCardId === boardMembers[0].id}
-            onToggle={() => handleToggleCard(boardMembers[0].id)}
-            isDzongkha={isDzongkha}
-          />
-        </div>}
+        <div className="rounded-3xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-card p-5 sm:p-8 lg:p-10">
+          {/* 1. Chairperson Top Node */}
+          {chairperson && (
+            <div className="flex flex-col items-center">
+              <div className="w-full max-w-[235px]">
+                <FiduciaryMemberCard
+                  member={chairperson}
+                  isActive={activeCardId === chairperson.id}
+                  onToggle={() => handleToggleCard(chairperson.id)}
+                  isDzongkha={isDzongkha}
+                  variant="compact"
+                  showNumber={false}
+                />
+              </div>
+              <div className="w-px h-7 sm:h-9 bg-slate-300" aria-hidden="true" />
+            </div>
+          )}
 
-        {/* 2. Key Trustees Large 3-Column Grid (#2 to #7) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 max-w-6xl mx-auto mb-12 sm:mb-16">
-          {boardMembers.slice(1).map((member) => (
-            <FiduciaryMemberCard
-              key={member.id}
-              member={member}
-              isActive={activeCardId === member.id}
-              onToggle={() => handleToggleCard(member.id)}
-              isDzongkha={isDzongkha}
-            />
-          ))}
+          {/* Horizontal Org-Chart Branch Line (Desktop 4-column tier) */}
+          <div className="hidden lg:block max-w-[1000px] mx-auto px-[117px]" aria-hidden="true">
+            <div className="h-px bg-slate-300 w-full" />
+            <div className="flex justify-between">
+              {[0, 1, 2, 3].map((slot) => (
+                <div key={slot} className="w-px h-6 bg-slate-300" />
+              ))}
+            </div>
+          </div>
+
+          {/* 2. All Board Members & Member Secretary Together in Uniform Compact Cards */}
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-5 max-w-[1020px] mx-auto pt-2 lg:pt-0">
+            {connectedDirectors.map((member) => (
+              <div key={member.id} className="w-full max-w-[250px] sm:w-[235px]">
+                <FiduciaryMemberCard
+                  member={member}
+                  isActive={activeCardId === member.id}
+                  onToggle={() => handleToggleCard(member.id)}
+                  isDzongkha={isDzongkha}
+                  variant="compact"
+                  showNumber={false}
+                />
+              </div>
+            ))}
+          </div>
         </div>
-
-        {/* 3. Director & Member Secretary Featured Anchor Card (#8 Mr. Gyambo Sithey) */}
-        {director && <div className="max-w-xl mx-auto pt-8 border-t border-slate-200/80">
-          <FiduciaryMemberCard
-            member={director}
-            isActive={activeCardId === director.id}
-            onToggle={() => handleToggleCard(director.id)}
-            isDzongkha={isDzongkha}
-          />
-        </div>}
       </section>
 
       <PageRenderer

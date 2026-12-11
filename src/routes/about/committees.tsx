@@ -98,8 +98,8 @@ const amcMembersList: FiduciaryMember[] = [
   {
     id: "amc-gyambo",
     orderNumber: 4,
-    name: "Mr. Gyambo Sithey",
-    nameDz: "སྐུ་ཞབས་ རྒྱལ་མཚན་སི་ཐེ།",
+    name: "Mr. Gyembo Sithey, PhD",
+    nameDz: "སྐུ་ཞབས་ རྒྱལ་མཚན་སི་ཐེ། (འབུམ་རམས་པ)",
     role: "Member Secretary",
     roleDz: "ཚོགས་མི་དྲུང་ཆེན།",
     organization: "Director, Bhutan Health Trust Fund Secretariat",
@@ -142,7 +142,7 @@ function CommitteesPage() {
       "amc-ugyen": ["ugyen choden"],
       "amc-chencho": ["chencho t namgay", "chencho namgay"],
       "amc-norbu": ["norbu dendup"],
-      "amc-gyambo": ["gyambo sithey"],
+      "amc-gyambo": ["gyembo sithey", "gyambo sithey"],
     };
     const expectedOrder: Record<string, number> = {
       "amc-ugyen": 2,
@@ -195,7 +195,7 @@ function CommitteesPage() {
   };
 
   return (
-    <div className="space-y-16 sm:space-y-24 pb-28 sm:pb-36 bg-[#FAF8F3]">
+    <div className="space-y-16 sm:space-y-24 pb-28 sm:pb-36 bg-[#FAF8F3] bg-bhutan-lattice">
       <PageHero
         title={t("amc_page_title", "Asset management committee")}
         subtitle={t(
