@@ -251,12 +251,11 @@ function OurStoryPage() {
                 </div>
 
                 {/* Dignified Portrait Plate: Full Face & Robes 100% Visible & Centered */}
-                <div className="relative h-72 sm:h-80 md:h-[340px] w-full overflow-hidden rounded-2xl bg-[#FAF8F3] border border-slate-200/90 shadow-2xs flex items-center justify-center p-2 sm:p-3">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#FAF8F3] border border-slate-200/90 shadow-2xs flex items-center justify-center p-2 sm:p-3">
                   <img
                     src="/images/official/image1.png"
                     alt="His Majesty the Fourth Druk Gyalpo Jigme Singye Wangchuck"
-                    className="max-h-full max-w-full w-auto h-auto object-contain object-center rounded-xl shadow-xs transition-transform duration-300 group-hover:scale-[1.02]"
-                    loading="lazy"
+                    className="h-full w-full object-contain object-center rounded-xl transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </div>
                 <div className="rounded-2xl border border-slate-200/80 border-l-4 border-l-amber-500 bg-[#FAF8F3] p-5">
@@ -288,12 +287,11 @@ function OurStoryPage() {
                 </div>
 
                 {/* Portrait Plate: Full Face & Robes 100% Visible & Centered */}
-                <div className="relative h-72 sm:h-80 md:h-[340px] w-full overflow-hidden rounded-2xl bg-[#FAF8F3] border border-slate-200/90 shadow-2xs flex items-center justify-center p-2 sm:p-3">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#FAF8F3] border border-slate-200/90 shadow-2xs flex items-center justify-center p-2 sm:p-3">
                   <img
                     src="/images/official/image2.png"
                     alt="Hon'ble former Health Minister, Lyonpo Sangay Ngedup"
-                    className="max-h-full max-w-full w-auto h-auto object-contain object-center rounded-xl shadow-xs transition-transform duration-300 group-hover:scale-[1.02]"
-                    loading="lazy"
+                    className="h-full w-full object-contain object-center rounded-xl transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </div>
               </div>
@@ -323,33 +321,29 @@ function OurStoryPage() {
           </h2>
         </div>
 
-        {/* Horizontal Milestones Flow */}
-        <div className="space-y-6">
-          <div className="overflow-x-auto pb-4 pt-2 -mx-4 px-4 sm:mx-0 sm:px-0">
-            <div className="flex gap-5 min-w-max">
-              {milestonesToRender.map((m, idx) => (
-                <div
-                  key={idx}
-                  className="w-[280px] sm:w-[320px] bg-white p-6 rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between space-y-3 group"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <span className="inline-block text-xs font-black text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full font-mono border border-emerald-200/80">
-                        {m.year}
-                      </span>
-                      <div className="h-2 w-2 rounded-full bg-emerald-500 group-hover:scale-150 transition-transform" />
-                    </div>
-                    <h3 className="font-serif font-bold text-base sm:text-lg text-slate-900 leading-snug">
-                      {m.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans font-light">
-                      {m.desc}
-                    </p>
-                  </div>
+        {/* Responsive Milestones Grid (Mobile-friendly stack -> Tablet 2-col -> Desktop 3-col) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {milestonesToRender.map((m, idx) => (
+            <div
+              key={idx}
+              className="w-full bg-white p-6 rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between space-y-3 group"
+            >
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="inline-block text-xs font-black text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full font-mono border border-emerald-200/80">
+                    {m.year}
+                  </span>
+                  <div className="h-2 w-2 rounded-full bg-emerald-500 group-hover:scale-150 transition-transform" />
                 </div>
-              ))}
+                <h3 className="font-serif font-bold text-base sm:text-lg text-slate-900 leading-snug">
+                  {m.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans font-light">
+                  {m.desc}
+                </p>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </section>
 

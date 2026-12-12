@@ -93,41 +93,44 @@ export function AdminHeader({ onToggleMenu }: { onToggleMenu: () => void }) {
   };
 
   return (
-    <header className="h-16 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-xs">
-      <div className="flex items-center gap-4">
+    <header className="min-h-16 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-3 sm:px-8 py-2 flex items-center justify-between gap-2 sticky top-0 z-30 shadow-xs">
+      <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
         <button
           type="button"
           onClick={onToggleMenu}
-          className="lg:hidden p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+          aria-label="Toggle admin navigation menu"
+          className="lg:hidden p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer shrink-0 min-h-[40px] min-w-[40px] grid place-items-center"
         >
-          <Menu className="h-5 w-5" />
+          <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
-        <div>
+        <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h1 className="text-base font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">
               {currentRoute.title}
             </h1>
           </div>
-          <p className="text-xs text-slate-500 hidden md:block">{currentRoute.subtitle}</p>
+          <p className="text-xs text-slate-500 hidden md:block truncate">{currentRoute.subtitle}</p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
         <Link
           to="/admin/pages"
-          className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs transition-all active:scale-95"
+          className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold px-2.5 sm:px-3.5 py-2 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs transition-all active:scale-95 whitespace-nowrap"
           title="Open pages and page editor"
         >
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>Pages & Editor</span>
+          <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="hidden min-[400px]:inline">Pages & Editor</span>
+          <span className="min-[400px]:hidden">Pages</span>
         </Link>
 
         <Link
           to="/"
           target="_blank"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
+          aria-label="Open Public Site in new tab"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 sm:px-3 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition whitespace-nowrap"
         >
-          <ExternalLink className="h-3.5 w-3.5 text-emerald-600" />
+          <ExternalLink className="h-3.5 w-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
           <span className="hidden sm:inline">Public Site ↗</span>
         </Link>
       </div>

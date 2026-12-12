@@ -461,7 +461,7 @@ export function AdminProcurementPage() {
                   </p>
                 </div>
               ) : (
-                <div className="overflow-x-auto">
+                <div tabIndex={0} role="region" aria-label="Procurement tenders table" className="overflow-x-auto max-w-full">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
                       <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-extrabold uppercase tracking-wider">

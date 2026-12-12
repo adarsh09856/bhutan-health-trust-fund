@@ -307,7 +307,7 @@ export function TrackDonationPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => window.print()}
@@ -423,7 +423,7 @@ export function TrackDonationPage() {
             {/* Official Printable Voucher (#printable-voucher) */}
             <div
               id="printable-voucher"
-              className="relative overflow-hidden bg-white border-2 border-slate-800 p-8 sm:p-12 rounded-3xl shadow-xl space-y-8 print:border-none print:shadow-none print:p-4 print:rounded-none print:m-0"
+              className="relative overflow-hidden bg-white border-2 border-slate-800 p-5 sm:p-10 rounded-3xl shadow-xl space-y-6 sm:space-y-8 print:border-none print:shadow-none print:p-4 print:rounded-none print:m-0"
             >
               {/* Hard Constraint (Section 0A/0B): Prominent Sample Watermark (Screen and Print) until both taxCertificateValid AND legal signoff exist */}
               {!(
@@ -437,9 +437,9 @@ export function TrackDonationPage() {
                     CLEARANCE // TODO-VERIFY
                   </div>
                   <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-20 select-none print-watermark">
-                    <div className="transform -rotate-45 text-rose-600/25 border-4 border-dashed border-rose-600/35 py-6 px-8 sm:px-12 text-2xl sm:text-4xl lg:text-5xl font-black tracking-widest uppercase text-center print:text-slate-900/30 print:border-slate-800/40">
+                    <div className="transform -rotate-45 text-rose-600/25 border-4 border-dashed border-rose-600/35 py-4 sm:py-6 px-4 sm:px-12 text-lg sm:text-4xl lg:text-5xl font-black tracking-widest uppercase text-center print:text-slate-900/30 print:border-slate-800/40">
                       <div>{institutionalConfig.sampleWatermarkText}</div>
-                      <div className="text-xs sm:text-sm font-bold tracking-normal mt-2 text-rose-700/60 print:text-slate-800/60">
+                      <div className="text-[10px] sm:text-sm font-bold tracking-normal mt-2 text-rose-700/60 print:text-slate-800/60">
                         NOT VALID FOR OFFICIAL DRC TAX EXEMPTION // TODO-VERIFY
                       </div>
                     </div>
@@ -468,12 +468,12 @@ export function TrackDonationPage() {
               </div>
 
               {/* Certificate Metadata Grid */}
-              <div className="grid grid-cols-2 gap-4 text-xs font-mono border-b border-slate-300 pb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs font-mono border-b border-slate-300 pb-4">
                 <div>
                   <span className="text-slate-500 block">Certificate / Ref No:</span>
-                  <span className="font-bold text-sm text-slate-900">{donation.referenceNo}</span>
+                  <span className="font-bold text-sm text-slate-900 break-all">{donation.referenceNo}</span>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <span className="text-slate-500 block">Date of Issue:</span>
                   <span className="font-bold text-slate-900">
                     {new Date(donation.createdAt).toLocaleDateString("en-US", {
@@ -499,7 +499,7 @@ export function TrackDonationPage() {
                   </div>
                   <div>
                     <span className="text-slate-500">Registered Contact Email:</span>
-                    <p className="font-mono text-slate-800">{donation.donorEmail}</p>
+                    <p className="font-mono text-slate-800 break-all">{donation.donorEmail}</p>
                   </div>
                   <div>
                     <span className="text-slate-500">Payment Instrument:</span>
@@ -518,40 +518,42 @@ export function TrackDonationPage() {
 
               {/* Financial Endorsement Table */}
               <div className="space-y-3">
-                <div className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <div id="valuation-table-heading" className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                   Contribution Valuation
                 </div>
-                <table className="w-full text-xs border border-slate-300">
-                  <thead className="bg-slate-100 border-b border-slate-300 font-bold text-slate-700">
-                    <tr>
-                      <th className="p-3 text-left">Description</th>
-                      <th className="p-3 text-right">Statutory Amount (Nu.)</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200">
-                    <tr>
-                      <td className="p-3">
-                        <span className="font-bold text-slate-900">
-                          Public Healthcare Contribution Remittance
-                        </span>
-                        <p className="text-[10px] text-slate-500">
-                          Tax Deductible under DRC Reg. No. E-73
-                        </p>
-                      </td>
-                      <td className="p-3 text-right font-mono font-bold text-slate-900">
-                        Nu. {donation.amountNu.toLocaleString()}.00
-                      </td>
-                    </tr>
-                    <tr className="bg-slate-100 font-bold">
-                      <td className="p-3 uppercase tracking-wider text-slate-900">
-                        Total Sovereign Endowment Augmentation
-                      </td>
-                      <td className="p-3 text-right font-mono text-sm text-slate-900">
-                        Nu. {donation.amountNu.toLocaleString()}.00
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div tabIndex={0} role="region" aria-labelledby="valuation-table-heading" className="overflow-x-auto max-w-full rounded-lg border border-slate-300">
+                  <table className="w-full text-xs">
+                    <thead className="bg-slate-100 border-b border-slate-300 font-bold text-slate-700">
+                      <tr>
+                        <th className="p-3 text-left">Description</th>
+                        <th className="p-3 text-right">Statutory Amount (Nu.)</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      <tr>
+                        <td className="p-3">
+                          <span className="font-bold text-slate-900">
+                            Public Healthcare Contribution Remittance
+                          </span>
+                          <p className="text-[10px] text-slate-500">
+                            Tax Deductible under DRC Reg. No. E-73
+                          </p>
+                        </td>
+                        <td className="p-3 text-right font-mono font-bold text-slate-900 whitespace-nowrap">
+                          Nu. {donation.amountNu.toLocaleString()}.00
+                        </td>
+                      </tr>
+                      <tr className="bg-slate-100 font-bold">
+                        <td className="p-3 uppercase tracking-wider text-slate-900">
+                          Total Sovereign Endowment Augmentation
+                        </td>
+                        <td className="p-3 text-right font-mono text-sm text-slate-900 whitespace-nowrap">
+                          Nu. {donation.amountNu.toLocaleString()}.00
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
 
                 <div className="p-3 bg-slate-50 rounded-lg text-xs font-medium text-slate-700">
                   <strong>Amount in Words:</strong> {numberToWords(donation.amountNu)}
@@ -598,15 +600,15 @@ export function TrackDonationPage() {
               </div>
 
               {/* Signatures & Seal */}
-              <div className="pt-8 grid grid-cols-2 gap-8 items-end">
+              <div className="pt-8 grid grid-cols-1 sm:grid-cols-2 gap-8 items-end">
                 <div className="space-y-1 text-center">
-                  <div className="border-b border-slate-400 w-48 mx-auto mb-2"></div>
+                  <div className="border-b border-slate-400 w-full max-w-[12rem] mx-auto mb-2"></div>
                   <p className="font-bold text-xs text-slate-900">Director / Comptroller</p>
                   <p className="text-[10px] text-slate-500">Bhutan Health Trust Fund Secretariat</p>
                 </div>
 
                 <div className="space-y-1 text-center">
-                  <div className="border-b border-slate-400 w-48 mx-auto mb-2"></div>
+                  <div className="border-b border-slate-400 w-full max-w-[12rem] mx-auto mb-2"></div>
                   <p className="font-bold text-xs text-slate-900">Authorized Officer</p>
                   <p className="text-[10px] text-slate-500">
                     Department of Revenue & Customs Endorsement

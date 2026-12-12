@@ -211,7 +211,7 @@ export function AdminAuditLogsPage() {
                   <h3 className="font-bold text-slate-800 text-sm">No audit logs match criteria</h3>
                 </div>
               ) : (
-                <div className="overflow-x-auto">
+                <div tabIndex={0} role="region" aria-label="Audit logs table" className="overflow-x-auto max-w-full">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
                       <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-extrabold uppercase tracking-wider">
@@ -309,7 +309,7 @@ export function AdminAuditLogsPage() {
                 <h3 className="font-bold text-slate-800 text-sm">No system events recorded</h3>
               </div>
             ) : (
-              <div className="overflow-x-auto">
+              <div tabIndex={0} role="region" aria-label="System events table" className="overflow-x-auto max-w-full">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-extrabold uppercase tracking-wider">

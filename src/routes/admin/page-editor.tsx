@@ -80,6 +80,7 @@ export function AdminPageEditor() {
   const [newTitle, setNewTitle] = useState("");
   const [newSlug, setNewSlug] = useState("");
   const [creatingPage, setCreatingPage] = useState(false);
+  const [mobileView, setMobileView] = useState<"editor" | "preview">("editor");
   const loadRequestId = useRef(0);
 
   const handleCreateNewPage = async (e: React.FormEvent) => {
@@ -349,7 +350,7 @@ export function AdminPageEditor() {
 
   if (authLoading || loading || !user) {
     return (
-      <div className="h-screen w-screen bg-slate-50 flex flex-col items-center justify-center text-slate-900 gap-3">
+      <div className="min-h-dvh w-full bg-slate-50 flex flex-col items-center justify-center text-slate-900 gap-3">
         <Loader2 className="h-8 w-8 animate-spin text-emerald-700" />
         <span className="text-xs font-mono text-slate-500">Loading BHTF Page Editor...</span>
       </div>
@@ -357,27 +358,28 @@ export function AdminPageEditor() {
   }
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-slate-100 text-slate-900 overflow-hidden select-none">
+    <div className="min-h-dvh md:h-dvh w-full flex flex-col bg-slate-100 text-slate-900 md:overflow-hidden select-none">
       {/* 1. Master Top Bar */}
-      <header className="h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between gap-4 shrink-0 z-30 shadow-2xs">
+      <header className="min-h-14 bg-white border-b border-slate-200 px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-4 shrink-0 z-30 shadow-2xs">
         {/* Left: Navigation & Page Selector */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
           <Link
             to="/admin/pages"
-            className="flex items-center gap-1 text-slate-600 hover:text-slate-950 text-xs font-semibold px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors"
+            className="flex items-center gap-1 text-slate-600 hover:text-slate-950 text-xs font-semibold px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors shrink-0"
           >
             <ArrowLeft className="h-4 w-4" />
             <span className="hidden sm:inline">All Pages</span>
           </Link>
 
-          <div className="h-4 w-px bg-slate-200 hidden sm:block" />
+          <div className="h-4 w-px bg-slate-200 hidden sm:block shrink-0" />
 
           {/* Page Selector Dropdown */}
-          <div className="relative">
+          <div className="relative min-w-0 max-w-[180px] sm:max-w-[260px]">
             <select
               value={activeSlug}
               onChange={(e) => handlePageSwitch(e.target.value)}
-              className="bg-slate-50 border border-slate-300 text-slate-900 font-bold text-xs rounded-lg px-3 py-1.5 focus:outline-hidden focus:border-emerald-600 cursor-pointer"
+              aria-label="Select page to edit"
+              className="w-full truncate bg-slate-50 border border-slate-300 text-slate-900 font-bold text-xs rounded-lg px-2.5 py-1.5 focus:outline-hidden focus:border-emerald-600 cursor-pointer"
             >
               <optgroup label="Core Website Pages">
                 {displayedPages
@@ -434,8 +436,30 @@ export function AdminPageEditor() {
           <DeviceToolbar mode={deviceMode} onChange={setDeviceMode} />
         </div>
 
+        {/* Mobile Panel Toggle (< md) */}
+        <div className="flex md:hidden items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 shrink-0">
+          <button
+            type="button"
+            onClick={() => setMobileView("editor")}
+            className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${
+              mobileView === "editor" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-600"
+            }`}
+          >
+            Editor
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileView("preview")}
+            className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${
+              mobileView === "preview" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-600"
+            }`}
+          >
+            Preview
+          </button>
+        </div>
+
         {/* Right: Actions (Save Draft, Publish Live, Preview) */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {currentPage?.isSystemPage && (
             <button
               type="button"
@@ -482,9 +506,13 @@ export function AdminPageEditor() {
       </header>
 
       {/* 2. Workspace Body: Left Sidebar + Live Canvas */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex flex-col md:flex-row md:overflow-hidden">
         {/* Left Sidebar (Block Tree & Inspector) */}
-        <aside className="w-80 sm:w-96 bg-white border-r border-slate-200 flex flex-col shrink-0 z-20 overflow-hidden">
+        <aside
+          className={`w-full md:w-80 lg:w-96 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex-col shrink-0 z-20 md:overflow-hidden ${
+            mobileView === "editor" ? "flex flex-1 md:flex-initial" : "hidden md:flex"
+          }`}
+        >
           {selectedSection ? (
             <BlockInspector
               section={selectedSection}
@@ -619,13 +647,20 @@ export function AdminPageEditor() {
         </aside>
 
         {/* Right Canvas: Live Viewport */}
-        <main className="flex-1 bg-slate-200/70 overflow-y-auto relative flex flex-col">
+        <main
+          className={`flex-1 bg-slate-200/70 overflow-y-auto relative flex-col ${
+            mobileView === "preview" ? "flex" : "hidden md:flex"
+          }`}
+        >
           <DeviceFrame mode={deviceMode}>
             <PageRenderer
               sections={sections}
               interactive={true}
               activeSectionId={selectedBlockId || undefined}
-              onSelectSection={(id) => setSelectedBlockId(id)}
+              onSelectSection={(id) => {
+                setSelectedBlockId(id);
+                setMobileView("editor");
+              }}
             />
           </DeviceFrame>
         </main>

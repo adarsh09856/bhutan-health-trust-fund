@@ -144,18 +144,19 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: clip;
   }
 
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-display);
-    overflow-x: clip;
-    min-height: 100vh;
+    overflow-wrap: break-word;
+    min-height: 100dvh;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -164,8 +165,26 @@
     letter-spacing: -0.02em;
   }
 
-  img {
-    content-visibility: auto;
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  img, video {
+    max-inline-size: 100%;
+  }
+
+  :where(a, code) {
+    overflow-wrap: anywhere;
+  }
+
+  @media (pointer: coarse) {
+    :where(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+      min-block-size: 44px;
+    }
   }
 }
 

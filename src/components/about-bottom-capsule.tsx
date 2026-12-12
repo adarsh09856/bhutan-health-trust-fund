@@ -100,11 +100,14 @@ export function AboutBottomCapsule() {
   }, [currentPath]);
 
   return (
-    <div className="fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-auto max-w-[calc(100vw-1.5rem)] px-1 sm:px-0 pointer-events-none flex justify-center animate-in fade-in slide-in-from-bottom-3 duration-300">
+    <div
+      style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom, 0px))" }}
+      className="fixed sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1rem)] max-w-[380px] sm:w-auto sm:max-w-[calc(100dvw-2rem)] px-0 pointer-events-none flex justify-center animate-in fade-in slide-in-from-bottom-3 duration-300"
+    >
       <nav
         ref={navRef}
         aria-label="About Us Sub-pages Navigation"
-        className="pointer-events-auto bg-white/95 backdrop-blur-2xl border border-slate-200/90 shadow-[0_12px_40px_-8px_rgba(12,43,94,0.22)] rounded-full p-0.5 sm:p-1.5 flex items-center gap-0.5 sm:gap-1.5 overflow-x-auto no-scrollbar ring-1 ring-black/5 mx-auto max-w-full scroll-smooth"
+        className="pointer-events-auto bg-white/95 backdrop-blur-2xl border border-slate-200/90 shadow-[0_12px_40px_-8px_rgba(12,43,94,0.22)] rounded-2xl sm:rounded-full p-1 sm:p-1.5 grid grid-cols-3 sm:flex sm:items-center gap-1 sm:gap-1.5 ring-1 ring-black/5 w-full sm:w-auto"
       >
         {ABOUT_SUB_TABS.map((tab) => {
           const isActive = currentPath === tab.to;
@@ -118,13 +121,14 @@ export function AboutBottomCapsule() {
               key={tab.to}
               to={tab.to}
               ref={isActive ? activeTabRef : undefined}
-              className={`inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 shrink-0 whitespace-nowrap select-none active:scale-[0.98] ${
+              className={`inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-2 sm:py-2 min-h-[38px] rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 shrink-0 whitespace-nowrap select-none active:scale-[0.98] ${
                 isActive
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "text-slate-700 hover:text-primary hover:bg-slate-100/80"
               }`}
             >
               <Icon
+                aria-hidden="true"
                 className={`size-3.5 sm:size-4 shrink-0 transition-colors ${
                   isActive ? "text-emerald-300" : "text-slate-500"
                 }`}
@@ -134,7 +138,7 @@ export function AboutBottomCapsule() {
               {/* Tablet (640px to 1023px) */}
               <span className="hidden sm:inline lg:hidden">{midLabel}</span>
               {/* Mobile (< 640px) */}
-              <span className="sm:hidden text-[11px] font-medium">{shortLabel}</span>
+              <span className="sm:hidden text-[11px] font-medium truncate">{shortLabel}</span>
             </Link>
           );
         })}

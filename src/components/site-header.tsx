@@ -132,10 +132,10 @@ export function SiteHeader() {
 
       {/* 2. Main Institutional Navigation Bar */}
       <div className="bg-white">
-        <div className="container-page flex min-h-20 items-center justify-between gap-2 py-2 min-[1100px]:gap-1.5">
+        <div className="container-page flex min-h-16 sm:min-h-20 items-center justify-between gap-2 py-2 min-[1100px]:gap-1.5">
           {/* Logo & Royal Proclamation (Official Dzongkha & English Brand Display) */}
-          <Link to="/" className="flex min-w-0 min-[1100px]:min-w-[250px] min-[1440px]:min-w-[300px] min-[1600px]:min-w-[340px] items-center gap-2 sm:gap-3.5 shrink group">
-            <div className="size-10 sm:size-15 md:size-16 min-[1100px]:size-14 min-[1440px]:size-16 rounded-full bg-white border border-slate-200/90 p-0.5 shadow-xs grid place-items-center transition duration-200 group-hover:scale-105 shrink-0">
+          <Link to="/" className="flex flex-1 min-[1100px]:flex-initial min-w-0 min-[1100px]:min-w-[250px] min-[1440px]:min-w-[300px] min-[1600px]:min-w-[340px] items-center gap-2 sm:gap-3.5 pr-1 group">
+            <div className="size-10 sm:size-14 md:size-15 min-[1100px]:size-14 min-[1440px]:size-16 rounded-full bg-white border border-slate-200/90 p-0.5 shadow-xs grid place-items-center transition duration-200 group-hover:scale-105 shrink-0">
               <img
                 src={logo}
                 alt="Bhutan Health Trust Fund Emblem"
@@ -144,10 +144,10 @@ export function SiteHeader() {
             </div>
             <div className="leading-tight min-w-0">
               {/* Official Dzongkha Calligraphy Inscription from Logo Emblem */}
-              <div className="font-dzongkha text-[10px] sm:text-[14px] font-bold text-amber-950 tracking-normal leading-tight group-hover:text-emerald-900 transition">
+              <div className="font-dzongkha text-[10px] sm:text-[14px] font-bold text-amber-950 tracking-normal leading-tight group-hover:text-emerald-900 transition truncate">
                 ༄༅༎ འབྲུག་གསོ་བའི་བློ་གཏད་མ་དངུལ ༎
               </div>
-              <div className="text-primary font-black text-[11px] sm:text-base lg:text-base min-[1100px]:text-[13px] min-[1440px]:text-base tracking-tight whitespace-nowrap group-hover:text-primary/90 mt-0.5">
+              <div className="text-primary font-black text-[10.5px] min-[400px]:text-xs sm:text-base lg:text-base min-[1100px]:text-[13px] min-[1440px]:text-base tracking-tight sm:whitespace-nowrap group-hover:text-primary/90 mt-0.5">
                 BHUTAN HEALTH TRUST FUND
               </div>
               <div className="hidden min-[1440px]:block text-[10px] sm:text-[11px] text-muted-foreground mt-0.5 whitespace-normal leading-tight">
@@ -607,26 +607,28 @@ export function SiteHeader() {
             {/* Always-visible Mobile / Tablet Donate CTA */}
             <Link
               to="/donate"
-              className="min-[1100px]:hidden inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D97706] hover:from-[#FDE68A] hover:to-[#F59E0B] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-black text-[#062822] shadow-md shadow-amber-500/25 ring-2 ring-amber-300/90 active:scale-95 whitespace-nowrap shrink-0"
+              className="min-[1100px]:hidden inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D97706] hover:from-[#FDE68A] hover:to-[#F59E0B] px-2.5 sm:px-4 min-h-10 py-1.5 sm:py-2 text-[11px] sm:text-sm font-black text-[#062822] shadow-md shadow-amber-500/25 ring-2 ring-amber-300/90 active:scale-95 whitespace-nowrap shrink-0"
             >
-              <Heart className="size-3.5 sm:size-4 fill-[#062822] text-[#062822] shrink-0" />
+              <Heart className="size-3.5 sm:size-4 fill-[#062822] text-[#062822] shrink-0" aria-hidden="true" />
               <span>{t("nav_donate", "Donate")}</span>
             </Link>
 
             {/* Mobile Menu Hamburger */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="min-[1100px]:hidden grid place-items-center size-10 sm:size-11 rounded-lg border border-border hover:bg-muted transition text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+              aria-expanded={mobileMenuOpen}
+              className="min-[1100px]:hidden grid place-items-center size-10 sm:size-11 rounded-lg border border-border hover:bg-muted transition text-foreground shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
               aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+              {mobileMenuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Navigation Drawer with Accordion Subpages */}
         {mobileMenuOpen && (
-          <nav className="mobile-navigation min-[1100px]:hidden border-t border-border bg-white animate-in slide-in-from-top-2 duration-200 max-h-[85vh] overflow-y-auto">
+          <nav aria-label="Mobile Navigation" className="mobile-navigation min-[1100px]:hidden border-t border-border bg-white animate-in slide-in-from-top-2 duration-200 max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain">
             <div className="container-page py-4 flex flex-col space-y-1">
               {/* Mobile Drawer Language Switcher Bar */}
               <div className="flex items-center justify-between px-3 pt-1 pb-3 border-b border-border/60 mb-2">

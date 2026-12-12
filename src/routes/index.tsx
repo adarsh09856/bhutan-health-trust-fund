@@ -26,6 +26,7 @@ import type { ImpactMetric, NewsArticle, PageBlockSection } from "@/lib/db/schem
 import { SectionEditBadge } from "@/components/public/section-edit-badge";
 
 import kingHeroWidescreen from "@/assets/king_hero_widescreen.jpg";
+import kingPortraitFourth from "@/assets/king_portrait_fourth.jpg";
 
 // Client Field Photos
 import imgDispensary from "@/assets/field/bhtf_dispensary_pharmacist.jpg";
@@ -402,27 +403,78 @@ function HomePage() {
 
   return (
     <div className="bg-background text-foreground">
-      {/* 1. HERO SECTION (Continuous Widescreen King Portrait Background on all devices) */}
-      <section className="relative overflow-hidden min-h-[540px] sm:min-h-[580px] lg:min-h-[640px] xl:min-h-[680px] flex items-center border-b border-border bg-[#BFA26F]">
-        {/* Full Seamless Portrait Background with His Majesty on the right on all devices */}
+      {/* 1A. MOBILE & TABLET HERO (< lg): Crisp Portrait + Editorial Copy without Overlapping Face */}
+      <section className="lg:hidden relative overflow-hidden border-b border-border bg-gradient-to-b from-[#FAF8F5] via-[#FAF8F5] to-[#F3EFE6]">
+        <div className="mx-auto max-w-7xl md:px-6 md:py-10 grid grid-cols-1 md:grid-cols-[1.08fr_0.92fr] md:gap-8 md:items-center">
+          {/* Portrait Showcase (Top on mobile, cleanly framed right on tablet) */}
+          <div className="order-1 md:order-2 relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[4/3] overflow-hidden md:rounded-3xl md:border-2 md:border-amber-400/35 md:shadow-elevated bg-[#BFA26F]">
+            <img
+              src={kingPortraitFourth}
+              alt="HM the Fourth Druk Gyalpo Jigme Singye Wangchuck"
+              width={1200}
+              height={850}
+              className="w-full h-full object-cover object-[50%_18%]"
+            />
+            <div className="md:hidden absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FAF8F5] to-transparent pointer-events-none" />
+          </div>
+
+          {/* Left/Bottom Copy Block */}
+          <div className="order-2 md:order-1 px-4 sm:px-6 md:px-0 pt-3 pb-8 md:py-0">
+            <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-[1.12] tracking-tight">
+              {t("home_hero_title_1", "Building a")} <br className="hidden sm:inline" />
+              {t("home_hero_title_2", "Healthier Bhutan")}
+            </h1>
+
+            <div className="h-1.5 w-20 bg-amber-500 rounded-full my-4" />
+
+            <p className="text-sm sm:text-base text-slate-900 font-medium leading-relaxed max-w-lg">
+              {t(
+                "home_hero_desc",
+                "The Bhutan Health Trust Fund sustainably finances essential medicines and vaccines to strengthen primary healthcare and protect the well-being of every Bhutanese citizen."
+              )}
+            </p>
+
+            <div className="mt-5 space-y-1.5 max-w-lg">
+              <p className="text-sm sm:text-base font-bold text-slate-900 italic leading-snug">
+                {t(
+                  "quote_king_text",
+                  "“No Bhutanese should ever have to choose between their health and their livelihood.”"
+                )}
+              </p>
+              <div className="flex items-center gap-2 pt-1.5 border-t border-slate-900/15">
+                <span className="size-1.5 rounded-full bg-amber-500 shrink-0" />
+                <span className="text-xs font-bold text-slate-900">
+                  {isDzongkha
+                    ? "མི་དབང་འབྲུག་རྒྱལ་བཞི་པ་ འཇིགས་མེད་སེངྒེ་དབང་ཕྱུག་མཆོག"
+                    : "HM the Fourth Druk Gyalpo Jigme Singye Wangchuck"}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 1B. DESKTOP HERO (lg+): Continuous Widescreen King Portrait Background */}
+      <section className="hidden lg:flex relative overflow-hidden min-h-[600px] xl:min-h-[680px] items-center border-b border-border bg-[#BFA26F]">
+        {/* Full Seamless Portrait Background with His Majesty on the right */}
         <div
-          className="absolute inset-0 bg-cover bg-no-repeat bg-[center_right] sm:bg-right lg:bg-center"
+          className="absolute inset-0 bg-cover bg-no-repeat bg-right xl:bg-center"
           style={{ backgroundImage: `url(${kingHeroWidescreen})` }}
         />
 
-        {/* Subtle executive light scrim overlay ensuring 100% crisp typography on mobile & desktop without washing out the photo */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF8F5]/95 via-[#FAF8F5]/85 to-transparent sm:from-[#FAF8F5]/90 sm:via-[#FAF8F5]/40 sm:to-transparent" />
+        {/* Subtle executive light scrim overlay ensuring crisp typography without washing out His Majesty's portrait */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF8F5]/95 via-[#FAF8F5]/65 to-transparent xl:from-[#FAF8F5]/90 xl:via-[#FAF8F5]/40 xl:to-transparent" />
 
-        <div className="container-page py-10 sm:py-14 lg:py-20 relative z-10 w-full">
-          {/* Left Column: Vision, Royal Mandate & Clean Frosted Quote */}
-          <div className="max-w-xl lg:max-w-2xl">
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight">
+        <div className="container-page py-16 xl:py-20 relative z-10 w-full">
+          {/* Left Column constrained so headline/copy stay clear of His Majesty's portrait */}
+          <div className="max-w-lg xl:max-w-xl">
+            <h1 className="text-5xl xl:text-6xl font-bold text-slate-900 leading-[1.1] tracking-tight">
               {t("home_hero_title_1", "Building a")}<br />{t("home_hero_title_2", "Healthier Bhutan")}
             </h1>
 
-            <div className="h-1.5 w-20 sm:w-24 bg-amber-500 rounded-full my-4 sm:my-5" />
+            <div className="h-1.5 w-24 bg-amber-500 rounded-full my-5" />
 
-            <p className="text-sm sm:text-base lg:text-lg text-slate-900 font-medium leading-relaxed max-w-lg">
+            <p className="text-base xl:text-lg text-slate-900 font-medium leading-relaxed max-w-lg">
               {t(
                 "home_hero_desc",
                 "The Bhutan Health Trust Fund sustainably finances essential medicines and vaccines to strengthen primary healthcare and protect the well-being of every Bhutanese citizen."
@@ -431,7 +483,7 @@ function HomePage() {
 
             {/* Royal Vision Callout - clean typography without box background */}
             <div className="my-5 space-y-1.5 max-w-lg">
-              <p className="text-sm sm:text-base font-bold text-slate-900 italic leading-snug">
+              <p className="text-base font-bold text-slate-900 italic leading-snug">
                 {t(
                   "quote_king_text",
                   "“No Bhutanese should ever have to choose between their health and their livelihood.”"
@@ -453,21 +505,27 @@ function HomePage() {
       {/* Decorative Architectural Body Canvas (Hero remains untouched above) */}
       <div className="bg-bhutan-lattice pb-4 pt-1">
       {/* 2. QUICK LINKS PILL CARDS (5 Essential Pillars) */}
-      <section className="container-page mt-4 sm:-mt-8 relative z-20">
-        <div className="bg-white rounded-2xl shadow-elevated p-4 sm:p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 border border-border relative overflow-hidden">
-          {localizedQuickLinks.map((q) => (
-            <Link
-              key={q.label}
-              to={q.to}
-              className="group flex flex-col items-center text-center p-3 rounded-xl hover:bg-muted/80 transition"
-            >
-              <div className={`size-14 rounded-2xl grid place-items-center ${q.color} mb-2.5 group-hover:scale-105 transition shadow-2xs`}>
-                <q.icon className="size-8" />
-              </div>
-              <div className="text-xs sm:text-sm font-bold text-foreground leading-tight">{q.label}</div>
-              <div className="text-[11px] text-muted-foreground mt-0.5 leading-tight">{q.sub}</div>
-            </Link>
-          ))}
+      <section className="container-page mt-4 lg:-mt-8 relative z-20">
+        <div className="bg-white rounded-2xl shadow-elevated p-4 sm:p-6 grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-3 sm:gap-4 border border-border relative overflow-hidden">
+          {localizedQuickLinks.map((q, idx) => {
+            const mobileOddLast = localizedQuickLinks.length % 2 === 1 && idx === localizedQuickLinks.length - 1;
+            const tabletSpan = idx < 3 ? "sm:col-span-2" : "sm:col-span-3";
+            return (
+              <Link
+                key={q.label}
+                to={q.to}
+                className={`group flex flex-col items-center text-center p-3 rounded-xl hover:bg-muted/80 transition ${
+                  mobileOddLast ? "col-span-2" : ""
+                } ${tabletSpan} lg:col-span-1`}
+              >
+                <div className={`size-14 rounded-2xl grid place-items-center ${q.color} mb-2.5 group-hover:scale-105 transition shadow-2xs`}>
+                  <q.icon className="size-8" />
+                </div>
+                <div className="text-xs sm:text-sm font-bold text-foreground leading-tight">{q.label}</div>
+                <div className="text-[11px] text-muted-foreground mt-0.5 leading-tight">{q.sub}</div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -479,19 +537,30 @@ function HomePage() {
           sectionId="homepage-stats"
           studioHref="/admin/metrics"
         />
-        <div className="bg-gradient-stats rounded-3xl p-6 sm:p-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-white shadow-elevated border border-white/10">
-          {localizedStats.map((s) => (
-            <div key={s.label} className="flex items-center gap-3.5">
-              <div className="size-13 rounded-2xl bg-white/12 grid place-items-center shrink-0 border border-amber-300/25 shadow-inner">
-                <s.icon className="size-7" />
+        <div className="bg-gradient-stats rounded-3xl p-5 sm:p-8 lg:p-10 grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-5 sm:gap-6 text-white shadow-elevated border border-white/10">
+          {localizedStats.map((s, idx) => {
+            const mobileOddLast = localizedStats.length % 2 === 1 && idx === localizedStats.length - 1;
+            const tabletSpan = localizedStats.length === 5
+              ? (idx < 3 ? "sm:col-span-2" : "sm:col-span-3")
+              : "sm:col-span-2";
+            return (
+              <div
+                key={s.label}
+                className={`flex items-center gap-3 sm:gap-3.5 ${
+                  mobileOddLast ? "col-span-2 justify-center sm:justify-start" : ""
+                } ${tabletSpan} lg:col-span-1`}
+              >
+                <div className="size-12 sm:size-13 rounded-2xl bg-white/12 grid place-items-center shrink-0 border border-amber-300/25 shadow-inner">
+                  <s.icon className="size-6 sm:size-7" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-lg sm:text-2xl font-bold leading-tight">{s.value}</div>
+                  <div className="text-xs text-white/90 font-medium leading-tight mt-0.5">{s.label}</div>
+                  <div className="text-[10px] text-white/60 leading-tight">{s.sub}</div>
+                </div>
               </div>
-              <div>
-                <div className="text-xl sm:text-2xl font-bold leading-tight">{s.value}</div>
-                <div className="text-xs text-white/90 font-medium leading-tight mt-0.5">{s.label}</div>
-                <div className="text-[10px] text-white/60 leading-tight">{s.sub}</div>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -684,7 +753,7 @@ function HomePage() {
               In accordance with Royal Charter mandate, BHTF finances not only modern pharmaceuticals but also 110 essential
               traditional medicines (so-wai rigpa) manufactured at the National Traditional Medicine Hospital in Thimphu.
             </p>
-            <div className="grid grid-cols-2 gap-3 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               {[
                 { title: "110 Formulations", desc: "Herbal pills, powders, decoctions, and mineral remedies." },
                 { title: "Traditional Therapies", desc: "Chulum herbal baths, Lang-dug herbal steam, and Dug-pob." },

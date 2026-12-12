@@ -570,7 +570,7 @@ export function DonateView({ customSections }: { customSections?: PageBlockSecti
                         {donorName || "Anonymous Benefactor"}
                       </div>
                       <div>
-                        <strong className="text-slate-900">Email Address:</strong> {donorEmail}
+                        <strong className="text-slate-900">Email Address:</strong> <span className="break-all">{donorEmail}</span>
                       </div>
                       {donorPhone && (
                         <div>
@@ -609,8 +609,8 @@ export function DonateView({ customSections }: { customSections?: PageBlockSecti
                           Secretariat. // TODO-VERIFY
                         </div>
                       )}
-                      <div className="flex items-center justify-between bg-slate-50 p-2.5 rounded-lg">
-                        <span>
+                      <div className="flex items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-lg">
+                        <span className="min-w-0 break-all">
                           <strong>Domestic (Nu.):</strong>{" "}
                           {finSettings?.bankAccountBOB ||
                             settings["bob_account_no"] ||
@@ -631,8 +631,8 @@ export function DonateView({ customSections }: { customSections?: PageBlockSecti
                           <Copy className="h-4 w-4" />
                         </button>
                       </div>
-                      <div className="flex items-center justify-between bg-slate-50 p-2.5 rounded-lg">
-                        <span>
+                      <div className="flex items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-lg">
+                        <span className="min-w-0 break-all">
                           <strong>USD Account:</strong> {institutionalConfig.bankAccountUSD} (SWIFT:{" "}
                           {institutionalConfig.swiftCodeBOB})
                         </span>
@@ -785,7 +785,7 @@ export function DonateView({ customSections }: { customSections?: PageBlockSecti
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2.5 bg-slate-50/80 p-4 rounded-2xl border border-slate-200">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider font-mono">
                     {isDzongkha ? "རིམ་པ་ ༡ • ཞལ་འདེབས་པའི་དབྱེ་བ་གདམ།" : "Choose donor type"}
                   </label>
@@ -904,7 +904,7 @@ export function DonateView({ customSections }: { customSections?: PageBlockSecti
 
               {/* Payment Mode Selector */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
                     Select Payment / Remittance Channel
                   </label>
@@ -1285,7 +1285,7 @@ export function DonateView({ customSections }: { customSections?: PageBlockSecti
           }}
         />
         <div className="bg-radial from-emerald-950 via-slate-900 to-slate-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-emerald-900/40 relative overflow-hidden space-y-8">
-          <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 translate-x-1/4 -translate-y-1/4 w-64 sm:w-80 h-64 sm:h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-800/40 pb-6 relative z-10">
             <div>

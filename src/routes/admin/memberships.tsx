@@ -270,7 +270,7 @@ function MembershipApplicationsPage() {
           </div>
         ) : (
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-            <div className="overflow-x-auto">
+            <div tabIndex={0} role="region" aria-label="Membership applications table" className="overflow-x-auto max-w-full">
               <table className="w-full min-w-[760px] text-left text-sm">
                 <thead className="bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-600">
                   <tr>
