@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PageHero } from "@/components/page-hero";
+import { getPublicNews } from "@/lib/api/public.functions";
+import type { NewsArticle } from "@/lib/db/schema";
 import {
   Calendar,
   MapPin,
@@ -16,6 +18,9 @@ import { toast } from "sonner";
 import { SectionEditBadge } from "@/components/public/section-edit-badge";
 
 export const Route = createFileRoute("/news/events")({
+  loader: async () => ({
+    liveNews: await getPublicNews().catch(() => [] as NewsArticle[]),
+  }),
   head: () => ({
     meta: [
       { title: "Upcoming Events & National Health Symposia | Bhutan Health Trust Fund" },
@@ -118,8 +123,46 @@ const upcomingEventsList: EventItem[] = [
 ];
 
 function UpcomingEventsPage() {
+  const { liveNews } = Route.useLoaderData();
+  const [cmsArticles, setCmsArticles] = useState<NewsArticle[]>(liveNews || []);
   const [search, setSearch] = useState("");
   const [selectedCat, setSelectedCat] = useState<string>("ALL");
+
+  useEffect(() => {
+    getPublicNews()
+      .then((res) => {
+        if (Array.isArray(res)) setCmsArticles(res);
+      })
+      .catch(() => {});
+  }, []);
+
+  const dynamicEvents: EventItem[] = cmsArticles
+    .filter((a) => /event|campaign|symposium|roundtable/i.test(a.category || ""))
+    .map((a) => ({
+      id: `cms-evt-${a.id}`,
+      title: a.title,
+      category: /symposium/i.test(a.category)
+        ? "Symposium"
+        : /roundtable/i.test(a.category)
+          ? "Roundtable"
+          : /governance/i.test(a.category)
+            ? "Governance"
+            : "Campaign",
+      date: new Date(a.publishedAt || a.createdAt).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }),
+      time: "BHTF Scheduled Event",
+      venue: "BHTF Secretariat / National Health Network",
+      dzongkhag: "Bhutan",
+      status: "SCHEDULED",
+      isFeatured: true,
+      excerpt: a.excerpt,
+      agenda: a.content ? a.content.split(/\n+/).filter(Boolean).slice(0, 3) : [a.excerpt],
+    }));
+
+  const combinedEvents = [...dynamicEvents, ...upcomingEventsList];
 
   const categories = [
     { id: "ALL", label: "All Events" },
@@ -128,7 +171,7 @@ function UpcomingEventsPage() {
     { id: "Symposium", label: "Technical Symposia" },
   ];
 
-  const filtered = upcomingEventsList.filter((evt) => {
+  const filtered = combinedEvents.filter((evt) => {
     const matchesSearch =
       evt.title.toLowerCase().includes(search.toLowerCase()) ||
       evt.venue.toLowerCase().includes(search.toLowerCase()) ||

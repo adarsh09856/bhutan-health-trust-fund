@@ -69,8 +69,7 @@ const navGroups: NavGroup[] = [
   {
     groupName: "Website Pages & Content",
     items: [
-      { to: "/admin/pages", label: "All Pages & Managers", icon: Layers },
-      { to: "/admin/page-editor", label: "Visual Page Editor", icon: Sparkles },
+      { to: "/admin/pages", label: "Pages & Visual Editor", icon: Layers },
       { to: "/admin/metrics", label: "Homepage Stats (5)", icon: BarChart3 },
       { to: "/admin/programs", label: "Impact & Commodities", icon: Activity },
       { to: "/admin/news", label: "News, Events & Notices", icon: Newspaper },
@@ -184,7 +183,9 @@ export function AdminSidebar({ onClose }: { onClose?: () => void }) {
 
             {/* Group Items */}
             {expandedGroups[group.groupName] && group.items.map((item) => {
-              const isActive = location.pathname === item.to;
+              const isActive =
+                location.pathname === item.to ||
+                (item.to === "/admin/pages" && location.pathname.startsWith("/admin/page-editor"));
               const badgeCount = item.badgeKey ? (counts as any)[item.badgeKey] : 0;
 
               return (

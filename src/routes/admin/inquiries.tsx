@@ -128,7 +128,14 @@ export function AdminInquiriesPage() {
   const fetchInquiries = async () => {
     try {
       const res = await getAdminInquiries();
-      setInquiries(res);
+      // Membership applications are handled in the dedicated Memberships module (/admin/memberships)
+      setInquiries(
+        res.filter(
+          (iq) =>
+            !iq.channel?.startsWith("MEMBERSHIP") &&
+            !iq.subject.toLowerCase().includes("membership application"),
+        ),
+      );
     } catch {
       toast.error("Failed to load inquiries.");
     } finally {
@@ -255,7 +262,7 @@ export function AdminInquiriesPage() {
     };
   };
 
-  const [categoryFilter, setCategoryFilter] = useState<"ALL" | "MEMBERSHIP" | "OMBUDSMAN" | "TAX">(
+  const [categoryFilter, setCategoryFilter] = useState<"ALL" | "OMBUDSMAN" | "TAX">(
     "ALL",
   );
 
@@ -268,10 +275,7 @@ export function AdminInquiriesPage() {
     const matchesStatus = statusFilter === "ALL" || iq.status === statusFilter;
 
     let matchesCategory = true;
-    if (categoryFilter === "MEMBERSHIP") {
-      matchesCategory =
-        iq.channel?.startsWith("MEMBERSHIP") || iq.subject.toLowerCase().includes("membership");
-    } else if (categoryFilter === "OMBUDSMAN") {
+    if (categoryFilter === "OMBUDSMAN") {
       const cat = getInquiryCategory(iq.subject, iq.message, iq.channel);
       matchesCategory = cat.isWhistleblower;
     } else if (categoryFilter === "TAX") {
@@ -365,26 +369,6 @@ export function AdminInquiriesPage() {
             }`}
           >
             All Inquiries ({inquiries.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setCategoryFilter("MEMBERSHIP")}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-              categoryFilter === "MEMBERSHIP"
-                ? "bg-purple-700 text-white shadow-xs"
-                : "bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200"
-            }`}
-          >
-            <span>⭐ Membership Applications</span>
-            <span className="px-1.5 py-0.5 bg-purple-200 text-purple-900 rounded-full text-[10px] font-black">
-              {
-                inquiries.filter(
-                  (i) =>
-                    i.channel?.startsWith("MEMBERSHIP") ||
-                    i.subject.toLowerCase().includes("membership"),
-                ).length
-              }
-            </span>
           </button>
           <button
             type="button"

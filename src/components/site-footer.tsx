@@ -1,16 +1,56 @@
 import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import {
   Facebook,
   Heart,
+  Loader2,
   Mail,
   Phone,
   MapPin,
+  Send,
+  Youtube,
 } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { useLanguage } from "@/lib/i18n/language-context";
+import { getPublicSettings, subscribeNewsletter } from "@/lib/api/public.functions";
+import { toast } from "sonner";
 
 export function SiteFooter() {
   const { t, isDzongkha } = useLanguage();
+  const [settings, setSettings] = useState<Record<string, string>>({});
+  const [subEmail, setSubEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    getPublicSettings()
+      .then((res) => {
+        if (res && typeof res === "object") setSettings(res);
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!subEmail.trim()) return;
+    setSubmitting(true);
+    try {
+      const res = await subscribeNewsletter({ data: { email: subEmail.trim() } });
+      toast.success(res.message || "Subscribed to BHTF updates.");
+      setSubEmail("");
+    } catch (err: any) {
+      toast.error(err?.message || "Please enter a valid email address.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const phone = settings["secretariat_phone"] || "02-338636 / 338637 / 77348083";
+  const email = settings["secretariat_email"] || "bhtf@bhtf.bt";
+  const address =
+    settings["secretariat_address"] || t("topbar_address", "Lower Motithang, Thori Lam, Thimphu, Bhutan");
+  const facebookUrl =
+    settings["social_facebook"] || "https://www.facebook.com/profile.php?id=100006126615023";
+  const youtubeUrl = settings["social_youtube"] || "";
 
   return (
     <footer className="bg-gradient-footer text-white mt-20 relative overflow-hidden">
@@ -38,6 +78,32 @@ export function SiteFooter() {
               "Established under Royal Charter in 2000 to guarantee uninterrupted financing for essential medicines and vaccines across all 20 Dzongkhags in Bhutan."
             )}
           </p>
+
+          {/* Public Newsletter Subscription Form -> synced to /admin/subscribers */}
+          <form onSubmit={handleSubscribe} className="pt-2 space-y-2 max-w-xs">
+            <label htmlFor="footer-newsletter-email" className="block text-[11px] font-bold uppercase tracking-wider text-amber-300">
+              {isDzongkha ? "གསར་འཕྲིན་མངགས་ཉོ།" : "Subscribe to BHTF Bulletins"}
+            </label>
+            <div className="flex gap-1.5">
+              <input
+                id="footer-newsletter-email"
+                type="email"
+                required
+                value={subEmail}
+                onChange={(e) => setSubEmail(e.target.value)}
+                placeholder="email@example.bt"
+                className="flex-1 min-w-0 rounded-full bg-white/10 border border-white/20 px-3.5 py-2 text-xs text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-amber-300"
+              />
+              <button
+                type="submit"
+                disabled={submitting}
+                aria-label="Subscribe to newsletter"
+                className="inline-flex items-center justify-center rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-3.5 py-2 transition cursor-pointer disabled:opacity-60 shrink-0"
+              >
+                {submitting ? <Loader2 className="size-3.5 animate-spin" /> : <Send className="size-3.5" />}
+              </button>
+            </div>
+          </form>
         </div>
 
         {/* Col 2: About BHTF */}
@@ -138,15 +204,15 @@ export function SiteFooter() {
           <ul className="space-y-2.5 text-xs text-white/80">
             <li className="flex items-start gap-2">
               <MapPin className="size-4 text-emerald-400 shrink-0 mt-0.5" />
-              <span>{t("topbar_address", "Lower Motithang, Thori Lam, Thimphu, Bhutan")}</span>
+              <span>{address}</span>
             </li>
             <li className="flex items-center gap-2">
               <Phone className="size-4 text-emerald-400 shrink-0" />
-              <span>02-338636 / 338637 / 77348083</span>
+              <span>{phone}</span>
             </li>
             <li className="flex items-center gap-2">
               <Mail className="size-4 text-emerald-400 shrink-0" />
-              <span>bhtf@bhtf.bt</span>
+              <span>{email}</span>
             </li>
             <li className="flex items-center gap-2 text-xs text-white/70">
               <span className="font-mono text-emerald-300 font-bold">WhatsApp:</span>
@@ -155,15 +221,28 @@ export function SiteFooter() {
           </ul>
 
           <div className="pt-1 flex gap-2">
-            <a
-              href="https://www.facebook.com/profile.php?id=100006126615023"
-              target="_blank"
-              rel="noreferrer"
-              className="grid place-items-center size-8 rounded-full bg-white/10 hover:bg-emerald-600 hover:text-white transition text-white/80"
-              aria-label="Official BHTF Facebook Profile"
-            >
-              <Facebook className="size-3.5" />
-            </a>
+            {facebookUrl && (
+              <a
+                href={facebookUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="grid place-items-center size-8 rounded-full bg-white/10 hover:bg-emerald-600 hover:text-white transition text-white/80"
+                aria-label="Official BHTF Facebook Profile"
+              >
+                <Facebook className="size-3.5" />
+              </a>
+            )}
+            {youtubeUrl && (
+              <a
+                href={youtubeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="grid place-items-center size-8 rounded-full bg-white/10 hover:bg-rose-600 hover:text-white transition text-white/80"
+                aria-label="Official BHTF YouTube Channel"
+              >
+                <Youtube className="size-3.5" />
+              </a>
+            )}
           </div>
         </div>
       </div>

@@ -30,14 +30,32 @@ import {
 import logo from "@/assets/logo.png";
 import { useAdminAuth } from "@/lib/admin-auth";
 import { useLanguage } from "@/lib/i18n/language-context";
+import { getPublicSettings } from "@/lib/api/public.functions";
 
 export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileExpandedSection, setMobileExpandedSection] = useState<string | null>(null);
+  const [publicSettings, setPublicSettings] = useState<Record<string, string>>({});
   const location = useLocation();
   const { user } = useAdminAuth();
   const { lang, toggleLang, t, isDzongkha } = useLanguage();
+
+  useEffect(() => {
+    getPublicSettings()
+      .then((res) => {
+        if (res && typeof res === "object") setPublicSettings(res);
+      })
+      .catch(() => {});
+  }, []);
+
+  const contactPhone = publicSettings["secretariat_phone"] || "02-338636 / 338637 / 77348083";
+  const contactEmail = publicSettings["secretariat_email"] || "bhtf@bhtf.bt";
+  const contactAddress =
+    publicSettings["secretariat_address"] || t("topbar_address", "Lower Motithang, Thimphu");
+  const brandTagline =
+    (!isDzongkha && publicSettings["site_tagline"]) ||
+    t("brand_tagline", "Ensuring equitable access to essential medicines and vaccines");
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -65,22 +83,22 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2.5 sm:gap-4">
             <a
-              href="tel:02338636"
+              href={`tel:${contactPhone.replace(/[^0-9+]/g, "") || "02338636"}`}
               className="hidden min-[1440px]:inline-flex items-center gap-1.5 hover:text-amber-300 transition"
             >
               <Phone className="size-3.5" />
-              <span>02-338636 / 338637 / 77348083</span>
+              <span>{contactPhone}</span>
             </a>
             <a
-              href="mailto:bhtf@bhtf.bt"
+              href={`mailto:${contactEmail}`}
               className="hidden min-[1440px]:inline-flex items-center gap-1.5 hover:text-amber-300 transition"
             >
               <Mail className="size-3.5" />
-              <span>bhtf@bhtf.bt</span>
+              <span>{contactEmail}</span>
             </a>
             <span className="hidden min-[1440px]:inline-flex items-center gap-1.5">
               <MapPin className="size-3.5" />
-              <span>{t("topbar_address", "Lower Motithang, Thimphu")}</span>
+              <span>{contactAddress}</span>
             </span>
 
             {/* Language Switcher Interactive Button (EN <-> DZ) */}
@@ -133,10 +151,7 @@ export function SiteHeader() {
                 BHUTAN HEALTH TRUST FUND
               </div>
               <div className="hidden min-[1440px]:block text-[10px] sm:text-[11px] text-muted-foreground mt-0.5 whitespace-normal leading-tight">
-                {t(
-                  "brand_tagline",
-                  "Ensuring equitable access to essential medicines and vaccines",
-                )}
+                {brandTagline}
               </div>
             </div>
           </Link>
@@ -916,11 +931,11 @@ export function SiteHeader() {
               <div className="pt-4 px-3 text-xs text-muted-foreground space-y-2 border-t border-border mt-3">
                 <div className="flex items-center gap-2">
                   <Phone className="size-3.5 text-emerald-700" />
-                  <span>02-338636 / 338637 / 77348083</span>
+                  <span>{contactPhone}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Mail className="size-3.5 text-emerald-700" />
-                  <span>bhtf@bhtf.bt</span>
+                  <span>{contactEmail}</span>
                 </div>
               </div>
             </div>

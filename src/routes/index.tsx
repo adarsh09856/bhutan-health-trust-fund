@@ -310,6 +310,11 @@ function HomePage() {
 
   // Dynamic stats merged from Admin CMS
   const localizedStats = useMemo(() => {
+    const activeMetrics = [...liveMetrics]
+      .filter((m) => m.isActive !== false)
+      .sort((a, b) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0) || a.id - b.id);
+    if (activeMetrics.length === 0) return defaultLocalizedStats;
+
     const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     const metricAliasesByStat = [
       ["sovereign endowment", "endowment corpus", "endowment"],
@@ -319,13 +324,16 @@ function HomePage() {
       ["sovereign match", "government match", "rgob match"],
     ];
 
-    return defaultLocalizedStats.map((fallback, index) => {
+    const usedMetricIds = new Set<number>();
+    const mappedSlots = defaultLocalizedStats.map((fallback, index) => {
       const aliases = metricAliasesByStat[index] || [normalize(fallback.label)];
-      const metric = liveMetrics.find((candidate) => {
+      const metric = activeMetrics.find((candidate) => {
+        if (usedMetricIds.has(candidate.id)) return false;
         const label = normalize(candidate.label);
         return aliases.some((alias) => label.includes(normalize(alias)));
       });
-      if (!metric) return fallback;
+      if (!metric) return null;
+      usedMetricIds.add(metric.id);
       return {
         ...fallback,
         value: metric.value || fallback.value,
@@ -334,6 +342,33 @@ function HomePage() {
         icon: resolveMetricIcon(metric.icon),
       };
     });
+
+    const extraMetrics = activeMetrics.filter((m) => !usedMetricIds.has(m.id));
+    let extraIdx = 0;
+    const filled = mappedSlots.map((slot, index) => {
+      if (slot) return slot;
+      const candidate = extraMetrics[extraIdx++];
+      if (candidate) {
+        return {
+          value: candidate.value,
+          label: candidate.label,
+          sub: candidate.description || "",
+          icon: resolveMetricIcon(candidate.icon),
+        };
+      }
+      return defaultLocalizedStats[index];
+    });
+
+    while (extraIdx < extraMetrics.length) {
+      const m = extraMetrics[extraIdx++];
+      filled.push({
+        value: m.value,
+        label: m.label,
+        sub: m.description || "",
+        icon: resolveMetricIcon(m.icon),
+      });
+    }
+    return filled;
   }, [liveMetrics, defaultLocalizedStats, isDzongkha]);
 
   // Dynamic news merged from Admin CMS

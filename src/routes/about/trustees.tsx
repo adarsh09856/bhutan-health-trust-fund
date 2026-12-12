@@ -273,23 +273,27 @@ function TrusteesPage() {
     const canonicalProfiles = new Map(
       trusteesList.map((profile) => [profile.id, profile]),
     );
+    const activeRecords = hasLoadedTrustees
+      ? dbTrustees.filter((record) => record.isActive !== false)
+      : [];
     const recordsByProfile = new Map<string, Trustee>();
-    (hasLoadedTrustees ? dbTrustees.filter((record) => record.isActive !== false) : []).forEach((record) => {
+    const extraRecords: Trustee[] = [];
+
+    activeRecords.forEach((record) => {
       const normalized = normalizedName(record.name);
       const profileId = officialRosterOrder.find((id) =>
         (identityAliases[id] || []).some((alias) => normalized.includes(alias)),
       );
       if (profileId && !recordsByProfile.has(profileId)) {
         recordsByProfile.set(profileId, record);
+      } else {
+        extraRecords.push(record);
       }
     });
 
-    return officialRosterOrder.map((profileId, index): FiduciaryMember => {
-      const canonical = canonicalProfiles.get(profileId)!;
-      const record = recordsByProfile.get(profileId);
-      if (!record) return { ...canonical, orderNumber: index + 1 };
-      const storedPhoto = record.photoUrl?.trim();
-      const isActualUploadedPhoto = Boolean(
+    const resolveUploadedPhoto = (photoUrl?: string | null) => {
+      const storedPhoto = photoUrl?.trim();
+      const isActual = Boolean(
         storedPhoto &&
           storedPhoto !== "null" &&
           storedPhoto !== "undefined" &&
@@ -300,22 +304,54 @@ function TrusteesPage() {
             storedPhoto.startsWith("/uploads/") ||
             (storedPhoto.startsWith("/") && !storedPhoto.includes("person-placeholder.svg")))
       );
-      return {
+      return isActual ? storedPhoto! : null;
+    };
+
+    const canonicalMerged: FiduciaryMember[] = [];
+    officialRosterOrder.forEach((profileId) => {
+      const canonical = canonicalProfiles.get(profileId)!;
+      const record = recordsByProfile.get(profileId);
+      if (!record) {
+        if (!hasLoadedTrustees || dbTrustees.length === 0) {
+          canonicalMerged.push({ ...canonical, orderNumber: canonicalMerged.length + 1 });
+        }
+        return;
+      }
+      const uploadedPhoto = resolveUploadedPhoto(record.photoUrl);
+      canonicalMerged.push({
         ...canonical,
         name: record.name || canonical.name,
         role: record.role || canonical.role,
         organization: record.organization || canonical.organization,
         badge: record.badge || canonical.badge,
         desc: record.bio || canonical.desc,
-        photo: profileId === "trustee-tandin"
-          ? canonical.photo
-          : isActualUploadedPhoto
-            ? storedPhoto
-            : (canonical.photo || "/images/person-placeholder.svg"),
+        photo:
+          profileId === "trustee-tandin"
+            ? canonical.photo
+            : uploadedPhoto || canonical.photo || "/images/person-placeholder.svg",
         fallbackPhoto: canonical.photo || "/images/person-placeholder.svg",
-        orderNumber: index + 1,
-      };
+        orderNumber: canonicalMerged.length + 1,
+      });
     });
+
+    extraRecords.forEach((record) => {
+      const uploadedPhoto = resolveUploadedPhoto(record.photoUrl);
+      canonicalMerged.push({
+        id: `trustee-db-${record.id}`,
+        orderNumber: canonicalMerged.length + 1,
+        name: record.name,
+        role: record.role || "Member",
+        organization: record.organization || "Bhutan Health Trust Fund",
+        badge: record.badge || record.role || "Member",
+        desc: record.bio || "",
+        tags: record.badge ? [record.badge] : ["Board Governance"],
+        photo: uploadedPhoto || "/images/person-placeholder.svg",
+        fallbackPhoto: "/images/person-placeholder.svg",
+        theme: "emerald",
+      });
+    });
+
+    return canonicalMerged;
   }, [dbTrustees, hasLoadedTrustees]);
 
   const chairperson = effectiveTrustees[0];

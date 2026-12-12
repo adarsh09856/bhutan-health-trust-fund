@@ -1309,8 +1309,13 @@ class BHTFDataStore {
       .filter((d) => d.status === "COMPLETED" || d.status === "VERIFIED")
       .reduce((sum, d) => sum + d.amountNu, 0);
 
+    const generalInquiries = allInquiries.filter(
+      (iq) =>
+        !iq.channel?.startsWith("MEMBERSHIP") &&
+        !iq.subject.toLowerCase().includes("membership application"),
+    );
     const pendingDonationsCount = allDonations.filter((d) => d.status === "PENDING").length;
-    const unreadInquiriesCount = allInquiries.filter((iq) => iq.status === "UNREAD").length;
+    const unreadInquiriesCount = generalInquiries.filter((iq) => iq.status === "UNREAD").length;
     const pendingMembershipsCount = allInquiries.filter(
       (iq) => iq.channel?.startsWith("MEMBERSHIP") && ["UNREAD", "IN_PROGRESS"].includes(iq.status),
     ).length;
@@ -1372,7 +1377,7 @@ class BHTFDataStore {
       totalReportsCount,
       monthlyStats,
       recentDonations: allDonations.slice(0, 5),
-      recentInquiries: allInquiries.slice(0, 5),
+      recentInquiries: generalInquiries.slice(0, 5),
     };
   }
 

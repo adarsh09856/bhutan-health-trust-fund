@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PageHero } from "@/components/page-hero";
+import { getPublicNews } from "@/lib/api/public.functions";
+import type { NewsArticle } from "@/lib/db/schema";
 import {
   Megaphone,
   FileText,
@@ -17,6 +19,9 @@ import { toast } from "sonner";
 import { SectionEditBadge } from "@/components/public/section-edit-badge";
 
 export const Route = createFileRoute("/news/announcements")({
+  loader: async () => ({
+    liveNews: await getPublicNews().catch(() => [] as NewsArticle[]),
+  }),
   head: () => ({
     meta: [
       { title: "Official Announcements & Board Circulars | Bhutan Health Trust Fund" },
@@ -111,8 +116,44 @@ const officialAnnouncements: AnnouncementRecord[] = [
 ];
 
 function AnnouncementsPage() {
+  const { liveNews } = Route.useLoaderData();
+  const [cmsArticles, setCmsArticles] = useState<NewsArticle[]>(liveNews || []);
   const [search, setSearch] = useState("");
   const [selectedCat, setSelectedCat] = useState<string>("ALL");
+
+  useEffect(() => {
+    getPublicNews()
+      .then((res) => {
+        if (Array.isArray(res)) setCmsArticles(res);
+      })
+      .catch(() => {});
+  }, []);
+
+  const dynamicAnnouncements: AnnouncementRecord[] = cmsArticles
+    .filter((a) => /announcement|notice|governance|resolution|tax|legal|press/i.test(a.category || ""))
+    .map((a) => ({
+      id: `cms-${a.id}`,
+      refCode: `BHTF/CMS/${a.id}`,
+      title: a.title,
+      category: /legal|tax/i.test(a.category)
+        ? "Tax & Legal"
+        : /procure|tender/i.test(a.category)
+          ? "Procurement Notice"
+          : /governance|resolution/i.test(a.category)
+            ? "Board Resolution"
+            : "Public Notice",
+      date: new Date(a.publishedAt || a.createdAt).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }),
+      isUrgent: /announcement|urgent|notice/i.test(a.category),
+      summary: a.excerpt,
+      content: a.content ? a.content.split(/\n+/).filter(Boolean) : [a.excerpt],
+      authority: a.author || "BHTF Secretariat",
+    }));
+
+  const combinedAnnouncements = [...dynamicAnnouncements, ...officialAnnouncements];
 
   const categories = [
     { id: "ALL", label: "All Announcements" },
@@ -122,7 +163,7 @@ function AnnouncementsPage() {
     { id: "Tax & Legal", label: "Tax & Legal Guidance" },
   ];
 
-  const filtered = officialAnnouncements.filter((ann) => {
+  const filtered = combinedAnnouncements.filter((ann) => {
     const matchesSearch =
       ann.title.toLowerCase().includes(search.toLowerCase()) ||
       ann.refCode.toLowerCase().includes(search.toLowerCase()) ||
