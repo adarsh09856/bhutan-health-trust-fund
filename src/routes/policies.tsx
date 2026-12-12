@@ -22,6 +22,9 @@ import { toast } from "sonner";
 import { SectionEditBadge } from "@/components/public/section-edit-badge";
 
 export const Route = createFileRoute("/policies")({
+  loader: async () => ({
+    initialPolicies: await getPublicPolicies().catch(() => [] as Policy[]),
+  }),
   head: () => ({
     meta: [
       { title: "Governance & Policies | Bhutan Health Trust Fund" },
@@ -36,8 +39,9 @@ export const Route = createFileRoute("/policies")({
 });
 
 export function PoliciesPage() {
-  const [policies, setPolicies] = useState<Policy[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { initialPolicies } = Route.useLoaderData();
+  const [policies, setPolicies] = useState<Policy[]>(initialPolicies || []);
+  const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
 
   const [selectedCategory, setSelectedCategory] = useState("ALL");
