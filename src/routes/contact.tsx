@@ -25,6 +25,13 @@ import { institutionalConfig } from "@/config/institutional";
 import { SectionEditBadge } from "@/components/public/section-edit-badge";
 
 export const Route = createFileRoute("/contact")({
+  loader: async () => {
+    const [faqsData, settingsData] = await Promise.all([
+      getPublicFaqs().catch(() => [] as Faq[]),
+      getPublicSettings().catch(() => ({} as Record<string, string>)),
+    ]);
+    return { initialFaqs: faqsData || [], initialSettings: settingsData || {} };
+  },
   head: () => ({
     meta: [
       { title: "Contact Us | Bhutan Health Trust Fund" },
@@ -82,6 +89,7 @@ const faqs = [
 ];
 
 function ContactPage() {
+  const { initialFaqs, initialSettings } = Route.useLoaderData();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
@@ -90,8 +98,8 @@ function ContactPage() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [liveFaqs, setLiveFaqs] = useState<Faq[]>([]);
-  const [settings, setSettings] = useState<Record<string, string>>({});
+  const [liveFaqs, setLiveFaqs] = useState<Faq[]>(initialFaqs || []);
+  const [settings, setSettings] = useState<Record<string, string>>(initialSettings || {});
 
   useEffect(() => {
     getPublicFaqs()

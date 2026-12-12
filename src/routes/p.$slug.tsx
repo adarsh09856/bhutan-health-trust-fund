@@ -6,17 +6,46 @@ import { PageRenderer } from "@/components/page-renderer";
 import { Loader2, ArrowLeft, Layers } from "lucide-react";
 
 export const Route = createFileRoute("/p/$slug")({
+  loader: async ({ params }) => {
+    const page = await getPublicPage({ data: { slug: params.slug } }).catch(() => null);
+    let parsedSections: PageBlockSection[] = [];
+    if (page?.sections && Array.isArray(page.sections)) {
+      parsedSections = page.sections as PageBlockSection[];
+    } else if (page?.sectionsJson) {
+      try {
+        const parsed = JSON.parse(page.sectionsJson);
+        if (Array.isArray(parsed)) parsedSections = parsed;
+      } catch {}
+    }
+    return { initialPage: page, initialSections: parsedSections };
+  },
+  head: ({ loaderData }) => ({
+    meta: [
+      {
+        title: loaderData?.initialPage?.title
+          ? `${loaderData.initialPage.title} | Bhutan Health Trust Fund`
+          : "Bhutan Health Trust Fund",
+      },
+      ...(loaderData?.initialPage?.metaDescription
+        ? [{ name: "description", content: loaderData.initialPage.metaDescription }]
+        : []),
+    ],
+  }),
   component: CustomPublicPageRoute,
 });
 
 export function CustomPublicPageRoute() {
   const { slug } = Route.useParams();
-  const [sections, setSections] = useState<PageBlockSection[]>([]);
-  const [title, setTitle] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
+  const { initialPage, initialSections } = Route.useLoaderData();
+  const [sections, setSections] = useState<PageBlockSection[]>(initialSections || []);
+  const [title, setTitle] = useState(initialPage?.title || "");
+  const [loading, setLoading] = useState(false);
+  const [notFound, setNotFound] = useState(!initialPage);
 
   useEffect(() => {
+    setSections(initialSections || []);
+    setTitle(initialPage?.title || "");
+    setNotFound(!initialPage);
     async function load() {
       try {
         const page = await getPublicPage({ data: { slug } });
@@ -24,8 +53,11 @@ export function CustomPublicPageRoute() {
           setNotFound(true);
         } else {
           setTitle(page.title);
+          setNotFound(false);
           try {
-            const parsed = JSON.parse(page.sectionsJson);
+            const parsed = Array.isArray((page as any).sections)
+              ? (page as any).sections
+              : JSON.parse(page.sectionsJson);
             setSections(parsed);
           } catch {
             setSections([]);
