@@ -17,7 +17,7 @@ export function FloatingDonateCta() {
   return (
     <div
       className={`fixed right-4 sm:right-6 z-40 pointer-events-auto ${
-        hasBottomCapsule ? "bottom-18 sm:bottom-6" : "bottom-5 sm:bottom-6"
+        hasBottomCapsule ? "bottom-20 lg:bottom-6" : "bottom-5 sm:bottom-6"
       }`}
     >
       <Link
