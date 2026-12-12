@@ -52,7 +52,7 @@ function AboutOrganizationPage() {
   ];
 
   return (
-    <div className="space-y-10 sm:space-y-12 pb-16 sm:pb-24 bg-[#FAF8F3] bg-bhutan-lattice">
+    <div className="space-y-8 sm:space-y-10 pb-28 sm:pb-32 bg-[#FAF8F3] bg-bhutan-lattice">
       <PageHero
         title={t("organogram_title", "Organogram")}
         breadcrumb={[
@@ -61,8 +61,6 @@ function AboutOrganizationPage() {
           { label: t("nav_organogram", "Organogram") },
         ]}
       />
-
-      <AboutBottomCapsule />
 
       {/* Official Organizational Chart (Organogram) Brought to the Top */}
       <section
@@ -239,6 +237,9 @@ function AboutOrganizationPage() {
         )}
         pageSlug="about-organization"
       />
+
+      {/* Pinned Floating Bottom Sub-pages Navigation Capsule */}
+      <AboutBottomCapsule />
     </div>
   );
 }

@@ -362,7 +362,7 @@ function TrusteesPage() {
   };
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-16 sm:pb-24 bg-[#FAF8F3] bg-bhutan-lattice">
+    <div className="space-y-14 sm:space-y-20 pb-28 sm:pb-32 bg-[#FAF8F3] bg-bhutan-lattice">
       <PageHero
         title={isDzongkha ? "བཀོད་ཚོགས།" : "Board of Directors"}
         subtitle={t(
@@ -375,8 +375,6 @@ function TrusteesPage() {
           { label: isDzongkha ? "བཀོད་ཚོགས།" : "Board of Directors" },
         ]}
       />
-
-      <AboutBottomCapsule />
 
       {/* Connected BHTF Org-Chart Format: Chairperson at top, all Board Members & Member Secretary together */}
       <section
@@ -435,6 +433,9 @@ function TrusteesPage() {
         )}
         pageSlug="about-trustees"
       />
+
+      {/* Pinned Floating Bottom Sub-pages Navigation Capsule */}
+      <AboutBottomCapsule />
     </div>
   );
 }

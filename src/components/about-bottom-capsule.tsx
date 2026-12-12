@@ -100,11 +100,14 @@ export function AboutBottomCapsule() {
   }, [currentPath]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-5 sm:-mt-6 relative z-20 flex justify-center">
+    <div
+      style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom, 0px))" }}
+      className="fixed sm:bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1rem)] max-w-[380px] sm:w-auto sm:max-w-[calc(100dvw-2rem)] px-0 pointer-events-none flex justify-center animate-in fade-in slide-in-from-bottom-3 duration-300"
+    >
       <nav
         ref={navRef}
         aria-label="About Us Sub-pages Navigation"
-        className="bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-md rounded-2xl sm:rounded-full p-1 sm:p-1.5 grid grid-cols-3 sm:flex sm:flex-wrap sm:justify-center sm:items-center gap-1 sm:gap-1.5 ring-1 ring-black/5 w-full sm:w-auto"
+        className="pointer-events-auto bg-white/95 backdrop-blur-2xl border border-slate-200/90 shadow-[0_12px_40px_-8px_rgba(12,43,94,0.22)] rounded-2xl sm:rounded-full p-1 sm:p-1.5 grid grid-cols-3 sm:flex sm:items-center gap-1 sm:gap-1.5 ring-1 ring-black/5 w-full sm:w-auto"
       >
         {ABOUT_SUB_TABS.map((tab) => {
           const isActive = currentPath === tab.to;

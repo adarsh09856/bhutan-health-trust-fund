@@ -154,9 +154,11 @@ function CommitteesPage() {
     return amcMembersList.map((fallback) => {
       const match = dbTrustees.find((dt) => {
         const normalized = dt.name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-        return !usedIds.has(dt.id) &&
-          ((aliases[fallback.id] || []).some((alias) => normalized.includes(alias)) ||
-            dt.orderIndex === expectedOrder[fallback.id]);
+        return (
+          dt.isActive !== false &&
+          !usedIds.has(dt.id) &&
+          (aliases[fallback.id] || []).some((alias) => normalized.includes(alias))
+        );
       });
       if (!match) return fallback;
       usedIds.add(match.id);
@@ -195,7 +197,7 @@ function CommitteesPage() {
   };
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-16 sm:pb-24 bg-[#FAF8F3] bg-bhutan-lattice">
+    <div className="space-y-16 sm:space-y-24 pb-28 sm:pb-32 bg-[#FAF8F3] bg-bhutan-lattice">
       <PageHero
         title={t("amc_page_title", "Asset management committee")}
         subtitle={t(
@@ -208,8 +210,6 @@ function CommitteesPage() {
           { label: t("amc_page_title", "Asset management committee") },
         ]}
       />
-
-      <AboutBottomCapsule />
 
       {/* 1. Official AMC Members Gallery in Large Cards */}
       <section
@@ -237,6 +237,9 @@ function CommitteesPage() {
         )}
         pageSlug="about-committees"
       />
+
+      {/* Pinned Floating Bottom Sub-pages Navigation Capsule */}
+      <AboutBottomCapsule />
     </div>
   );
 }
