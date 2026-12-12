@@ -374,9 +374,9 @@ function OurStoryPage() {
           </div>
           <Link
             to="/donate"
-            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D97706] hover:from-[#FDE68A] hover:to-[#F59E0B] text-[#062822] font-black text-base shadow-lg shadow-amber-500/30 ring-2 ring-amber-300 hover:scale-[1.03] transition shrink-0 active:scale-95"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D97706] hover:from-[#FDE68A] hover:to-[#F59E0B] text-[#062822] font-black text-sm sm:text-base shadow-lg shadow-amber-500/30 ring-2 ring-amber-300 hover:scale-[1.03] transition shrink-0 active:scale-95 whitespace-nowrap"
           >
-            <Heart className="h-5 w-5 fill-[#062822] text-[#062822]" aria-hidden="true" />
+            <Heart className="h-4 w-4 sm:h-5 sm:w-5 fill-[#062822] text-[#062822]" aria-hidden="true" />
             <span>{t("btn_donate_now", "Donate to BHTF")}</span>
           </Link>
         </div>

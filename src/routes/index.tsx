@@ -537,7 +537,7 @@ function HomePage() {
           sectionId="homepage-stats"
           studioHref="/admin/metrics"
         />
-        <div className="bg-gradient-stats rounded-3xl p-5 sm:p-8 lg:p-10 grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-5 sm:gap-6 text-white shadow-elevated border border-white/10">
+        <div className="bg-gradient-stats rounded-3xl p-5 sm:p-8 xl:p-10 grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-5 xl:gap-6 text-white shadow-elevated border border-white/10">
           {localizedStats.map((s, idx) => {
             const mobileOddLast = localizedStats.length % 2 === 1 && idx === localizedStats.length - 1;
             const tabletSpan = localizedStats.length === 5
@@ -546,17 +546,17 @@ function HomePage() {
             return (
               <div
                 key={s.label}
-                className={`flex items-center gap-3 sm:gap-3.5 ${
-                  mobileOddLast ? "col-span-2 justify-center sm:justify-start" : ""
+                className={`flex flex-col items-center text-center xl:flex-row xl:items-center xl:text-left gap-2.5 xl:gap-3.5 ${
+                  mobileOddLast ? "col-span-2 sm:justify-start" : ""
                 } ${tabletSpan} lg:col-span-1`}
               >
-                <div className="size-12 sm:size-13 rounded-2xl bg-white/12 grid place-items-center shrink-0 border border-amber-300/25 shadow-inner">
-                  <s.icon className="size-6 sm:size-7" />
+                <div className="size-11 sm:size-12 rounded-2xl bg-white/12 grid place-items-center shrink-0 border border-amber-300/25 shadow-inner">
+                  <s.icon className="size-6" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-lg sm:text-2xl font-bold leading-tight">{s.value}</div>
-                  <div className="text-xs text-white/90 font-medium leading-tight mt-0.5">{s.label}</div>
-                  <div className="text-[10px] text-white/60 leading-tight">{s.sub}</div>
+                  <div className="text-lg sm:text-xl xl:text-2xl font-bold leading-tight whitespace-nowrap">{s.value}</div>
+                  <div className="text-xs text-white/90 font-medium leading-snug mt-0.5">{s.label}</div>
+                  <div className="text-[10px] text-white/65 leading-snug">{s.sub}</div>
                 </div>
               </div>
             );
@@ -568,9 +568,9 @@ function HomePage() {
       <HomeVideoShowcase />
 
       {/* 4. 3-COLUMN SECTION: NEWS AND EVENTS | ANNOUNCEMENT | PUBLICATIONS */}
-      <section className="container-page mt-14 sm:mt-16 grid lg:grid-cols-3 gap-6 relative" data-bhtf-section="homepage-news">
+      <section className="container-page mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 xl:gap-6 relative" data-bhtf-section="homepage-news">
         {/* Col 1: NEWS AND EVENTS */}
-        <div className="bg-white rounded-3xl shadow-card p-6 border border-border flex flex-col justify-between relative">
+        <div className="bg-white rounded-3xl shadow-card p-5 xl:p-6 border border-border flex flex-col justify-between relative min-w-0">
           <SectionEditBadge
             label="Homepage News & BBS Dispatches"
             pageSlug="home"
@@ -578,17 +578,19 @@ function HomePage() {
             studioHref="/admin/news"
           />
           <div>
-            <div className="flex items-center justify-between mb-5 pb-3 border-b border-border">
-              <div className="flex items-center gap-2.5">
-                <BadgeNewsSvg className="size-8 shrink-0" />
-                <div>
-                  <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wider block">
+            <div className="flex items-start justify-between gap-2.5 mb-5 pb-3 border-b border-border">
+              <div className="flex items-center gap-2 min-w-0 flex-1">
+                <BadgeNewsSvg className="size-7 shrink-0" />
+                <div className="min-w-0">
+                  <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wider block truncate">
                     Media & Dispatches
                   </span>
-                  <h3 className="font-bold text-lg text-primary">NEWS AND EVENTS</h3>
+                  <h3 className="font-bold text-sm sm:text-[15px] xl:text-base text-primary leading-tight tracking-tight truncate">
+                    NEWS AND EVENTS
+                  </h3>
                 </div>
               </div>
-              <Link to="/news" className="text-xs text-emerald-800 font-bold inline-flex items-center gap-1 hover:underline">
+              <Link to="/news" className="text-xs text-emerald-800 font-bold inline-flex items-center gap-1 hover:underline shrink-0 whitespace-nowrap mt-1">
                 View All <ArrowRight className="size-3" />
               </Link>
             </div>
@@ -596,16 +598,16 @@ function HomePage() {
             <div className="space-y-4">
               {effectiveNews.map((n) => (
                 <Link key={n.title} to={n.to} className="flex gap-3 group cursor-pointer">
-                  <div className="size-20 rounded-xl overflow-hidden shadow-2xs shrink-0 border border-border bg-slate-100">
+                  <div className="size-16 sm:size-20 rounded-xl overflow-hidden shadow-2xs shrink-0 border border-border bg-slate-100">
                     <img src={n.img} alt={n.title} className="size-full object-cover group-hover:scale-105 transition" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-xs font-bold leading-snug group-hover:text-emerald-800 transition line-clamp-2">
                       {n.title}
                     </div>
-                    <div className="text-[10px] text-muted-foreground mt-1.5 flex items-center gap-1.5 font-medium">
-                      <span>{n.date}</span>
-                      <span>•</span>
+                    <div className="text-[10px] text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-medium">
+                      <span className="whitespace-nowrap">{n.date}</span>
+                      <span aria-hidden="true">•</span>
                       <span className="text-primary font-semibold">{n.source}</span>
                     </div>
                   </div>
@@ -616,19 +618,21 @@ function HomePage() {
         </div>
 
         {/* Col 2: ANNOUNCEMENT */}
-        <div className="bg-white rounded-3xl shadow-card p-6 border border-border flex flex-col justify-between">
+        <div className="bg-white rounded-3xl shadow-card p-5 xl:p-6 border border-border flex flex-col justify-between min-w-0">
           <div>
-            <div className="flex items-center justify-between mb-5 pb-3 border-b border-border">
-              <div className="flex items-center gap-2.5">
-                <BadgeAnnouncementSvg className="size-8 shrink-0" />
-                <div>
-                  <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wider block">
+            <div className="flex items-start justify-between gap-2.5 mb-5 pb-3 border-b border-border">
+              <div className="flex items-center gap-2 min-w-0 flex-1">
+                <BadgeAnnouncementSvg className="size-7 shrink-0" />
+                <div className="min-w-0">
+                  <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wider block truncate">
                     Official Notices
                   </span>
-                  <h3 className="font-bold text-lg text-primary">ANNOUNCEMENT</h3>
+                  <h3 className="font-bold text-sm sm:text-[15px] xl:text-base text-primary leading-tight tracking-tight truncate">
+                    ANNOUNCEMENT
+                  </h3>
                 </div>
               </div>
-              <Link to="/news/announcements" className="text-xs text-emerald-800 font-bold inline-flex items-center gap-1 hover:underline">
+              <Link to="/news/announcements" className="text-xs text-emerald-800 font-bold inline-flex items-center gap-1 hover:underline shrink-0 whitespace-nowrap mt-1">
                 All Notices <ArrowRight className="size-3" />
               </Link>
             </div>
@@ -642,7 +646,7 @@ function HomePage() {
                       <div className="text-xl font-black mt-0.5">{e.day}</div>
                     </div>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-sm font-bold text-foreground leading-snug">{e.title}</div>
                     <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{e.desc}</p>
                     <div className="text-[11px] text-emerald-700 font-semibold mt-1.5 flex items-center gap-1.5">
@@ -661,19 +665,21 @@ function HomePage() {
         </div>
 
         {/* Col 3: VACANCIES */}
-        <div className="bg-white rounded-3xl shadow-card p-6 border border-border flex flex-col justify-between">
+        <div className="bg-white rounded-3xl shadow-card p-5 xl:p-6 border border-border flex flex-col justify-between min-w-0 md:col-span-2 lg:col-span-1">
           <div>
-            <div className="flex items-center justify-between mb-5 pb-3 border-b border-border">
-              <div className="flex items-center gap-2.5">
-                <BadgeCareerSvg className="size-8 shrink-0" />
-                <div>
-                  <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wider block">
+            <div className="flex items-start justify-between gap-2.5 mb-5 pb-3 border-b border-border">
+              <div className="flex items-center gap-2 min-w-0 flex-1">
+                <BadgeCareerSvg className="size-7 shrink-0" />
+                <div className="min-w-0">
+                  <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase tracking-wider block truncate">
                     Official Recruitment
                   </span>
-                  <h3 className="font-bold text-lg text-primary">VACANCIES</h3>
+                  <h3 className="font-bold text-sm sm:text-[15px] xl:text-base text-primary leading-tight tracking-tight truncate">
+                    VACANCIES
+                  </h3>
                 </div>
               </div>
-              <Link to="/news/careers" className="text-xs text-emerald-800 font-bold inline-flex items-center gap-1 hover:underline">
+              <Link to="/news/careers" className="text-xs text-emerald-800 font-bold inline-flex items-center gap-1 hover:underline shrink-0 whitespace-nowrap mt-1">
                 View All <ArrowRight className="size-3" />
               </Link>
             </div>

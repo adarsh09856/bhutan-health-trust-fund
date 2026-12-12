@@ -201,12 +201,12 @@ function AdvocacyMaterialsPage() {
             />
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full md:w-auto pb-1 md:pb-0">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full md:w-auto">
             {categories.map((c) => (
               <button
                 key={c.id}
                 onClick={() => setSelectedCat(c.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
                   selectedCat === c.id
                     ? "bg-[#0B4F42] text-white shadow-xs"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"

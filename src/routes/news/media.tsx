@@ -52,7 +52,7 @@ function FieldMediaPage() {
   const { gallery, videos } = Route.useLoaderData();
 
   return (
-    <main className="bg-[#FAF8F3] text-slate-800">
+    <div className="bg-[#FAF8F3] text-slate-800">
       <PageHero
         title="Stories from the field"
         subtitle="Photographs and documentaries show how essential medicines, vaccines, and care reach communities across Bhutan."
@@ -178,6 +178,6 @@ function FieldMediaPage() {
           )}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

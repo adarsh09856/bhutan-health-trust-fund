@@ -71,7 +71,7 @@ function AboutUsMainPage({ sections }: { sections: PageBlockSection[] }) {
     );
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-28 sm:pb-36 bg-[#FAF8F3] bg-bhutan-lattice">
+    <div className="space-y-12 sm:space-y-16 pb-16 sm:pb-24 bg-[#FAF8F3] bg-bhutan-lattice">
       {/* 1. Primary Statutory Hero with Official Narrative Directly in View */}
       <PageHero
         title={t("nav_about_us", "About Us")}
@@ -128,6 +128,8 @@ function AboutUsMainPage({ sections }: { sections: PageBlockSection[] }) {
         </div>
       </PageHero>
 
+      <AboutBottomCapsule />
+
       {/* 2. Mandate, Vision & Mission */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative" data-bhtf-section="about-tenets">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -179,9 +181,6 @@ function AboutUsMainPage({ sections }: { sections: PageBlockSection[] }) {
       </section>
 
       <PageRenderer sections={extraSections} pageSlug="about" />
-
-      {/* Floating Bottom Sub-pages Navigation Capsule */}
-      <AboutBottomCapsule />
     </div>
   );
 }

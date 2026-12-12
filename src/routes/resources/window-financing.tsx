@@ -170,28 +170,28 @@ function WindowFinancingPage() {
 
       {/* Sub-Navigation Pill Bar */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-12 relative z-20">
-        <div className="bg-white rounded-2xl border border-slate-200 p-2 shadow-lg flex items-center justify-start gap-2 text-xs font-bold overflow-x-auto no-scrollbar sm:flex-wrap">
+        <div className="bg-white rounded-2xl border border-slate-200 p-2 shadow-lg flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2 text-xs font-bold">
           <Link
             to="/resources"
-            className="px-4 py-2 rounded-xl text-slate-700 hover:text-emerald-700 hover:bg-slate-100 transition shrink-0 whitespace-nowrap"
+            className="px-3.5 py-2 rounded-xl text-slate-700 hover:text-emerald-700 hover:bg-slate-100 transition"
           >
             Official Documents & Audits
           </Link>
           <Link
             to="/resources/window-financing"
-            className="px-4 py-2 rounded-xl bg-slate-900 text-white shadow-xs shrink-0 whitespace-nowrap"
+            className="px-3.5 py-2 rounded-xl bg-slate-900 text-white shadow-xs"
           >
             Window Financing Protocol
           </Link>
           <Link
             to="/policies"
-            className="px-4 py-2 rounded-xl text-slate-700 hover:text-emerald-700 hover:bg-slate-100 transition shrink-0 whitespace-nowrap"
+            className="px-3.5 py-2 rounded-xl text-slate-700 hover:text-emerald-700 hover:bg-slate-100 transition"
           >
             Governance & Statutory Policies
           </Link>
           <Link
             to="/our-impact"
-            className="px-4 py-2 rounded-xl text-slate-700 hover:text-emerald-700 hover:bg-slate-100 transition shrink-0 whitespace-nowrap"
+            className="px-3.5 py-2 rounded-xl text-slate-700 hover:text-emerald-700 hover:bg-slate-100 transition"
           >
             Commodity Allocations →
           </Link>

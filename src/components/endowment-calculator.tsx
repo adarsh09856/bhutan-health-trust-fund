@@ -42,7 +42,7 @@ export function EndowmentCalculator() {
         {/* Slider & Controls (Left 6 Cols) */}
         <div className="lg:col-span-6 space-y-6">
           <div className="bg-[#FAF8F3] p-6 rounded-2xl border border-slate-200/80 space-y-5">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider font-sans">
                 Select Contribution Amount (Nu.)
               </label>

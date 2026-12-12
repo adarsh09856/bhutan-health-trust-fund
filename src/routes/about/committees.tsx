@@ -195,7 +195,7 @@ function CommitteesPage() {
   };
 
   return (
-    <div className="space-y-16 sm:space-y-24 pb-28 sm:pb-36 bg-[#FAF8F3] bg-bhutan-lattice">
+    <div className="space-y-12 sm:space-y-16 pb-16 sm:pb-24 bg-[#FAF8F3] bg-bhutan-lattice">
       <PageHero
         title={t("amc_page_title", "Asset management committee")}
         subtitle={t(
@@ -208,6 +208,8 @@ function CommitteesPage() {
           { label: t("amc_page_title", "Asset management committee") },
         ]}
       />
+
+      <AboutBottomCapsule />
 
       {/* 1. Official AMC Members Gallery in Large Cards */}
       <section
@@ -235,9 +237,6 @@ function CommitteesPage() {
         )}
         pageSlug="about-committees"
       />
-
-      {/* Floating Bottom Sub-pages Navigation Capsule */}
-      <AboutBottomCapsule />
     </div>
   );
 }

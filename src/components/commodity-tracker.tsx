@@ -237,7 +237,7 @@ export function CommodityTracker() {
               }`}
             >
               <div>
-                <div className="flex items-center justify-between mb-2.5">
+                <div className="flex items-center justify-between gap-1.5 mb-2.5">
                   <div
                     className={`size-8 rounded-xl grid place-items-center transition-colors ${
                       isSelected ? "bg-amber-400 text-slate-950 font-bold" : "bg-white text-emerald-800 border border-slate-200"

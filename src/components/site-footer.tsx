@@ -55,7 +55,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-gradient-footer text-white mt-20 relative overflow-hidden">
       {/* Main Footer Grid */}
-      <div className="container-page py-16 grid gap-10 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.2fr]">
+      <div className="container-page py-14 sm:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_0.9fr_1fr_1.2fr] gap-8 sm:gap-10">
         {/* Col 1: Brand & Royal Mandate */}
         <div className="space-y-4">
           <div className="flex items-center gap-3">
@@ -167,11 +167,14 @@ export function SiteFooter() {
             <li>
               <Link
                 to="/donate"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D97706] hover:from-[#FDE68A] hover:to-[#F59E0B] text-[#062822] font-black text-xs sm:text-sm px-4 py-2.5 shadow-lg shadow-amber-500/20 ring-1 ring-amber-300 transition active:scale-95"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D97706] hover:from-[#FDE68A] hover:to-[#F59E0B] text-[#062822] font-black text-xs px-4 py-2 shadow-lg shadow-amber-500/20 ring-1 ring-amber-300 transition active:scale-95 whitespace-nowrap"
               >
-                <Heart className="size-4 fill-[#062822] text-[#062822] shrink-0" aria-hidden="true" />
-                <span>{isDzongkha ? "ཞལ་འདེབས་ཕུལ།" : "Donate Now (1:1 Matched)"}</span>
+                <Heart className="size-3.5 fill-[#062822] text-[#062822] shrink-0" aria-hidden="true" />
+                <span>{isDzongkha ? "ཞལ་འདེབས་ཕུལ།" : "Donate Now"}</span>
               </Link>
+              <span className="mt-1.5 block text-[11px] font-medium text-amber-200/85">
+                {isDzongkha ? "གཞུང་གི་ ༡:༡ མཉམ་སྦྱོར།" : "1:1 RGoB Sovereign Match"}
+              </span>
             </li>
             <li>
               <Link to="/donate" className="hover:text-emerald-300 transition-colors">

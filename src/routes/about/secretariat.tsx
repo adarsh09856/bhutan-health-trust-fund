@@ -214,7 +214,7 @@ function SecretariatPage() {
   const staffMembers = secretariatMembers.slice(1).sort((a, b) => a.orderNumber - b.orderNumber);
 
   return (
-    <div className="space-y-14 sm:space-y-20 pb-28 sm:pb-36 bg-[#FAF8F3] bg-bhutan-lattice">
+    <div className="space-y-12 sm:space-y-16 pb-16 sm:pb-24 bg-[#FAF8F3] bg-bhutan-lattice">
       <PageHero
         title={t("secretariat_page_title", "Secretariat")}
         subtitle={t(
@@ -227,6 +227,8 @@ function SecretariatPage() {
           { label: t("secretariat_page_title", "Secretariat") },
         ]}
       />
+
+      <AboutBottomCapsule />
 
       {/* Connected Secretariat Hierarchy: Director at top, all officers & staff together in compact uniform cards */}
       <section
@@ -279,9 +281,6 @@ function SecretariatPage() {
         )}
         pageSlug="about-secretariat"
       />
-
-      {/* Floating Bottom Sub-pages Navigation Capsule */}
-      <AboutBottomCapsule />
     </div>
   );
 }

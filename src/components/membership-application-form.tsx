@@ -97,7 +97,7 @@ export function MembershipApplicationForm({ type }: { type: MembershipType }) {
   return (
     <div className="min-h-[70vh] bg-[#FAF8F3] pb-16 sm:pb-20">
       <PageHero title={title} breadcrumb={[{ label: title }]} />
-      <main className="container-page py-8 sm:py-12">
+      <div className="container-page py-8 sm:py-12">
         {referenceNo ? (
           <section
             className="mx-auto max-w-2xl rounded-2xl border border-emerald-200 bg-white p-6 sm:p-9 shadow-sm"
@@ -285,7 +285,7 @@ export function MembershipApplicationForm({ type }: { type: MembershipType }) {
             </form>
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

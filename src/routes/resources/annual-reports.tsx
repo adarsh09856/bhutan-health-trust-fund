@@ -148,7 +148,7 @@ function AnnualReportsPage() {
         ]}
       />
       <ManagedPublications reports={managedReports} categories={["Annual Report"]} />
-      <p className="home-content text-sm text-slate-600">Archive source: <a href="https://www.bhtf.bt/?page_id=3279" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Bhutan Health Trust Fund</a></p>
+      <p className="home-content mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-sm text-slate-600">Archive source: <a href="https://www.bhtf.bt/?page_id=3279" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Bhutan Health Trust Fund</a></p>
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8 relative" data-bhtf-section="annual-reports-archive">
         <SectionEditBadge
