@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import {
   Facebook,
+  Heart,
   Mail,
   Phone,
   MapPin,
@@ -98,8 +99,12 @@ export function SiteFooter() {
           <h4 className="font-bold text-sm mb-4 text-white">{t("footer_col_contribute", "Contribute")}</h4>
           <ul className="space-y-2.5 text-xs text-white/75">
             <li>
-              <Link to="/donate" className="hover:text-emerald-300 transition-colors font-semibold text-emerald-400">
-                {isDzongkha ? "འཕྲོད་བསྟེན་མ་དངུལ་ལུ་ ཞལ་འདེབས།" : "Donate to Health Fund (1:1 Matched)"}
+              <Link
+                to="/donate"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D97706] hover:from-[#FDE68A] hover:to-[#F59E0B] text-[#062822] font-black text-xs sm:text-sm px-4 py-2.5 shadow-lg shadow-amber-500/20 ring-1 ring-amber-300 transition active:scale-95"
+              >
+                <Heart className="size-4 fill-[#062822] text-[#062822] shrink-0" aria-hidden="true" />
+                <span>{isDzongkha ? "ཞལ་འདེབས་ཕུལ།" : "Donate Now (1:1 Matched)"}</span>
               </Link>
             </li>
             <li>

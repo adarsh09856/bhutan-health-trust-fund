@@ -3,8 +3,10 @@ import { Pause, Play, Film, X, ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useLanguage } from "@/lib/i18n/language-context";
 
-export function HomeVideoShowcase() {
+export function HomeVideoShowcase({ variant = "home" }: { variant?: "home" | "story" }) {
   const { isDzongkha } = useLanguage();
+  const isStory = variant === "story";
+  const videoSrc = isStory ? "/assets/bhtf-story-bg.mp4" : "/assets/bhtf-ambient-bg.mp4";
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -119,7 +121,7 @@ export function HomeVideoShowcase() {
           preload="none"
           width={1280}
           height={720}
-          data-src="/assets/bhtf-ambient-bg.mp4"
+          data-src={videoSrc}
           data-poster="/assets/hero-bhutan.jpg"
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover scale-105 opacity-75 pointer-events-none"
@@ -141,22 +143,34 @@ export function HomeVideoShowcase() {
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-300/35 text-amber-200 text-xs font-semibold tracking-wide">
               <Film className="size-3.5" aria-hidden="true" />
               <span>
-                {isDzongkha
-                  ? "འབྲུག་གསོ་བའི་བློ་གཏད་མ་དངུལ་གྱི་བྱ་བ།"
-                  : "Bhutan Health Trust Fund in Action"}
+                {isStory
+                  ? isDzongkha
+                    ? "བྱུང་རབས་དང་འགན་ཁུར་གློག་བརྙན།"
+                    : "Royal Charter Heritage Film"
+                  : isDzongkha
+                    ? "འབྲུག་གསོ་བའི་བློ་གཏད་མ་དངུལ་གྱི་བྱ་བ།"
+                    : "Bhutan Health Trust Fund in Action"}
               </span>
             </span>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight tracking-tight text-white">
-              {isDzongkha
-                ? "རྒྱལ་ཡོངས་སྨན་རྫས་དང་སྨན་ཁབ་ཀྱི་ཉེན་སྲུང་དངོས་མཐོང་།"
-                : "Sustaining Unbroken Access to Essential Medicines & Vaccines"}
+              {isStory
+                ? isDzongkha
+                  ? "སྤྱི་ལོ་ ༡༩༩༨ ལས་ ད་ལྟོ་ཚུན་ རྒྱལ་ཡོངས་འཕྲོད་བསྟེན་གྱི་ལོ་རྒྱུས།"
+                  : "From a Royal Vision in 1998 to Lifelong Healthcare Security"
+                : isDzongkha
+                  ? "རྒྱལ་ཡོངས་སྨན་རྫས་དང་སྨན་ཁབ་ཀྱི་ཉེན་སྲུང་དངོས་མཐོང་།"
+                  : "Sustaining Unbroken Access to Essential Medicines & Vaccines"}
             </h2>
 
             <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl">
-              {isDzongkha
-                ? "འབྲུག་རྒྱལ་ཁབ་ཀྱི་རྫོང་ཁག་ ༢༠ ཆ་མཉམ་ནང་ སྨན་ཁང་དང་བདེ་འཕྲོད་ལྟེ་བ་ཚུ་ལུ་ རིན་མེད་ཀྱི་སྨན་རྫས་དང་སྨན་ཁབ་དུས་ཐོག་བཀྲམ་སྤེལ་འབད་དོ་ཡོད།"
-                : "From national medical stores in Thimphu to remote gewog health units across all 20 Dzongkhags, endowment yields finance life-saving supplies without burdening any citizen."}
+              {isStory
+                ? isDzongkha
+                  ? "མི་དབང་འབྲུག་རྒྱལ་བཞི་པ་མཆོག་གི་དགོངས་གཏད་དང་ བཅའ་ཡིག་ཆེན་མོ་ལས་བརྟེན་ འབྲུག་རྒྱལ་ཁབ་ཀྱི་མི་སེར་ཚུ་ལུ་ རིན་མེད་གསོ་བའི་མ་དངུལ་སྲ་བརྟན་བཟོ་ཡོད།"
+                  : "Guided by HM the Fourth Druk Gyalpo’s 2000 Royal Charter, BHTF grew from initial sovereign pledges into Bhutan’s permanent endowment safeguarding essential medicines and vaccines."
+                : isDzongkha
+                  ? "འབྲུག་རྒྱལ་ཁབ་ཀྱི་རྫོང་ཁག་ ༢༠ ཆ་མཉམ་ནང་ སྨན་ཁང་དང་བདེ་འཕྲོད་ལྟེ་བ་ཚུ་ལུ་ རིན་མེད་ཀྱི་སྨན་རྫས་དང་སྨན་ཁབ་དུས་ཐོག་བཀྲམ་སྤེལ་འབད་དོ་ཡོད།"
+                  : "From national medical stores in Thimphu to remote gewog health units across all 20 Dzongkhags, endowment yields finance life-saving supplies without burdening any citizen."}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">

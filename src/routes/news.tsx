@@ -195,7 +195,7 @@ function NewsPage() {
   const regularStories = filtered.slice(1);
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-20 bg-[#FAF8F3]">
+    <div className="space-y-12 sm:space-y-16 pb-20 bg-[#FAF8F3] bg-bhutan-lattice">
       <PageHero
         badge="Section 5 • Official Updates"
         title="News and Events"

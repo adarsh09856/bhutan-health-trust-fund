@@ -235,3 +235,107 @@ export function TradFeatureSvg({ variant, className = "size-6" }: { variant: 0 |
     </svg>
   );
 }
+
+/* ============================================================================
+ * 4. About / Mandate / Vision / Mission & Bottom Capsule Section Icons
+ * ============================================================================ */
+
+export function TenetMandateSvg({ className = "size-7", ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className={className} {...props}>
+      <circle cx="18" cy="18" r="14" fill="#059669" fillOpacity="0.14" stroke="#0B4F42" strokeWidth="1.8" />
+      <circle cx="18" cy="18" r="8.5" fill="#10B981" fillOpacity="0.2" stroke="#0B4F42" strokeWidth="1.7" />
+      <circle cx="18" cy="18" r="3.2" fill="#D97706" />
+    </svg>
+  );
+}
+
+export function TenetVisionSvg({ className = "size-7", ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className={className} {...props}>
+      <path d="M4 18s5.2-9 14-9 14 9 14 9-5.2 9-14 9-14-9-14-9z" fill="#F59E0B" fillOpacity="0.18" stroke="#B45309" strokeWidth="1.9" strokeLinejoin="round" />
+      <circle cx="18" cy="18" r="4.5" fill="#D97706" fillOpacity="0.35" stroke="#92400E" strokeWidth="1.8" />
+      <circle cx="18" cy="18" r="1.8" fill="#92400E" />
+    </svg>
+  );
+}
+
+export function TenetMissionSvg({ className = "size-7", ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className={className} {...props}>
+      <path d="M18 30S6 22.3 6 13.4C6 9.3 9.2 6 13.1 6c2.3 0 4 1.1 4.9 2.7C18.9 7.1 20.6 6 22.9 6 26.8 6 30 9.3 30 13.4 30 22.3 18 30 18 30z" fill="#00A896" fillOpacity="0.22" stroke="#0B4F42" strokeWidth="1.9" strokeLinejoin="round" />
+      <path d="M18 13.5v7M14.5 17h7" stroke="#0B4F42" strokeWidth="2.1" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function NavAboutSvg({ className = "size-4", ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
+      <path d="M3 10L12 4l9 6H3z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M6 10v8M10 10v8M14 10v8M18 10v8M4 19h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function NavOrganogramSvg({ className = "size-4", ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
+      <rect x="9" y="3" width="6" height="5" rx="1.5" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M12 8v4M6 12h12M6 12v3M12 12v3M18 12v3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <rect x="3.5" y="15" width="5" height="5" rx="1.3" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="9.5" y="15" width="5" height="5" rx="1.3" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="15.5" y="15" width="5" height="5" rx="1.3" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+export function NavDirectorsSvg({ className = "size-4", ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
+      <path d="M12 3l8 3.5V12c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6.5L12 3z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M9.2 12.2l2 2 3.8-4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function NavAmcSvg({ className = "size-4", ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
+      <path d="M12 4v16M7 20h10M5 8h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M5 8l-2.5 5.5h5L5 8zM19 8l-2.5 5.5h5L19 8z" fill="currentColor" fillOpacity="0.24" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function NavSecretariatSvg({ className = "size-4", ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
+      <circle cx="9" cy="8.5" r="3" fill="currentColor" fillOpacity="0.24" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="16.5" cy="9.5" r="2.3" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M3.5 19c0-2.8 2.4-4.8 5.5-4.8s5.5 2 5.5 4.8M14 14.8c2.2.3 4.2 1.8 4.2 4.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function NavStorySvg({ className = "size-4", ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className} {...props}>
+      <path d="M4 5.5A2.5 2.5 0 016.5 3H12v16H6.5A2.5 2.5 0 004 21.5v-16zM20 5.5A2.5 2.5 0 0017.5 3H12v16h5.5a2.5 2.5 0 012.5 2.5v-16z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function BhutanKnotWatermark({ className = "size-24 text-emerald-900/10", ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" className={className} {...props}>
+      <g stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M50 8L92 50L50 92L8 50Z" />
+        <path d="M50 22L78 50L50 78L22 50Z" />
+        <path d="M36 36H64V64H36Z" />
+        <path d="M50 8V36M50 64V92M8 50H36M64 50H92" />
+        <circle cx="50" cy="50" r="6" />
+      </g>
+    </svg>
+  );
+}

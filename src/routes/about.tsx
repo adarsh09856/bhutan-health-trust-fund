@@ -5,13 +5,13 @@ import type { PageBlockSection } from "@/lib/db/schema";
 import { PageRenderer } from "@/components/page-renderer";
 import { PageHero } from "@/components/page-hero";
 import { AboutBottomCapsule } from "@/components/about-bottom-capsule";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import {
-  Target,
-  Eye,
-  Heart,
-  ChevronDown,
-  ChevronUp,
-} from "lucide-react";
+  TenetMandateSvg,
+  TenetVisionSvg,
+  TenetMissionSvg,
+  BhutanKnotWatermark,
+} from "@/components/bhtf-custom-icons";
 import { useLanguage } from "@/lib/i18n/language-context";
 
 export const Route = createFileRoute("/about")({
@@ -71,7 +71,7 @@ function AboutUsMainPage({ sections }: { sections: PageBlockSection[] }) {
     );
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-28 sm:pb-36 bg-[#FAF8F3]">
+    <div className="space-y-12 sm:space-y-16 pb-28 sm:pb-36 bg-[#FAF8F3] bg-bhutan-lattice">
       {/* 1. Primary Statutory Hero with Official Narrative Directly in View */}
       <PageHero
         title={t("nav_about_us", "About Us")}
@@ -80,7 +80,8 @@ function AboutUsMainPage({ sections }: { sections: PageBlockSection[] }) {
       >
         <div className="relative" data-bhtf-section="about-us-narrative">
           {/* Official Narrative with Read More Expander */}
-          <div className="bg-white/85 backdrop-blur-xs rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 shadow-sm space-y-4 max-w-5xl">
+          <div className="relative overflow-hidden bg-white/90 backdrop-blur-xs rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 shadow-sm space-y-4 max-w-5xl">
+            <BhutanKnotWatermark className="size-32 text-emerald-900/[0.06] absolute -right-4 -bottom-4 pointer-events-none" />
             <div id="about-narrative-content" className="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed font-sans">
               {!isDzongkha && narrativeOverride?.content ? (
                 (() => {
@@ -131,10 +132,10 @@ function AboutUsMainPage({ sections }: { sections: PageBlockSection[] }) {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative" data-bhtf-section="about-tenets">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Mandate */}
-          <div className="bg-white border border-slate-200/90 rounded-3xl p-7 shadow-xs hover:border-emerald-300 transition-all duration-300 space-y-3 flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="h-12 w-12 rounded-2xl bg-emerald-50 text-emerald-800 grid place-items-center">
-                <Target className="size-6 text-emerald-800" />
+          <div className="bg-white border border-slate-200/90 rounded-3xl p-7 shadow-xs hover:border-emerald-300 transition-all duration-300 space-y-3 flex flex-col justify-between relative overflow-hidden">
+            <div className="space-y-3 relative z-10">
+              <div className="size-13 rounded-2xl bg-emerald-50 border border-emerald-200/70 grid place-items-center">
+                <TenetMandateSvg className="size-8" />
               </div>
               <h3 className="font-serif text-xl font-bold text-slate-900">
                 {t("tenet_mandate_title", "Our Mandate")}
@@ -146,10 +147,10 @@ function AboutUsMainPage({ sections }: { sections: PageBlockSection[] }) {
           </div>
 
           {/* Vision */}
-          <div className="bg-white border border-slate-200/90 rounded-3xl p-7 shadow-xs hover:border-amber-300 transition-all duration-300 space-y-3 flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="h-12 w-12 rounded-2xl bg-amber-50 text-amber-800 grid place-items-center">
-                <Eye className="size-6 text-amber-800" />
+          <div className="bg-white border border-slate-200/90 rounded-3xl p-7 shadow-xs hover:border-amber-300 transition-all duration-300 space-y-3 flex flex-col justify-between relative overflow-hidden">
+            <div className="space-y-3 relative z-10">
+              <div className="size-13 rounded-2xl bg-amber-50 border border-amber-200/70 grid place-items-center">
+                <TenetVisionSvg className="size-8" />
               </div>
               <h3 className="font-serif text-xl font-bold text-slate-900">
                 {t("tenet_vision_title", "Our Vision")}
@@ -161,10 +162,10 @@ function AboutUsMainPage({ sections }: { sections: PageBlockSection[] }) {
           </div>
 
           {/* Mission */}
-          <div className="bg-white border border-slate-200/90 rounded-3xl p-7 shadow-xs hover:border-teal-300 transition-all duration-300 space-y-3 flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="h-12 w-12 rounded-2xl bg-teal-50 text-teal-800 grid place-items-center">
-                <Heart className="size-6 text-teal-800" />
+          <div className="bg-white border border-slate-200/90 rounded-3xl p-7 shadow-xs hover:border-teal-300 transition-all duration-300 space-y-3 flex flex-col justify-between relative overflow-hidden">
+            <div className="space-y-3 relative z-10">
+              <div className="size-13 rounded-2xl bg-teal-50 border border-teal-200/70 grid place-items-center">
+                <TenetMissionSvg className="size-8" />
               </div>
               <h3 className="font-serif text-xl font-bold text-slate-900">
                 {t("tenet_mission_title", "Our Mission")}

@@ -18,6 +18,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { AdminTopBar } from "@/components/admin/admin-topbar";
 import { PublicPageSections } from "@/components/public/public-page-sections";
+import { FloatingDonateCta } from "@/components/floating-donate-cta";
 
 function NotFoundComponent() {
   return (
@@ -169,10 +170,11 @@ function RootComponent() {
             <div className="flex min-h-screen flex-col bg-background text-foreground">
               <AdminTopBar />
               {!isAdminRoute && <SiteHeader />}
-              <main className="flex-1">
+              <main className={!isAdminRoute ? "flex-1 bg-bhutan-lattice" : "flex-1"}>
                 <Outlet />
                 {!isAdminRoute && <PublicPageSections />}
               </main>
+              {!isAdminRoute && <FloatingDonateCta />}
               {!isAdminRoute && <SiteFooter />}
             </div>
             <Toaster position="top-right" richColors />

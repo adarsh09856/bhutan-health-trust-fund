@@ -99,7 +99,7 @@ export function PoliciesPage() {
   };
 
   return (
-    <div className="space-y-16 sm:space-y-24 pb-20 bg-[#FAF8F3]">
+    <div className="space-y-16 sm:space-y-24 pb-20 bg-[#FAF8F3] bg-bhutan-lattice">
       <PageHero
         badge="Autonomous Fiduciary Governance"
         title="Governance, Policies & Ethics"

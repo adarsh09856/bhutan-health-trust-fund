@@ -1,6 +1,13 @@
 import { useRef, useEffect } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { Landmark, ShieldCheck, Scale, Users, Target, BookOpen } from "lucide-react";
+import {
+  NavAboutSvg,
+  NavOrganogramSvg,
+  NavDirectorsSvg,
+  NavAmcSvg,
+  NavSecretariatSvg,
+  NavStorySvg,
+} from "@/components/bhtf-custom-icons";
 import { useLanguage } from "@/lib/i18n/language-context";
 
 interface SubTab {
@@ -22,7 +29,7 @@ const ABOUT_SUB_TABS: SubTab[] = [
     label: "About Us",
     shortLabelKey: "capsule_about_short",
     shortLabel: "About",
-    icon: Landmark,
+    icon: NavAboutSvg,
   },
   {
     to: "/about/organization",
@@ -30,7 +37,7 @@ const ABOUT_SUB_TABS: SubTab[] = [
     label: "Organization",
     shortLabelKey: "capsule_org_short",
     shortLabel: "Org",
-    icon: Target,
+    icon: NavOrganogramSvg,
   },
   {
     to: "/about/trustees",
@@ -40,7 +47,7 @@ const ABOUT_SUB_TABS: SubTab[] = [
     midLabel: "Directors",
     shortLabelKey: "capsule_trustees_short",
     shortLabel: "Trustees",
-    icon: ShieldCheck,
+    icon: NavDirectorsSvg,
   },
   {
     to: "/about/committees",
@@ -50,7 +57,7 @@ const ABOUT_SUB_TABS: SubTab[] = [
     midLabel: "AMC",
     shortLabelKey: "capsule_amc_short",
     shortLabel: "AMC",
-    icon: Scale,
+    icon: NavAmcSvg,
   },
   {
     to: "/about/secretariat",
@@ -58,7 +65,7 @@ const ABOUT_SUB_TABS: SubTab[] = [
     label: "Secretariat",
     shortLabelKey: "capsule_secretariat_short",
     shortLabel: "Secretariat",
-    icon: Users,
+    icon: NavSecretariatSvg,
   },
   {
     to: "/our-story",
@@ -68,7 +75,7 @@ const ABOUT_SUB_TABS: SubTab[] = [
     midLabel: "Story",
     shortLabelKey: "capsule_story",
     shortLabel: "Story",
-    icon: BookOpen,
+    icon: NavStorySvg,
   },
 ];
 

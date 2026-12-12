@@ -3,7 +3,7 @@ import { useState } from "react";
 import { PageHero } from "@/components/page-hero";
 import { PageRenderer } from "@/components/page-renderer";
 import { AboutBottomCapsule } from "@/components/about-bottom-capsule";
-import drGyamboDirector from "@/assets/bhtf/trustees/dr_gyambo_sithey.jpg";
+import drGyamboDirector from "@/assets/bhtf/trustees/gyembo_sithey_portrait.jpg";
 import staffSonamChojay from "@/assets/bhtf/secretariat/sonam_chojay.jpg";
 import staffThinleyWangchuk from "@/assets/bhtf/secretariat/thinley_wangchuk_v2026_sharp.jpg";
 import staffRinchenPhuntsho from "@/assets/bhtf/secretariat/rinchen_phuntsho.jpg";
@@ -258,9 +258,9 @@ function SecretariatPage() {
           </div>
 
           {/* 2. Secretariat Team Together in Compact Uniform Cards */}
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-5 max-w-[1040px] mx-auto pt-2 lg:pt-0">
+          <div className="flex flex-wrap justify-center items-stretch gap-4 sm:gap-5 max-w-[1040px] mx-auto pt-2 lg:pt-0">
             {staffMembers.map((member) => (
-              <div key={member.id} className="w-full max-w-[250px] sm:w-[235px]">
+              <div key={member.id} className="w-full max-w-[250px] sm:w-[235px] flex">
                 <SecretariatMemberCard
                   member={member}
                   isActive={activeCardId === member.id}

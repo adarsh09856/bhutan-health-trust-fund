@@ -8,6 +8,12 @@ import {
 } from "@/lib/api/public.functions";
 import type { Program, ProcurementStep, PageBlockSection } from "@/lib/db/schema";
 import { SectionEditBadge } from "@/components/public/section-edit-badge";
+import {
+  PillarMedicinesSvg,
+  PillarTraditionalSvg,
+  PillarVaccineSvg,
+  PillarAccessSvg,
+} from "@/components/bhtf-custom-icons";
 
 import {
   Pill,
@@ -147,7 +153,7 @@ export function OurWorkExperience({
     customSections.some((section) => section.id === id && section.isVisible);
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-16 bg-[#FAF8F3]">
+    <div className="space-y-12 sm:space-y-16 pb-16 bg-[#FAF8F3] bg-bhutan-lattice">
       <PageHero
         title="Our Impact"
         subtitle="BHTF sustains free primary healthcare by financing essential medicines and vaccines across Bhutan."
@@ -176,16 +182,21 @@ export function OurWorkExperience({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-slate-200 border-y border-slate-200 bg-white">
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs">
             {[
-              { value: "438", label: "Essential medicines" },
-              { value: "110", label: "Traditional formulations" },
-              { value: "4", label: "Routine vaccine programmes" },
-              { value: "20", label: "Dzongkhags served" },
+              { value: "438", label: "Essential medicines", icon: PillarMedicinesSvg },
+              { value: "110", label: "Traditional formulations", icon: PillarTraditionalSvg },
+              { value: "4", label: "Routine vaccine programmes", icon: PillarVaccineSvg },
+              { value: "20", label: "Dzongkhags served", icon: PillarAccessSvg },
             ].map((metric) => (
-              <div key={metric.label} className="px-4 py-5 sm:px-6 sm:py-7">
-                <div className="font-sans text-2xl sm:text-3xl font-bold text-[#0B4F42]">{metric.value}</div>
-                <div className="mt-1 text-xs sm:text-sm text-slate-600">{metric.label}</div>
+              <div key={metric.label} className="px-4 py-5 sm:px-6 sm:py-7 flex items-center gap-3.5">
+                <div className="size-11 rounded-xl bg-emerald-50 border border-emerald-200/70 grid place-items-center shrink-0">
+                  <metric.icon className="size-6" />
+                </div>
+                <div>
+                  <div className="font-sans text-2xl sm:text-3xl font-bold text-[#0B4F42] leading-tight">{metric.value}</div>
+                  <div className="mt-0.5 text-xs sm:text-sm text-slate-600">{metric.label}</div>
+                </div>
               </div>
             ))}
           </div>

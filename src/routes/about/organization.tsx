@@ -52,7 +52,7 @@ function AboutOrganizationPage() {
   ];
 
   return (
-    <div className="space-y-8 sm:space-y-10 pb-28 sm:pb-36 bg-[#FAF8F3]">
+    <div className="space-y-8 sm:space-y-10 pb-28 sm:pb-36 bg-[#FAF8F3] bg-bhutan-lattice">
       <PageHero
         title={t("organogram_title", "Organogram")}
         breadcrumb={[

@@ -13,7 +13,7 @@ import trusteePemaTshering from "@/assets/bhtf/trustees/pema_tshering.jpg";
 import trusteeUgyenChoden from "@/assets/bhtf/trustees/ugyen_choden.jpg";
 import trusteeNorbuDendup from "@/assets/bhtf/trustees/norbu_dendup.jpeg";
 import trusteeChenchoNamgay from "@/assets/bhtf/trustees/chencho_t_namgay.jpeg";
-import trusteeDrGyambo from "@/assets/bhtf/trustees/dr_gyambo_sithey.jpg";
+import trusteeDrGyambo from "@/assets/bhtf/trustees/gyembo_sithey_portrait.jpg";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { FiduciaryMemberCard, type FiduciaryMember } from "@/components/fiduciary-member-card";
 
@@ -374,9 +374,9 @@ function TrusteesPage() {
           </div>
 
           {/* 2. All Board Members & Member Secretary Together in Uniform Compact Cards */}
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-5 max-w-[1020px] mx-auto pt-2 lg:pt-0">
+          <div className="flex flex-wrap justify-center items-stretch gap-4 sm:gap-5 max-w-[1020px] mx-auto pt-2 lg:pt-0">
             {connectedDirectors.map((member) => (
-              <div key={member.id} className="w-full max-w-[250px] sm:w-[235px]">
+              <div key={member.id} className="w-full max-w-[250px] sm:w-[235px] flex">
                 <FiduciaryMemberCard
                   member={member}
                   isActive={activeCardId === member.id}

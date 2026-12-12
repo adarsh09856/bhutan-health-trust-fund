@@ -34,7 +34,7 @@ import trusteePemaTshering from "@/assets/bhtf/trustees/pema_tshering.jpg";
 import trusteeUgyenChoden from "@/assets/bhtf/trustees/ugyen_choden.jpg";
 import trusteeNorbuDendup from "@/assets/bhtf/trustees/norbu_dendup.jpeg";
 import trusteeChenchoNamgay from "@/assets/bhtf/trustees/chencho_t_namgay.jpeg";
-import trusteeDrGyambo from "@/assets/bhtf/trustees/dr_gyambo_sithey.jpg";
+import trusteeDrGyambo from "@/assets/bhtf/trustees/gyembo_sithey_portrait.jpg";
 
 const trusteeFallbackPhotos: Record<string, string> = {
   "Lyonpo Tandin Wangchuk": trusteeLyonpoTandin,

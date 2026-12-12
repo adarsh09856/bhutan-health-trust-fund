@@ -583,9 +583,18 @@ export function SiteHeader() {
             </div>
             <Link
               to="/donate"
-              className="hidden min-[1100px]:inline-flex items-center gap-1.5 rounded-full bg-[#0B4F42] hover:bg-[#073C32] px-3 2xl:px-4 py-2 text-[11px] min-[1440px]:text-xs font-bold text-white shadow-sm ring-1 ring-emerald-700/40 transition active:scale-95 whitespace-nowrap shrink-0"
+              className="hidden min-[1100px]:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D97706] hover:from-[#FDE68A] hover:to-[#F59E0B] px-5 2xl:px-6 py-2.5 text-sm 2xl:text-[15px] font-black text-[#062822] shadow-lg shadow-amber-500/30 ring-2 ring-amber-300/90 hover:scale-[1.03] transition-all active:scale-95 whitespace-nowrap shrink-0"
             >
-              <Heart className="size-3.5 2xl:size-4 fill-current shrink-0 text-amber-300" />
+              <Heart className="size-4 2xl:size-[18px] fill-[#062822] text-[#062822] shrink-0" />
+              <span>{t("nav_donate", "Donate Now")}</span>
+            </Link>
+
+            {/* Always-visible Mobile / Tablet Donate CTA */}
+            <Link
+              to="/donate"
+              className="min-[1100px]:hidden inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D97706] hover:from-[#FDE68A] hover:to-[#F59E0B] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-black text-[#062822] shadow-md shadow-amber-500/25 ring-2 ring-amber-300/90 active:scale-95 whitespace-nowrap shrink-0"
+            >
+              <Heart className="size-3.5 sm:size-4 fill-[#062822] text-[#062822] shrink-0" />
               <span>{t("nav_donate", "Donate")}</span>
             </Link>
 
@@ -893,13 +902,13 @@ export function SiteHeader() {
               </Link>
               <Link
                 to="/donate"
-                className="mx-2 mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B4F42] hover:bg-[#073C32] px-4 py-2.5 text-sm font-bold text-white shadow-sm"
+                className="mx-2 mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D97706] hover:from-[#FDE68A] hover:to-[#F59E0B] px-5 py-3 text-base font-black text-[#062822] shadow-lg shadow-amber-500/25 ring-2 ring-amber-300"
               >
-                <Heart className="size-4 fill-current text-amber-300" />
+                <Heart className="size-5 fill-[#062822] text-[#062822]" />
                 <span>
                   {isDzongkha
                     ? "ཞལ་འདེབས་ཕུལ། (གཞུང་གི་མཉམ་སྦྱོར)"
-                    : "Donate (1:1 Sovereign Match)"}
+                    : "Donate Now (1:1 Sovereign Match)"}
                 </span>
               </Link>
 

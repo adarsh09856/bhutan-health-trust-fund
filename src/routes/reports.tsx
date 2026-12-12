@@ -160,7 +160,7 @@ export function ReportsExperience({
   });
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-20 bg-[#FAF8F3]">
+    <div className="space-y-12 sm:space-y-16 pb-20 bg-[#FAF8F3] bg-bhutan-lattice">
       <PageHero
         badge={badge}
         title={title}

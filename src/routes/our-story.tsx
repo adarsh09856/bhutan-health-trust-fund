@@ -23,6 +23,9 @@ import historyMou from "@/assets/reference/history_mou.webp";
 import historyEndowment from "@/assets/reference/history_endowment.webp";
 import { useLanguage } from "@/lib/i18n/language-context";
 
+import { HomeVideoShowcase } from "@/components/home-video-showcase";
+import { BhutanKnotWatermark } from "@/components/bhtf-custom-icons";
+
 export const Route = createFileRoute("/our-story")({
   loader: async () => {
     try {
@@ -193,7 +196,7 @@ function OurStoryPage() {
     : localizedMilestones;
 
   return (
-    <div className="space-y-16 sm:space-y-24 pb-16 sm:pb-24 bg-[#FAF8F3]">
+    <div className="space-y-16 sm:space-y-24 pb-16 sm:pb-24 bg-[#FAF8F3] bg-bhutan-lattice">
       {/* 1. Dignified Hero Header */}
       <PageHero
         title={t("story_page_title", "Our Story")}
@@ -208,7 +211,8 @@ function OurStoryPage() {
         className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative"
         data-bhtf-section="story-narrative"
       >
-        <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm space-y-6">
+        <div className="relative overflow-hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm space-y-6">
+          <BhutanKnotWatermark className="size-36 text-emerald-900/[0.06] absolute -right-4 -top-4 pointer-events-none" />
           <div className="space-y-2">
             <h2 className="font-serif text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               {isDzongkha
@@ -356,6 +360,9 @@ function OurStoryPage() {
         pageSlug="our-story"
       />
 
+      {/* Ambient Royal Charter Historical Video Showcase */}
+      <HomeVideoShowcase variant="story" />
+
       {/* 4. Action Banner */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="bg-[#EAF6F5] text-slate-900 rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs border border-[#00A896]/30">
@@ -373,9 +380,9 @@ function OurStoryPage() {
           </div>
           <Link
             to="/donate"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0B4F42] text-white font-bold text-sm shadow-md hover:bg-[#073C32] transition shrink-0 active:scale-95"
+            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#D97706] hover:from-[#FDE68A] hover:to-[#F59E0B] text-[#062822] font-black text-base shadow-lg shadow-amber-500/30 ring-2 ring-amber-300 hover:scale-[1.03] transition shrink-0 active:scale-95"
           >
-            <Heart className="h-4 w-4 fill-current text-amber-300" />
+            <Heart className="h-5 w-5 fill-[#062822] text-[#062822]" aria-hidden="true" />
             <span>{t("btn_donate_now", "Donate to BHTF")}</span>
           </Link>
         </div>

@@ -17,6 +17,7 @@ import {
   BadgeCareerSvg,
   BadgeLocationPinSvg,
   TradFeatureSvg,
+  BhutanKnotWatermark,
 } from "@/components/bhtf-custom-icons";
 import { HomeVideoShowcase } from "@/components/home-video-showcase";
 import { useLanguage } from "@/lib/i18n/language-context";
@@ -638,7 +639,8 @@ function HomePage() {
 
       {/* 6. TRADITIONAL MEDICINE & THERAPIES (SO-WAI RIGPA) SHOWCASE */}
       <section className="container-page mt-16 sm:mt-20 mb-16">
-        <div className="rounded-3xl bg-soft-green/60 border border-[oklch(0.85_0.08_155)] p-6 sm:p-10 lg:p-12 grid lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
+        <div className="relative overflow-hidden rounded-3xl bg-soft-green/70 border border-[oklch(0.85_0.08_155)] p-6 sm:p-10 lg:p-12 grid lg:grid-cols-[1.2fr_1fr] gap-8 items-center shadow-card">
+          <BhutanKnotWatermark className="size-44 text-emerald-900/[0.06] absolute -left-8 -bottom-8 pointer-events-none" />
           <div className="space-y-4">
             <h3 className="text-2xl sm:text-3xl font-bold text-primary">
               Preserving Bhutan’s Sacred Healing Heritage: 110 Traditional Formulations
